@@ -27,10 +27,10 @@
 <style>
 :root {
   color-scheme: light;
-  --bg: #eef1ef; --panel: #fff; --card: #f4f6f5; --chip: #e7ece9;
-  --ink: #1d2724; --muted: #54625d; --accent: #145b52; --on-accent: #fff;
-  --line: #dfe6e2; --line2: #a9b9b3; --selection: #e8f3ef;
-  --r-big: #215b98; --r-cctv: #8a426c; --r-light: #906000; --r: 14px;
+  --bg: #fffaf0; --panel: #fff; --card: #fff8e8; --chip: #ffefcc;
+  --ink: #1d2724; --muted: #5f5a4c; --accent: #007a5a; --on-accent: #fff;
+  --line: #f3e6c8; --line2: #c9b98f; --selection: #e3f8ee;
+  --r-big: #1b66d6; --r-cctv: #c2347a; --r-light: #a05c00; --r: 14px;
   --sh: none;
 }
 [data-theme="dark"] {
@@ -68,16 +68,16 @@ main {
 .lg-tilt { position: absolute; top: 0; transform-origin: 50% 100%; background: var(--cat) center / contain no-repeat; }
 .lg-sg { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; color: #fff; filter: drop-shadow(0 2px 2px rgba(5, 30, 22, .14)); transition: background-color .45s ease, color .45s ease, text-shadow .45s ease; }
 .lg-sg > s { position: absolute; inset: 0; clip-path: polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%); transition: background-color .45s ease, color .45s ease, text-shadow .45s ease; }
-.lg-side { background-color: #4f6a63; transform: translate(3px, 5px); }
-.lg-face { background-color: #6f8f86; background-image: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0) 50%, rgba(0,0,0,.05)); border-radius: 7px; }
-.lg-rim { inset: 3px !important; background-color: #eef1ef; }
-.lg-in { inset: 5.5px !important; background-color: #6f8f86; background-image: linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.04)); }
+.lg-side { background-color: #00694d; transform: translate(3px, 5px); }
+.lg-face { background-color: #0fa378; background-image: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0) 50%, rgba(0,0,0,.05)); border-radius: 7px; }
+.lg-rim { inset: 3px !important; background-color: #fffaf0; }
+.lg-in { inset: 5.5px !important; background-color: #0fa378; background-image: linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.04)); }
 .lg-gl { inset: 5.5px 5.5px 55% 5.5px !important; background-image: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,0)); }
 .lg-word { position: relative; z-index: 3; display: inline-flex; align-items: flex-end; margin-right: 13%; font-size: 34px; font-weight: 900; letter-spacing: -.06em; line-height: 1; white-space: nowrap; transform: skewX(-9deg); text-shadow: 0 2px 0 rgba(0, 40, 28, .35); transition: background-color .45s ease, color .45s ease, text-shadow .45s ease; }
 .lg-w { position: absolute; left: 0; top: 0; overflow: visible; z-index: 3; fill: currentColor; filter: drop-shadow(0 1px 0 rgba(0, 40, 28, .18)); transition: filter .45s ease; }
 [data-theme="dark"] .lg-w { filter: drop-shadow(0 2px 0 rgba(255, 244, 200, .45)); }
 .lg-w text { font-weight: 900; }
-.lg-sg i { position: absolute; z-index: 3; border-radius: 50%; background: #e4ede9; box-shadow: inset -1px -1px 0 rgba(0,0,0,.25), 0 1px 0 rgba(0,0,0,.25); transition: background-color .45s ease, color .45s ease, text-shadow .45s ease; }
+.lg-sg i { position: absolute; z-index: 3; border-radius: 50%; background: #fff3c4; box-shadow: inset -1px -1px 0 rgba(0,0,0,.25), 0 1px 0 rgba(0,0,0,.25); transition: background-color .45s ease, color .45s ease, text-shadow .45s ease; }
 .lg-pw { position: absolute; z-index: 4; overflow: visible; }
 /* v4.83 도움말 맨 위 사용 지역 안내 */
 .area-note { padding: 10px 12px; border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); font-size: 15px; font-weight: 700; color: var(--ink); }
@@ -414,12 +414,12 @@ body.nav .sugg { display: none; }
 .k-bub.on { background: #1b66d6; border-color: #fff; color: #fff; }
 .mapwrap.rot .k-bub { transform: rotate(calc(-1 * var(--mr, 0deg))) scale(var(--ms, 1)); }
 /* v5.3 길 안내: 낮 = 또렷한 안내선, 밤 = 밝은 귀갓길 */
-body.nav .navtop { display: block; left: max(10px, env(safe-area-inset-left)); width: min(420px, calc(100% - 20px)); padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: #0c2f66; color: #fff; box-shadow: none; }
+body.nav .navtop { display: block; left: max(10px, env(safe-area-inset-left)); width: min(420px, calc(100% - 20px)); padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: #1b66d6; color: #fff; box-shadow: none; }
 .nt-main { display: flex; align-items: center; gap: 14px; padding: 12px 16px; }
 .nt-main svg { flex: none; width: 50px; height: 50px; }
 .nt-main b { display: block; font-size: clamp(30px, 9.4vw, 38px); line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .nt-main span { display: block; font-size: 20px; font-weight: 700; line-height: 1.25; }
-.nt-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 7px 16px 8px; background: #1b4a96; font-size: 14px; font-weight: 600; }
+.nt-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 7px 16px 8px; background: #1453b3; font-size: 14px; font-weight: 600; }
 .nt-sub svg { width: 15px; height: 15px; }
 body.night .navtop { background: #0f1b2d; border: 1px solid #31425a; color: #f4f1ea; }
 body.night .nt-main b, body.night .nt-main svg { color: #f2c200; }
@@ -734,7 +734,7 @@ var DATA = window.ANNAERO_DATA;
    키는 코드에 없다. /api/route · /api/search · /api/kakao-key 가 서버(Vercel 환경 변수)에서 키를 꺼내 쓴다 */
 var THEMES = {
   dark: { bg: "#0f1b2d", ink: "#f4f1ea", acc: "#f2c200", big: "#6cb4ff", cctv: "#ff8a65", light: "#f2c200" },
-  light: { bg: "#eef1ef", ink: "#1d2724", acc: "#145b52", big: "#215b98", cctv: "#8a426c", light: "#906000" }
+  light: { bg: "#fffaf0", ink: "#1d2724", acc: "#007a5a", big: "#1b66d6", cctv: "#c2347a", light: "#a05c00" }
 };
 var THEME_KEY = "annaero-v6-theme";
 var C = THEMES.light;
