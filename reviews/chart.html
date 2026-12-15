@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>광주 반려견 리뷰 차트</title>
+<style>
+  :root {
+    --surface: #fcfcfb; --card: #ffffff; --ink: #0b0b0b; --ink-2: #52514e; --ink-3: #7a7974;
+    --grid: #e1e0d9; --line: #e8e7e1; --bar: #2a78d6; --bar-hover: #1f5fae; --chip: #f0efec;
+    --s1: #c43a3a; --s2: #f19b93; --s3: #e2e0d9; --s4: #86b6ef; --s5: #256abf;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --surface: #1a1a19; --card: #222220; --ink: #f0efec; --ink-2: #c3c2b7; --ink-3: #96958c;
+      --grid: #2c2c2a; --line: #33332f; --bar: #3987e5; --bar-hover: #6aa6ee; --chip: #2c2c2a;
+      --s1: #ff8a85; --s2: #c0504b; --s3: #3f3f3b; --s4: #3b7fd4; --s5: #9cc6f5;
+    }
+  }
+  :root[data-theme="dark"] {
+    --surface: #1a1a19; --card: #222220; --ink: #f0efec; --ink-2: #c3c2b7; --ink-3: #96958c;
+    --grid: #2c2c2a; --line: #33332f; --bar: #3987e5; --bar-hover: #6aa6ee; --chip: #2c2c2a;
+    --s1: #ff8a85; --s2: #c0504b; --s3: #3f3f3b; --s4: #3b7fd4; --s5: #9cc6f5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--ink);
+    font: 15px/1.55 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .sub { color: var(--ink-2); margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; margin-bottom: 16px; }
+  .card h2 { font-size: 16px; margin: 0 0 2px; }
+  .card .note { color: var(--ink-2); font-size: 13px; margin: 0 0 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+  .filters button { border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 6px 13px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); margin: 0 0 10px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .row { display: grid; grid-template-columns: minmax(0, 30%) 1fr; align-items: center; gap: 10px; padding: 2px 0; }
+  .row .lab { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+  .row .track { position: relative; height: 22px; border-left: 1px solid var(--grid); display: flex; align-items: center; }
+  .stack { display: flex; gap: 2px; height: 16px; flex: none; }
+  .seg { height: 16px; flex: none; cursor: default; }
+  .stack .seg:last-child { border-radius: 0 4px 4px 0; }
+  .seg:hover, .seg:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .tot { font-size: 12px; color: var(--ink-2); padding-left: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kbar { cursor: default; }
+  .kbar .bar { position: absolute; left: 0; top: 3px; height: 16px; background: var(--bar); border-radius: 0 4px 4px 0; }
+  .kbar .val { position: absolute; top: 1px; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; padding-left: 6px; white-space: nowrap; }
+  .kbar:hover .bar, .kbar:focus .bar { background: var(--bar-hover); }
+  .kbar:focus { outline: 2px solid var(--bar); outline-offset: 2px; border-radius: 4px; }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 13px;
+    padding: 6px 10px; border-radius: 6px; opacity: 0; transition: opacity .1s; z-index: 10; max-width: 280px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--ink-2); font-size: 13px; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 13px; }
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .about { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .about h2 { font-size: 15px; margin: 0 0 6px; }
+  .about ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; }
+  .about li { margin: 3px 0; }
+  code { background: var(--chip); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .track { --maxw: 78%; }
+  @media (max-width: 600px) { .row { grid-template-columns: minmax(0, 38%) 1fr; } .track { --maxw: 48%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>광주 반려견 리뷰 차트</h1>
+  <p class="sub">대상별 별점 분포와 자주 나온 키워드 TOP 10이야. 두 차트는 기준 파일이 달라.</p>
+
+  <section class="card">
+    <h2>대상별 별점 분포</h2>
+    <p class="note">팀원 3명의 <code>reviews.csv</code> 리뷰 259건 · 막대 길이 = 별점이 있는 리뷰 수 · 오른쪽 숫자 = 전체 리뷰 수</p>
+    <div class="legend">
+      <span><i style="background:var(--s1)"></i>1점</span><span><i style="background:var(--s2)"></i>2점</span>
+      <span><i style="background:var(--s3)"></i>3점</span><span><i style="background:var(--s4)"></i>4점</span>
+      <span><i style="background:var(--s5)"></i>5점</span>
+    </div>
+    <div id="c-stars"></div>
+    <details><summary>표로 보기</summary><div class="tablewrap"><table id="tb-stars"></table></div></details>
+  </section>
+
+  <section class="card">
+    <h2>자주 나온 키워드 TOP 10</h2>
+    <p class="note" id="k-note"></p>
+    <div class="filters" role="group" aria-label="자료 종류">
+      <button type="button" data-key="전체" aria-pressed="true">전체</button>
+      <button type="button" data-key="네이버 방문자 리뷰" aria-pressed="false">네이버 방문자 리뷰 (지휘승)</button>
+      <button type="button" data-key="네이버 블로그 후기" aria-pressed="false">네이버 블로그 후기 (이현지)</button>
+      <button type="button" data-key="유튜브" aria-pressed="false">유튜브 (이서림)</button>
+    </div>
+    <div id="c-keywords"></div>
+    <details><summary>표로 보기</summary><table id="tb-keywords"></table></details>
+  </section>
+
+  <section class="about">
+    <h2>읽을 때 알아둘 점</h2>
+    <ul>
+      <li><b>별점 차트와 키워드 차트는 기준 파일이 달라.</b> 공용 <code>reviews/all-reviews.csv</code>에는 별점 열이 없어서, 별점은 팀원 3명의 연습용 파일에서 가져왔어: <code>이현지/teamproject1/practice/reviews.csv</code> 190건, <code>지휘승/reviews/reviews.csv</code> 33건, <code>이서림/연습용/reviews.csv</code> 36건.</li>
+      <li>별점이 비어 있거나 '미표시'인 리뷰 46건은 막대에서 빼고 오른쪽 숫자와 표에만 넣었어. 1913송정역시장은 36건 중 34건이 별점 없음이야.</li>
+      <li>3.5점은 3점, 4.5점은 4점에 넣었어 (5건).</li>
+      <li>대상 이름은 파일에 적힌 그대로야. 그래서 '눈보뛰'와 '눈보뛰애견카페', '디셈버20'과 '디셈버20 펫 카페'처럼 같은 곳이 따로 나올 수 있어.</li>
+      <li>키워드 차트는 <code>reviews/all-reviews.csv</code> 4,059건 중 리뷰 3,869건 기준이야. 카카오맵 장소 정보 190건(이현지)은 리뷰가 아니라서 뺐어.</li>
+      <li>키워드 숫자는 그 말이 나온 리뷰 수야 (한 리뷰에 여러 번 나와도 1번). '이쁘게'는 '예쁘게'로 묶었고, '사장님·원장님·선생님' 같은 호칭과 '너무·정말' 같은 흔한 말은 뺐어.</li>
+      <li>블로그 후기의 [날씨]·[시간대] 같은 칸 이름은 세지 않았어. '휴무'와 '월요일'은 가게 운영 안내 문장에서 많이 나와.</li>
+      <li>유튜브는 32건뿐이라 2건 이상 나온 말만 넣어서 9개야. '걱정'에는 '걱정 없이'처럼 좋은 뜻도 섞여 있어.</li>
+      <li>네이버 방문자 리뷰는 업체당 최대 100건까지만 모았어.</li>
+      <li>만든 날: 2026-11-17</li>
+    </ul>
+  </section>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+const STARS = [{"t":"5·18기념공원","n":38,"none":2,"d":[7,0,0,2,27],"who":"이현지·지휘승"},
+{"t":"1913송정역시장","n":36,"none":34,"d":[0,0,1,0,1],"who":"이서림"},
+{"t":"무등산리프트&모노레일","n":30,"none":0,"d":[10,1,5,5,9],"who":"이현지"},
+{"t":"험프로스터스","n":22,"none":0,"d":[0,1,1,2,18],"who":"이현지"},
+{"t":"광주사직공원","n":17,"none":0,"d":[0,1,2,0,14],"who":"이현지"},
+{"t":"수완호수공원","n":14,"none":0,"d":[1,1,2,2,8],"who":"이현지"},
+{"t":"눈보뛰","n":10,"none":2,"d":[4,0,0,0,4],"who":"이현지·지휘승"},
+{"t":"디셈버20 펫 카페","n":10,"none":1,"d":[0,0,0,1,8],"who":"지휘승"},
+{"t":"개구쟁이","n":9,"none":0,"d":[0,0,0,0,9],"who":"이현지"},
+{"t":"양림동펭귄마을공예거리","n":9,"none":0,"d":[0,0,0,2,7],"who":"이현지"},
+{"t":"디셈버20","n":8,"none":0,"d":[1,0,1,0,6],"who":"이현지"},
+{"t":"휴파크 광산점","n":8,"none":0,"d":[1,2,1,2,2],"who":"이현지"},
+{"t":"조우","n":6,"none":0,"d":[0,0,0,1,5],"who":"이현지"},
+{"t":"카페소이집","n":6,"none":0,"d":[0,0,1,0,5],"who":"이현지"},
+{"t":"눈보뛰애견카페","n":5,"none":4,"d":[0,0,0,0,1],"who":"지휘승"},
+{"t":"오키","n":5,"none":0,"d":[0,0,1,0,4],"who":"이현지"},
+{"t":"폴리파크 광주화정점","n":5,"none":0,"d":[0,0,0,0,5],"who":"이현지"},
+{"t":"폴리파크 남광주점","n":4,"none":1,"d":[0,0,0,0,3],"who":"지휘승"},
+{"t":"광주시민의숲","n":3,"none":0,"d":[0,0,0,2,1],"who":"이현지"},
+{"t":"샘펫스튜디오","n":3,"none":0,"d":[0,0,0,0,3],"who":"이현지"},
+{"t":"송경솥밥 상무점","n":3,"none":0,"d":[0,0,1,2,0],"who":"이현지"},
+{"t":"사소","n":2,"none":0,"d":[0,0,0,0,2],"who":"이현지"},
+{"t":"폴리파크 화정점","n":2,"none":1,"d":[0,0,0,1,0],"who":"지휘승"},
+{"t":"디셈버20펫카페","n":1,"none":0,"d":[0,0,0,0,1],"who":"이현지"},
+{"t":"빈티지399","n":1,"none":1,"d":[0,0,0,0,0],"who":"지휘승"},
+{"t":"패션독 광주본점","n":1,"none":0,"d":[0,0,0,0,1],"who":"이현지"},
+{"t":"펫마트 광주봉선점","n":1,"none":0,"d":[0,0,0,0,1],"who":"지휘승"}];
+const KW = {
+  "전체": { n: 3869, rows: [["미용",1845],["친절",1137],["예쁘게",831],["꼼꼼",566],["스트레스",546],["사진",528],["깔끔",429],["케어",422],["걱정",353],["믿고 맡김",324]] },
+  "네이버 방문자 리뷰": { n: 3708, rows: [["미용",1845],["친절",1137],["예쁘게",828],["꼼꼼",566],["스트레스",545],["사진",522],["깔끔",429],["케어",422],["걱정",347],["믿고 맡김",324]] },
+  "네이버 블로그 후기": { n: 129, rows: [["주말",55],["날씨",55],["사람",40],["휴무",33],["산책",32],["월요일",30],["평일",29],["주차",27],["시원",25],["바람",24]] },
+  "유튜브": { n: 32, rows: [["애견카페",7],["동반",6],["산책",5],["소형견",4],["대형견",4],["식당",3],["사람",3],["목줄",2],["사진",2]] }
+};
+const tip = document.getElementById('tip');
+const fmt = n => n.toLocaleString('ko-KR');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sum = a => a.reduce((x, y) => x + y, 0);
+
+// 별점 분포: 막대 전체 길이는 별점 있는 리뷰 수, 칸 사이 2px 틈
+const maxRated = Math.max(...STARS.map(s => sum(s.d)));
+document.getElementById('c-stars').innerHTML = STARS.map(s => {
+  const rated = sum(s.d);
+  const parts = s.d.map((v, i) => [v, i]).filter(([v]) => v > 0);
+  const gaps = Math.max(0, parts.length - 1) * 2;
+  const segs = parts.map(([v, i]) =>
+    `<div class="seg" tabindex="0" style="width:calc((100% - ${gaps}px) * ${v / rated});background:var(--s${i + 1})" data-tip="${esc(`${s.t} · ${i + 1}점 ${v}건 (별점 있는 ${rated}건 중)`)}"></div>`).join('');
+  const extra = s.none ? ` · 별점 없음 ${s.none}` : '';
+  const width = rated ? `calc(var(--maxw) * ${rated / maxRated} + ${gaps}px)` : '0';
+  return `<div class="row"><div class="lab" title="${esc(s.t)}">${esc(s.t)}</div>
+    <div class="track"><div class="stack" style="width:${width}">${segs}</div><span class="tot">${s.n}건${extra}</span></div></div>`;
+}).join('');
+document.getElementById('tb-stars').innerHTML =
+  '<tr><th>대상</th><th class="n">1점</th><th class="n">2점</th><th class="n">3점</th><th class="n">4점</th><th class="n">5점</th><th class="n">별점 없음</th><th class="n">전체</th><th>모은 사람</th></tr>' +
+  STARS.map(s => `<tr><td>${esc(s.t)}</td>${s.d.map(v => `<td class="n">${v}</td>`).join('')}<td class="n">${s.none}</td><td class="n">${s.n}</td><td>${esc(s.who)}</td></tr>`).join('');
+
+// 키워드 TOP 10
+function renderK(key) {
+  const d = KW[key]; const max = Math.max(...d.rows.map(r => r[1]));
+  document.getElementById('c-keywords').innerHTML = d.rows.map(([name, v], i) => {
+    const w = v / max * 82; const pct = (v / d.n * 100).toFixed(1);
+    return `<div class="row kbar" tabindex="0" data-tip="${esc(`${i + 1}위 ${name}: ${fmt(v)}건 (리뷰의 ${pct}%)`)}">
+      <div class="lab">${esc(name)}</div>
+      <div class="track"><div class="bar" style="width:${w}%"></div><div class="val" style="left:${w}%">${fmt(v)}</div></div></div>`;
+  }).join('');
+  document.getElementById('tb-keywords').innerHTML = '<tr><th>순위</th><th>키워드</th><th class="n">리뷰 수</th></tr>' +
+    d.rows.map(([n, v], i) => `<tr><td>${i + 1}</td><td>${esc(n)}</td><td class="n">${fmt(v)}</td></tr>`).join('');
+  document.getElementById('k-note').textContent = `reviews/all-reviews.csv · ${key} ${fmt(d.n)}건 · 그 말이 나온 리뷰 수`;
+  document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.key === key));
+}
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => renderK(b.dataset.key)));
+renderK('전체');
+
+function showTip(el, x, y) {
+  tip.textContent = el.dataset.tip; tip.style.opacity = 1;
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.min(x + 12, innerWidth - r.width - 8) + 'px';
+  tip.style.top = Math.max(8, y - r.height - 10) + 'px';
+}
+document.addEventListener('mousemove', e => { const el = e.target.closest('[data-tip]'); if (el) showTip(el, e.clientX, e.clientY); else tip.style.opacity = 0; });
+document.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el) { const b = el.getBoundingClientRect(); showTip(el, b.left + b.width / 2, b.top); } });
+document.addEventListener('focusout', () => { tip.style.opacity = 0; });
+</script>
+</body>
+</html>

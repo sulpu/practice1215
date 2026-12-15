@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>챠밍 제품 찾기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" media="print" onload="this.media='all'">
+<style>
+/* 색은 코즈볼 공식 홈페이지(cosballgroup.com/59)에 맞춤: 대표색 보라, 단계별 파랑 · 분홍 · 초록 · 보라
+   --c = 홈페이지 색 그대로(선 · 그림), --d = 글자가 잘 읽히게 조금 진하게 */
+:root{--ink:#363636;--strong:#212121;--sub:#666;--line:#e8e8ec;--soft:#f6f6f8;--brand:#6e297f}
+.s1{--c:#0089de;--d:#0073bd}
+.s2{--c:#f74d88;--d:#d22a66}
+.s3{--c:#37bd95;--d:#157a5b}
+.s4{--c:#6e297f;--d:#6e297f}
+/* 나머지 제품군 색은 2025 카탈로그의 제품군 색에 맞춤 */
+.l-im{--c:#8a7350;--d:#75603f}
+.l-at{--c:#7d868c;--d:#5b646a}
+.l-ct{--c:#c98a7d;--d:#9c5447}
+.l-sp{--c:#1f3f7f;--d:#1f3f7f}
+.l-st{--c:#2a6a6c;--d:#24595b}
+.l-da{--c:#d6136f;--d:#c01062}
+.l-mn{--c:#3d3d3b;--d:#3d3d3b}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
+.shop{margin:0;color:var(--strong);font-weight:700;font-size:16px}
+.bar a{display:inline-flex;align-items:center;min-height:44px;color:var(--brand);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.intro{padding-top:48px;text-align:center}
+.line{margin:0;color:var(--strong);font-weight:300;font-size:clamp(28px,8vw,48px);line-height:1.2}
+h1{margin:12px 0 10px;color:var(--strong);font-size:22px;line-height:1.4}
+.lead{max-width:30em;margin:0 auto;text-wrap:balance}
+#status{margin:40px 0;padding:20px;background:var(--soft);text-align:center}
+#status[hidden]{display:none}
+#status button{margin-top:12px}
+#lines{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:32px}
+#lines button{min-height:44px;padding:0 14px;border-color:var(--line);color:var(--ink);font-weight:400}
+#lines button[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:#fff;font-weight:700}
+.note{margin:28px 0 -12px;text-align:center;font-size:15px}
+section{margin-top:40px}
+h2{margin:0 0 4px;padding-bottom:12px;border-bottom:2px solid var(--c);color:var(--strong);font-size:20px}
+h2 span{color:var(--d)}
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.card{display:grid;grid-template-columns:132px 1fr;column-gap:20px;align-items:center;padding:28px 0}
+.jar{width:100%;height:auto;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:3px 12px;border:1px solid var(--d);border-radius:99px;background:var(--d);color:#fff;font-size:14px}
+.tag.code{background:#fff;color:var(--d)}
+h3{margin:10px 0 2px;color:var(--strong);font-size:17px;line-height:1.45}
+.meta{margin:0;color:var(--sub);font-size:14px}
+.price small{color:var(--sub);font-weight:400;font-size:14px}
+.price{margin:6px 0 12px;color:var(--strong);font-weight:700;font-size:18px}
+button{min-height:46px;padding:0 16px;border:1px solid var(--brand);border-radius:0;background:#fff;color:var(--brand);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.card button{width:100%}
+button:hover:enabled{background:var(--soft)}
+button:focus-visible,a:focus-visible{outline:3px solid #c39fce;outline-offset:2px}
+button:disabled{cursor:default}
+button.done{background:var(--brand);color:#fff}
+.err{margin:6px 0 0;color:#b3261e;font-size:14px}
+.err:empty{display:none}
+footer{margin-top:56px;padding:28px 0 36px;background:var(--strong);color:#d6d6d6;font-size:14px}
+footer p{margin:0 0 6px}
+footer a{color:#fff;white-space:nowrap;font-weight:700}
+@media(max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .card{grid-template-columns:104px 1fr;column-gap:16px;padding:22px 0}
+  .card+.card{border-top:1px solid var(--line)}
+  .intro{padding-top:36px}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <p class="shop">챠밍 코즈랩&amp;코즈볼</p>
+  <a href="tel:01056232477">전화 문의</a>
+</div></div>
+<header class="wrap intro">
+  <p class="line" lang="en">COSLAB &amp; COSBALL</p>
+  <h1>어떤 제품이 궁금하세요?</h1>
+  <p class="lead">제품군을 고르면 제품이 보여요.<br>궁금한 제품에 “관심 있어요”를 눌러 주세요.</p>
+</header>
+<main class="wrap">
+  <div id="status" role="status">제품을 불러오는 중이에요.</div>
+  <div id="lines" role="group" aria-label="제품군 고르기"></div>
+  <div id="list"></div>
+</main>
+<footer><div class="wrap">
+  <p>버튼을 누르면 제품 번호와 누른 시각만 저장돼요. 이름과 연락처는 받지 않아요.</p>
+  <p>가격은 2026년 12월 14일 공식몰 가격이에요. “2025년 메타21 가격”이라고 적힌 제품은 지금 가격과 다를 수 있어요. 매장 가격과 “가격 문의” 제품은 전화로 물어봐 주세요.</p>
+  <p>전남 광양시 행정1길 8, 201호 · 09:00~19:00 · <a href="tel:01056232477">010-5623-2477</a></p>
+</div></footer>
+<script src="config.js"></script>
+<script>
+const statusBox = document.getElementById('status');
+const listBox = document.getElementById('list');
+const lineBox = document.getElementById('lines');
+
+// 제품군마다 색(css)과 병에 적을 글자(mark), 안내 글(note)
+const LINES = {
+  '프리미엄 코즈랩': { note: '1단계부터 4단계까지 바르는 순서예요.' },
+  '잉글맥스': { css: 'l-im', note: '병의 숫자는 카탈로그의 제품 번호예요. 비타글로우 세럼과 트리플에이 링클 크림은 함께 쓰지 마세요.' },
+  '앳 솔루션': { css: 'l-at', mark: 'AT' },
+  '시투안': { css: 'l-ct', mark: 'CtoAn' },
+  '스포츠': { css: 'l-sp', mark: 'SPORTS' },
+  '스페셜': { css: 'l-st', mark: 'SPECIAL' },
+  '데일리': { css: 'l-da', mark: 'DAILY' },
+  '휴대용': { css: 'l-mn', mark: 'MINI' }
+};
+const markOf = p => p.step ? p.code : p.line === '잉글맥스' ? String(p.sort % 100) : LINES[p.line]?.mark || '';
+
+// Supabase에 요청 보내기. 공개용 키만 쓴다.
+async function api(path, options = {}) {
+  const res = await fetch(CONFIG.url + '/rest/v1/' + path, {
+    ...options,
+    headers: { apikey: CONFIG.publishableKey, 'Content-Type': 'application/json', ...options.headers }
+  });
+  if (!res.ok) throw new Error(res.status + ' ' + await res.text());
+  return res;
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function showMessage(text, retry) {
+  statusBox.hidden = false;
+  statusBox.textContent = text;
+  if (retry) {
+    const b = el('button', '', '다시 불러오기');
+    b.type = 'button';
+    b.onclick = load;
+    statusBox.append(document.createElement('br'), b);
+  }
+}
+
+// "관심 있어요" 한 번 = product_picks 한 줄
+async function pick(product, button, error) {
+  button.disabled = true;
+  button.textContent = '저장하는 중이에요';
+  error.textContent = '';
+  try {
+    await api('product_picks', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({ product_id: product.id })
+    });
+    button.textContent = '관심 제품으로 남겼어요';
+    button.classList.add('done');
+  } catch (e) {
+    console.error(e);
+    button.disabled = false;
+    button.textContent = '관심 있어요';
+    error.textContent = '저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+  }
+}
+
+// 제품 병 그림. 사진 대신 제품군 색으로 그린다. 볼 제품만 병 안에 볼을 넣는다
+function jar(mark, hasBalls) {
+  const box = document.createElement('div');
+  const rows = [[34, 50, 66, 82], [27, 43, 59, 75, 91], [34, 50, 66, 82]];
+  const balls = !hasBalls ? '' : rows.map((xs, i) => xs.map(x =>
+    `<circle cx="${x}" cy="${50 + i * 13}" r="8.5" fill="var(--c)" fill-opacity="${i % 2 ? .3 : .22}" stroke="#fff"/>`).join('')).join('');
+  box.innerHTML = `<svg class="jar" viewBox="0 0 118 150" aria-hidden="true">
+    <rect x="30" y="6" width="58" height="22" rx="3" fill="#c9ccd2"/><rect x="30" y="6" width="18" height="22" rx="3" fill="#e6e8ec"/>
+    <path d="M32 28h54c2 8 17 10 17 26v78c0 8-5 12-12 12H27c-7 0-12-4-12-12V54c0-16 15-18 17-26z" fill="var(--c)" fill-opacity=".07" stroke="var(--c)" stroke-opacity=".35"/>
+    ${balls}
+    <rect x="15" y="84" width="88" height="30" fill="#fff"/><rect x="15" y="84" width="88" height="30" fill="var(--c)" fill-opacity=".16"/>
+    <rect x="15" y="114" width="88" height="16" fill="var(--d)"/>
+    <text x="59" y="107" text-anchor="middle" font-size="22" font-weight="700" fill="var(--d)"></text>
+  </svg>`;
+  const text = box.querySelector('text');
+  text.textContent = mark;
+  if (mark.length > 3) { text.setAttribute('font-size', mark.length > 6 ? 17 : 19); text.setAttribute('y', 105); }
+  return box.firstElementChild;
+}
+
+function card(p) {
+  const box = el('article', 'card');
+  const body = el('div');
+  const tags = el('div', 'tags');
+  tags.append(el('span', 'tag', p.care));
+  if (p.step) tags.append(el('span', 'tag code', p.code)); // 공식 코드가 있는 제품만
+  const price = el('p', 'price', p.price == null ? '가격 문의' : p.price.toLocaleString('ko-KR') + '원');
+  const firstSize = p.volume.match(/(\d+개) \/ /); // 용량이 둘이면 앞 용량의 가격
+  if (p.price_note) price.append(el('small', '', ' (' + p.price_note + ')'));
+  else if (p.price != null && firstSize) price.append(el('small', '', ' (' + firstSize[1] + ' 기준)'));
+  const button = el('button', '', '관심 있어요');
+  button.type = 'button';
+  button.setAttribute('aria-label', p.name + ' 관심 있어요');
+  const error = el('p', 'err');
+  error.setAttribute('role', 'alert');
+  button.onclick = () => { button.removeAttribute('aria-label'); pick(p, button, error); };
+  body.append(
+    tags, el('h3', '', p.name), el('p', 'meta', p.volume),
+    price, button, error
+  );
+  box.append(jar(markOf(p), /^0\.\dml/.test(p.volume)), body);
+  return box;
+}
+
+function section(className, titleNodes, items) {
+  const box = el('section', className);
+  const title = el('h2');
+  title.append(...titleNodes);
+  const grid = el('div', 'grid');
+  grid.append(...items.map(card));
+  box.append(title, grid);
+  return box;
+}
+
+// 고른 제품군만 보이기. 다시 그리지 않아서 "남겼어요" 표시가 그대로 남는다
+function show(line) {
+  for (const b of lineBox.children) b.setAttribute('aria-pressed', b.dataset.line === line);
+  for (const g of listBox.children) g.hidden = g.dataset.line !== line;
+}
+
+async function load() {
+  showMessage('제품을 불러오는 중이에요.');
+  listBox.replaceChildren();
+  lineBox.replaceChildren();
+  try {
+    const products = await (await api('products?select=*&order=sort')).json();
+    if (!products.length) return showMessage('아직 보여 드릴 제품이 없어요.');
+    const lines = [...new Set(products.map(p => p.line))];
+    for (const line of lines) {
+      const items = products.filter(p => p.line === line);
+      const info = LINES[line] || {};
+      const button = el('button', '', line + ' ' + items.length);
+      button.type = 'button';
+      button.dataset.line = line;
+      button.onclick = () => show(line);
+      lineBox.append(button);
+
+      const group = el('div');
+      group.dataset.line = line;
+      if (info.note) group.append(el('p', 'note', info.note));
+      const steps = [...new Set(items.map(p => p.step))];
+      if (steps[0]) { // 단계가 있는 제품군은 단계별로. 예: 1단계 에센스
+        group.append(...steps.map(step => {
+          const own = items.filter(p => p.step === step);
+          return section('s' + step, [el('span', '', step + '단계'), ' ' + own[0].name.split(' ').pop()], own);
+        }));
+      } else {
+        group.append(section(info.css || 's4', [el('span', '', line), ' ' + items.length + '종'], items));
+      }
+      listBox.append(group);
+    }
+    show(lines[0]);
+    statusBox.hidden = true;
+  } catch (e) {
+    console.error(e);
+    showMessage('제품을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', true);
+  }
+}
+load();
+</script>
+</body>
+</html>

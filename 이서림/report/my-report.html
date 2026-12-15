@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>안내로 마케팅 리포트 — 이서림 (12/9)</title>
+<style>
+  :root{--ink:#1d2433;--sub:#5b6475;--line:#e3e6ec;--bg:#f7f8fa;--night:#1f2a44;--lamp:#f4c542;--ok:#2f7d4f;--warn:#b5532c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  header{background:var(--night);color:#fff;padding:28px 20px}
+  header h1{margin:0 0 6px;font-size:24px}
+  header p{margin:0;color:#c9d2e6;font-size:14px}
+  main{max-width:880px;margin:0 auto;padding:20px}
+  section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+  h2{margin:0 0 12px;font-size:19px;display:flex;gap:10px;align-items:center}
+  h2 .n{background:var(--lamp);color:var(--night);border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .stat{background:var(--bg);border-radius:10px;padding:14px}
+  .stat b{display:block;font-size:26px}
+  .stat small{color:var(--sub);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+  th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+  td.num,th.num{text-align:right}
+  .miss{color:var(--sub)}
+  .note{color:var(--sub);font-size:13px}
+  .tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;background:#eef1f6}
+  .good{color:var(--ok);font-weight:700}.bad{color:var(--warn);font-weight:700}
+  a{color:#2b5fb3;word-break:break-all}
+  @media(max-width:600px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>안내로 마케팅 리포트 — 스레드 담당 이서림</h1>
+  <p>팀 어드민 2026-12-09 14:39 · 게임 어드민 14:26 기준 · 숫자는 모두 횟수(사람 수 아님) · 모르는 칸은 "못 봄" · 원본 기록 <code>이서림/marketing/log.md</code></p>
+</header>
+<main>
+
+<section id="s1">
+  <h2><span class="n">1</span>한눈에: 목표와 지금</h2>
+  <div class="stats">
+    <div class="stat"><small>노출 (목표 300)</small><b class="miss">못 봄</b><small>어드민 노출 칸을 아무 채널도 안 적음</small></div>
+    <div class="stat"><small>방문 (목표 25)</small><b class="good">83</b><small>목표 달성 (332%) · 이 중 스레드 15</small></div>
+    <div class="stat"><small>행동 = 경로 안내 시작 (목표 5)</small><b class="good">65</b><small>목표 달성 (1300%) · 이 중 스레드 3</small></div>
+  </div>
+  <p class="note">목표 세 숫자는 <code>marketing/kpi.md</code> (12/7~12/11). 방문·행동은 팀 어드민 위쪽 큰 숫자. 방문의 78%(65/83)가 "꼬리표 없음"이라, 팀원 시험 방문이 섞였는지는 모름.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>채널별 퍼널 (어드민 숫자)</h2>
+  <h3 style="font-size:15px;margin:6px 0">안내로 팀 어드민 <span class="tag">채널별 성과 · 전체 기간 · 14:39</span></h3>
+  <table id="team">
+    <thead><tr><th>채널</th><th class="num">노출</th><th class="num">방문</th><th class="num">행동</th><th class="num">들어온 비율</th><th class="num">신청 비율</th></tr></thead>
+    <tbody>
+      <tr><td>스레드 (이서림)</td><td class="num miss">못 봄</td><td class="num">15</td><td class="num">3</td><td class="num miss">못 봄</td><td class="num">20%</td></tr>
+      <tr><td>인스타 (이현지)</td><td class="num miss">못 봄</td><td class="num">3</td><td class="num">0</td><td class="num miss">못 봄</td><td class="num">0%</td></tr>
+      <tr><td>당근 (김도현)</td><td class="num miss">못 봄</td><td class="num">0</td><td class="num">0</td><td class="num miss">못 봄</td><td class="num">-</td></tr>
+      <tr><td>블로그 (지휘승)</td><td class="num miss">못 봄</td><td class="num">0</td><td class="num">0</td><td class="num miss">못 봄</td><td class="num">-</td></tr>
+      <tr><td>에브리타임</td><td class="num miss">못 봄</td><td class="num">0</td><td class="num">0</td><td class="num miss">못 봄</td><td class="num">-</td></tr>
+      <tr><td>내로 게임</td><td class="num miss">못 봄</td><td class="num">0</td><td class="num">0</td><td class="num miss">못 봄</td><td class="num">-</td></tr>
+      <tr><td>그 밖 · 꼬리표 없음</td><td class="num miss">못 봄</td><td class="num">65</td><td class="num">60</td><td class="num miss">못 봄</td><td class="num">92.3%</td></tr>
+      <tr><td><b>위쪽 큰 숫자</b></td><td class="num miss">못 봄</td><td class="num"><b>83</b></td><td class="num"><b>65</b></td><td class="num miss">못 봄</td><td class="num">—</td></tr>
+    </tbody>
+  </table>
+  <p class="note">행동 = 경로 안내 시작. 들어온 비율 = 방문 ÷ 노출(노출 못 봄이라 못 봄), 신청 비율 = 행동 ÷ 방문(어드민의 "안내 시작 비율").
+  방문 합 83은 위 숫자와 같지만, <span class="bad">안내 시작 합은 63으로 위 숫자 65와 2 차이 (까닭 모름)</span>.</p>
+  <p class="note">단계 퍼널(단계 기록 시작 뒤만): 방문 5 → 길 검색 1 → 안내 시작 1 → 도착 0. 가장 많이 멈춘 곳은 방문 → 길 검색 (5번 중 4번). 기록 전 방문 78번은 빠져 있어 표본이 작다.</p>
+
+  <h3 style="font-size:15px;margin:14px 0 6px">내로 게임 어드민 <span class="tag">채널 모두 "채널 없음"</span></h3>
+  <table id="game">
+    <thead><tr><th>날짜</th><th class="num">방문</th><th class="num">게임 시작</th><th class="num">완주</th><th class="num">랭킹 등록</th><th class="num">안내로 클릭</th><th class="num">안내로 도착</th></tr></thead>
+    <tbody>
+      <tr><td>2026-12-08</td><td class="num">40</td><td class="num">0</td><td class="num">0</td><td class="num">15</td><td class="num">12</td><td class="num">2</td></tr>
+      <tr><td>2026-12-09</td><td class="num">10</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">0</td><td class="num">2</td></tr>
+      <tr><td><b>합계</b></td><td class="num"><b>50</b></td><td class="num"><b>4</b></td><td class="num"><b>4</b></td><td class="num"><b>18</b></td><td class="num"><b>12</b></td><td class="num"><b>4</b></td></tr>
+    </tbody>
+  </table>
+  <p class="note">게임 시작 · 완주는 12/09 새 버전부터 센다(어드민 안내). 그래서 12/08 랭킹 등록 15 &gt; 게임 시작 0은 오류가 아니다.</p>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>바깥 비교: 비슷한 서비스 2곳 · 시장 숫자 1개</h2>
+  <table>
+    <thead><tr><th>무엇</th><th>숫자</th><th>출처 (12/9 열어서 확인)</th></tr></thead>
+    <tbody>
+      <tr><td>서울안심이 (서울시 귀갓길 앱)</td><td>회원 약 6만 9천 명 중 주요 서비스 이용 약 4만 5천 명 (2026년 9월 말) · App Store 3.5점 · 평가 294개</td><td><a href="https://go.seoul.co.kr/news/newsView.php?id=20261105500117">서울신문 2026-11-05</a> · <a href="https://apps.apple.com/kr/app/id1204100862">App Store</a></td></tr>
+      <tr><td>112신고앱 (경찰청)</td><td>App Store 3.3점 · 평가 272개</td><td><a href="https://apps.apple.com/kr/app/id587758878">App Store</a></td></tr>
+      <tr><td>시장: 광주에서 밤길이 불안하고 인터넷을 쓰는 13세 이상</td><td>약 428,646명 (팀 계산 SAM)</td><td><a href="https://jumin.mois.go.kr/ageStatMonth.do">행정안전부 주민등록 인구</a> × <a href="https://kosis.kr/statHtml/statHtml.do?orgId=101&amp;tblId=DT_1SSSA132R">KOSIS 사회조사 야간 보행</a> × <a href="https://www.etnews.com/20260331000083">인터넷 이용률 97.8%</a> — 계산은 <code>market/size.md</code>. 이 세 원문은 오늘 다시 열지 못함</td></tr>
+    </tbody>
+  </table>
+  <p class="note">비교해 보면: 서울안심이는 서울시 예산으로 약 9년 운영해 회원 약 6만 9천 명이다. 우리는 5일 목표 기간 중 3일째에 방문 83회 · 경로 안내 시작 65회다. 단위가 다르므로(회원 수 · 앱 평가 수 · 횟수) 숫자끼리 직접 견주지는 않는다.</p>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>판단 · 인사이트 · 다음 할 일</h2>
+  <p><b>마케팅이 잘되고 있나:</b> <span class="good">숫자로는 목표 넘김</span> — 방문 83/25, 경로 안내 시작 65/5 (12/11 마감 전 3일째). 노출은 못 봄. 다만 방문의 78%가 꼬리표 없음이라, <b>어느 채널 글 덕인지는 대부분 모른다.</b></p>
+  <p><b>진행:</b> 스레드 첫 글 12/08 올림(3개 이어 올림). 12/9 팀 링크가 꼬리표 주소(annaero-team)로 바뀜(<code>marketing/links.md</code>). 내 v5.4 기록 코드는 깃허브에 올렸고 배포 전.</p>
+  <p><b>인사이트:</b></p>
+  <ul>
+    <li><b>꼬리표 붙은 채널 중 스레드가 1등</b> — 방문 15 · 안내 시작 3 (20%). 인스타 3 · 0, 나머지 채널은 0.</li>
+    <li><b>꼬리표 없음의 안내 시작 비율 92.3%(65번 중 60번)는 너무 높다</b> — 스레드 20%와 차이가 커서, 팀원이 시험으로 누른 기록이 섞였을 수 있다(확인 못 함). 어드민의 "팀원 방문 빼기"를 모두 했는지 확인이 필요하다.</li>
+    <li><b>가장 많이 멈춘 곳은 방문 → 길 검색</b> (5번 중 4번). 첫 화면에서 길 검색까지 이어주는 문구가 약할 수 있다. 다만 표본 5번이라 단정은 못 한다.</li>
+    <li><b>내로 게임은 팀 어드민에서 0</b>인데 게임 어드민은 안내로 도착 4 — 게임 버튼 주소에 꼬리표가 안 넘어가 "꼬리표 없음"으로 섞였을 수 있다.</li>
+    <li><b>게임에서 안내로 클릭 12회 중 도착 4회(33%)</b> — 어드민은 "저장 그림의 QR은 방문 없이 클릭만 늘 수 있다"고 적어, 이 차이가 모두 이탈이라고는 못 한다.</li>
+  </ul>
+  <p><b>다음 할 일:</b> ① 스레드 글 조회 수를 어드민 노출 칸에 적는다 ② 팀원 모두 "팀원 방문 빼기" 했는지 확인 ③ 게임 버튼 링크를 <code>links.md</code>의 naero-game 꼬리표 주소로 바꾼다 ④ 12/10 스레드 2차 글도 꼬리표 링크로 올린다.</p>
+</section>
+
+</main>
+</body>
+</html>

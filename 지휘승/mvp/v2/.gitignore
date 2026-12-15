@@ -1,0 +1,5 @@
+# 진짜 키가 들어간 파일은 올리지 않는다
+config.js
+.env.local
+.env*.local
+node_modules

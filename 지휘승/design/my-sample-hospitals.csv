@@ -1,0 +1,13 @@
+﻿table,row_meaning,status,column,meaning,links_to,ex1,ex2,ex3,ex4,ex5
+hospitals,동물병원 1곳,있음 (이름 확인 3곳 / readme 기준 카카오맵 24시 7곳 중 나머지 이름은 팀 파일에 없음),hospital_id,병원 번호,,V01,V02,V03,,
+hospitals,동물병원 1곳,있음,name,병원 이름 (카드 제목),,24시김승현외과동물메디컬센터,24시스카이동물메디컬센터,나래동물병원,,
+hospitals,동물병원 1곳,있음,gu,구 (광주 5개 구),places.gu,남구,서구,북구,,
+hospitals,동물병원 1곳,있음,dong,동,,확인 필요,확인 필요,운암동,,
+hospitals,동물병원 1곳,있음,open_24h,24시간 진료하는지 (카드의 '24시간 진료'),,확인 필요,확인 필요,확인 필요,,
+hospitals,동물병원 1곳,있음,phone,전화번호 (전화 버튼),,확인 필요,확인 필요,확인 필요,,
+hospitals,동물병원 1곳,있음,address,주소,,확인 필요,확인 필요,확인 필요,,
+hospitals,동물병원 1곳,있음,lat,위도 (거리 0.8km 계산용),,확인 필요,확인 필요,확인 필요,,
+hospitals,동물병원 1곳,있음,lng,경도 (거리 0.8km 계산용),,확인 필요,확인 필요,확인 필요,,
+hospitals,동물병원 1곳,있음,kakao_review_count,카카오맵 리뷰 수,,579,430,확인 필요,,
+hospitals,동물병원 1곳,있음,url,출처 주소,,확인 필요,확인 필요,확인 필요,,
+hospitals,동물병원 1곳,있음,source_file,팀 파일 위치,,readme.md 체크리스트 점수,readme.md 체크리스트 점수,지휘승/광주_반려소비_업체목록.csv id 1101097273 (분류: 용품점·애견용품),,

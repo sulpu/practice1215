@@ -1,0 +1,8 @@
+﻿table,row_meaning,status,column,meaning,links_to,ex1,ex2,ex3,ex4,ex5
+notifications,보호자 1명에게 보낸 알림 1건 (종 아이콘·'알림' 탭),데이터 필요,noti_id,알림 번호,,,,,,
+notifications,보호자 1명에게 보낸 알림 1건 (종 아이콘·'알림' 탭),데이터 필요,user_id,받는 보호자,users.user_id,,,,,
+notifications,보호자 1명에게 보낸 알림 1건 (종 아이콘·'알림' 탭),데이터 필요,caution_id,알려 준 조심할 점,cautions.caution_id,,,,,
+notifications,보호자 1명에게 보낸 알림 1건 (종 아이콘·'알림' 탭),데이터 필요,date,알림 날짜 (그날 날씨·해 지는 시간),weather_daily.date,,,,,
+notifications,보호자 1명에게 보낸 알림 1건 (종 아이콘·'알림' 탭),데이터 필요,message,알림 문장,,,,,,
+notifications,보호자 1명에게 보낸 알림 1건 (종 아이콘·'알림' 탭),데이터 필요,sent_at,보낸 시간,,,,,,
+notifications,보호자 1명에게 보낸 알림 1건 (종 아이콘·'알림' 탭),데이터 필요,is_read,읽었는지,,,,,,

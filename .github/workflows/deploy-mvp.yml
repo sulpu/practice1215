@@ -1,0 +1,33 @@
+# mvp 폴더가 바뀐 커밋이 main에 올라오면 https://annaero-team.vercel.app 에 자동 배포한다.
+# mvp 밖만 바뀌면 돌지 않는다. Actions 탭의 "Run workflow"로 손으로도 돌릴 수 있다.
+# 필요한 비밀값 (Settings → Secrets and variables → Actions): VERCEL_TOKEN · VERCEL_ORG_ID · VERCEL_PROJECT_ID
+# 배포 담당: 김도현
+name: mvp 자동 배포
+
+on:
+  push:
+    branches: [main]
+    paths: ["mvp/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mvp
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vercel에 배포 (mvp 폴더만, mvp.md는 .vercelignore로 뺌)
+        run: npx --yes vercel@latest deploy --prod --yes --token="${{ secrets.VERCEL_TOKEN }}"

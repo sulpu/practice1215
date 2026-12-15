@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>안내로 관리자 (실험용)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--sub:#5b6576;--line:#e2e6ec;--brand:#2f5bd3;--ok:#1d8a4e;--warn:#b7791f;--bad:#c53030;--chip:#eef2fb}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12151b;--card:#1b2029;--ink:#e8ecf2;--sub:#9aa5b5;--line:#2c3340;--brand:#7d9cf0;--ok:#5cc98c;--warn:#e3b05a;--bad:#f07272;--chip:#232b3a}}
+:root[data-theme=dark]{--bg:#12151b;--card:#1b2029;--ink:#e8ecf2;--sub:#9aa5b5;--line:#2c3340;--brand:#7d9cf0;--ok:#5cc98c;--warn:#e3b05a;--bad:#f07272;--chip:#232b3a}
+:root[data-theme=light]{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--sub:#5b6576;--line:#e2e6ec;--brand:#2f5bd3;--ok:#1d8a4e;--warn:#b7791f;--bad:#c53030;--chip:#eef2fb}
+#nMsg:empty{display:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px}
+header h1{margin:0;font-size:18px}
+header p{margin:2px 0 0;color:var(--sub);font-size:13px}
+.badge{display:inline-block;background:var(--warn);color:#fff;border-radius:6px;padding:1px 7px;font-size:12px;margin-left:6px;vertical-align:2px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:var(--bg)}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+nav button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+main{max-width:980px;margin:0 auto;padding:4px 16px 40px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.card h2{margin:0 0 8px;font-size:16px}
+.muted{color:var(--sub);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--chip);border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:22px}
+.kpi span{color:var(--sub);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:13px}
+.tbl{overflow-x:auto}
+.bar{height:10px;background:var(--brand);border-radius:5px;min-width:2px}
+label{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;background:var(--brand);color:#fff;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.btn.bad{background:var(--bad)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.chk li{list-style:none;margin:4px 0}
+.chk{padding:0;margin:0}
+.note{border-left:3px solid var(--brand);padding:8px 12px;margin:8px 0;background:var(--chip);border-radius:0 8px 8px 0}
+.note h3{margin:0;font-size:15px}
+code{background:var(--chip);border-radius:4px;padding:0 4px;font-size:13px}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--sub)}
+</style>
+</head>
+<body>
+<header>
+  <h1>안내로 관리자<span class="badge">실험용 · 배포 안 함</span></h1>
+  <p>팀 Vercel 웹(<code>ads-team2-mvp.vercel.app</code>)을 관리하는 화면 시안이에요. 이 파일은 <code>mvp/</code> 밖에 있어서 Vercel에 올라가지 않아요.</p>
+</header>
+<nav role="tablist" id="tabs">
+  <button data-t="deploy" aria-selected="true">배포 현황</button>
+  <button data-t="logs">길 선택 기록</button>
+  <button data-t="notice">공지사항</button>
+  <button data-t="check">완료 기준</button>
+</nav>
+<main>
+
+<!-- 1 배포 현황 -->
+<section id="deploy" class="on">
+  <div class="card">
+    <h2>지금 배포된 주소</h2>
+    <div class="tbl"><table>
+      <tr><th>주소</th><th>버전</th><th>담당</th><th>상태</th></tr>
+      <tr><td><a href="https://ads-team2-mvp.vercel.app" target="_blank" rel="noopener">ads-team2-mvp.vercel.app</a></td><td>v4.84 (광주 5개 구)</td><td>지휘승 Vercel · 손으로 올림</td><td><span id="st1" class="muted">확인 전</span></td></tr>
+      <tr><td><a href="https://annaero-team.vercel.app" target="_blank" rel="noopener">annaero-team.vercel.app</a></td><td>옛 버전 (12/03)</td><td>김도현</td><td><span id="st2" class="muted">확인 전</span></td></tr>
+    </table></div>
+    <div class="row"><button class="btn ghost" id="ping">주소 열리는지 확인</button></div>
+    <p class="muted">근거: 저장소 <code>readme.md</code> "배포 주소" (2026-12-07 확인). 확인 버튼은 브라우저 보안 때문에 "응답 있음 / 없음"까지만 알 수 있어요.</p>
+  </div>
+  <div class="card">
+    <h2>버전 기록</h2>
+    <div class="tbl"><table id="vers">
+      <tr><th>버전</th><th>폴더</th><th>메모</th></tr>
+    </table></div>
+    <p class="muted">근거: <code>mvp/readme.md</code> 14장 · <code>mvp/v5/README.md</code></p>
+  </div>
+  <div class="card">
+    <h2>지도에 들어간 시설 수 (v4.84)</h2>
+    <div class="grid">
+      <div class="kpi"><b>8,651</b><span>CCTV</span></div>
+      <div class="kpi"><b>23,081</b><span>보안등 (서구·동구·북구)</span></div>
+      <div class="kpi"><b>259</b><span>안전비상벨</span></div>
+      <div class="kpi"><b>30</b><span>경찰 시설</span></div>
+    </div>
+    <p class="muted">빠진 것: 광산구 보안등 10,439행(좌표 없음) · 남구 보안등(동별 합계뿐). 근거: <code>mvp/readme.md</code> 2장 · 14장</p>
+  </div>
+</section>
+
+<!-- 2 길 선택 기록 -->
+<section id="logs">
+  <div class="card">
+    <h2>기록 불러오기</h2>
+    <p class="muted">표 <code>route_choices_v2</code>는 익명으로 넣기만 되고 읽을 수 없어요(<code>지휘승/mvp/v2/schema.sql</code>). 그래서 Supabase Table Editor에서 <b>CSV로 내려받아</b> 여기에 넣어요. 파일은 이 브라우저 안에서만 읽고 어디에도 보내지 않아요.</p>
+    <div class="drop" id="drop">CSV 파일을 여기에 끌어다 놓거나 <input type="file" id="csv" accept=".csv,text/csv" style="width:auto;border:0;background:none"></div>
+    <div class="row"><button class="btn ghost" id="demo">예시 기록으로 보기</button><button class="btn ghost" id="clear">지우기</button></div>
+    <p id="src" class="muted"></p>
+  </div>
+  <div id="stats" hidden>
+    <div class="card">
+      <h2>한눈에</h2>
+      <div class="grid" id="kpis"></div>
+    </div>
+    <div class="card">
+      <h2>고른 길의 기준</h2>
+      <div class="tbl"><table id="tags"></table></div>
+      <p class="muted">핵심 가설: "시설이 많은 길을 보여 주면 추천받은 길을 고른다" (<code>mvp/readme.md</code>). <code>cctv</code> · <code>light</code> 비율이 높을수록 가설에 가까워요.</p>
+    </div>
+    <div class="card">
+      <h2>테스터별 (링크의 ?t=)</h2>
+      <div class="tbl"><table id="testers"></table></div>
+    </div>
+    <div class="card">
+      <h2>최근 기록 20줄</h2>
+      <div class="tbl"><table id="recent"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 공지사항 -->
+<section id="notice">
+  <div class="card">
+    <h2>공지 쓰기 (D18 수리 완료 소식)</h2>
+    <p class="muted">지금 웹에는 공지 화면이 없어요. 여기서 쓴 공지는 이 브라우저에만 임시 저장되고, <code>notices.json</code>으로 내려받아 웹에 붙일 수 있어요. 유저 위치는 넣지 않고 시설 · 구간 위치만 적어요(D17).</p>
+    <label for="nTitle">제목</label><input id="nTitle" maxlength="60" placeholder="예: 화정동 ○○길 보안등 2개 수리 완료">
+    <div class="grid">
+      <div><label for="nType">구분</label><select id="nType"><option>수리 완료</option><option>안내</option><option>업데이트</option></select></div>
+      <div><label for="nGu">구</label><select id="nGu"><option>서구</option><option>동구</option><option>남구</option><option>북구</option><option>광산구</option><option>광주 전체</option></select></div>
+      <div><label for="nDate">날짜</label><input id="nDate" type="date"></div>
+    </div>
+    <label for="nPlace">시설 · 구간 위치 (선택)</label><input id="nPlace" maxlength="80" placeholder="예: 서구 화정로 ○○ 앞 보안등">
+    <label for="nBody">내용</label><textarea id="nBody" maxlength="500" placeholder="무엇이 어떻게 바뀌었는지, 근거(구청 답변 · 날짜)"></textarea>
+    <label for="nSrc">근거 (출처)</label><input id="nSrc" maxlength="120" placeholder="예: 서구청 민원 답변 2026-12-05">
+    <p id="nMsg" class="bad" role="status"></p><div class="row"><button class="btn" id="nAdd">공지 추가</button><button class="btn ghost" id="nExport">notices.json 내려받기</button><button class="btn ghost" id="nCopy">JSON 복사</button></div>
+  </div>
+  <div class="card">
+    <h2>공지 목록 <span class="muted" id="nCount"></span></h2>
+    <div id="nList"></div>
+  </div>
+</section>
+
+<!-- 4 완료 기준 -->
+<section id="check">
+  <div class="card">
+    <h2>완료 기준 진행 (spec.md D1~D21)</h2>
+    <p class="muted">체크는 이 브라우저에만 저장돼요. 팀 공식 상태는 <code>spec/spec.md</code>가 기준이에요.</p>
+    <ul class="chk" id="dlist"></ul>
+    <p id="dsum" class="muted"></p>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  // 안전한 저장소 읽기 · 쓰기
+  function load(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+  function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function el(tag, text, cls){ var e = document.createElement(tag); if(text != null) e.textContent = text; if(cls) e.className = cls; return e; }
+  function row(tbl, cells, head){ var tr = document.createElement('tr'); cells.forEach(function(c){ var td = el(head ? 'th' : 'td'); if(c instanceof Node) td.appendChild(c); else td.textContent = c; tr.appendChild(td); }); tbl.appendChild(tr); }
+
+  // 탭
+  var tabs = document.querySelectorAll('#tabs button');
+  tabs.forEach(function(b){ b.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.setAttribute('aria-selected', x === b); });
+    document.querySelectorAll('section').forEach(function(s){ s.classList.toggle('on', s.id === b.dataset.t); });
+    save('adm_tab', b.dataset.t);
+  }); });
+  var lastTab = load('adm_tab', 'deploy');
+  tabs.forEach(function(b){ if(b.dataset.t === lastTab) b.click(); });
+
+  // 1 배포 현황
+  var VERS = [
+    ['v0','mvp/v0','첫 시안'],['v4.0 ~ v4.4','mvp/v4.0 ~ v4.4','화정동 근처 자체 지도 · 길 3가지 카드'],
+    ['v4.5 ~ v4.8','mvp/v4.5 ~ v4.8','길 고르는 기준 수정 (가장 많은 길의 80% 이상 중 가장 짧은 길)'],
+    ['v4.81 ~ v4.83','mvp/v4.81 ~ v4.83','서구 전체'],['v4.84','mvp/v4.84','광주 5개 구 전체 · 14.3 MB · 지금 배포본'],
+    ['v5','mvp/v5','카카오 지도 + TMAP (미완성 · 12/03 멈춤, 키 필요)']
+  ];
+  var vt = document.getElementById('vers');
+  VERS.forEach(function(v){ row(vt, v); });
+  document.getElementById('ping').addEventListener('click', function(){
+    [['st1','https://ads-team2-mvp.vercel.app'],['st2','https://annaero-team.vercel.app']].forEach(function(p){
+      var s = document.getElementById(p[0]); s.textContent = '확인 중…'; s.className = 'muted';
+      var t = setTimeout(function(){ s.textContent = '응답 없음 (10초)'; s.className = 'bad'; }, 10000);
+      fetch(p[1], {mode:'no-cors', cache:'no-store'}).then(function(){ clearTimeout(t); s.textContent = '응답 있음'; s.className = 'ok'; })
+        .catch(function(){ clearTimeout(t); s.textContent = '응답 없음'; s.className = 'bad'; });
+    });
+  });
+
+  // 2 길 선택 기록
+  function parseCSV(text){
+    var rows = [], cur = [], f = '', q = false;
+    for(var i = 0; i < text.length; i++){
+      var c = text[i];
+      if(q){ if(c === '"'){ if(text[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+      else if(c === '"') q = true;
+      else if(c === ','){ cur.push(f); f = ''; }
+      else if(c === '\n' || c === '\r'){ if(c === '\r' && text[i+1] === '\n') i++; cur.push(f); rows.push(cur); cur = []; f = ''; }
+      else f += c;
+    }
+    if(f !== '' || cur.length){ cur.push(f); rows.push(cur); }
+    rows = rows.filter(function(r){ return r.some(function(x){ return x !== ''; }); });
+    if(!rows.length) return [];
+    var h = rows.shift().map(function(x){ return x.trim().replace(/^﻿/, ''); });
+    return rows.map(function(r){ var o = {}; h.forEach(function(k, j){ o[k] = r[j]; }); return o; });
+  }
+  function num(v){ var n = Number(v); return isFinite(n) ? n : 0; }
+  function demoRows(){
+    var tagsSet = ['cctv','light','main','fast','cctv,light','fast,main'], out = [], seed = 7;
+    function rnd(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for(var i = 0; i < 60; i++){
+      var tg = tagsSet[Math.floor(rnd() * tagsSet.length)], fast = 8 + Math.floor(rnd() * 15), extra = /fast/.test(tg) ? 0 : Math.floor(rnd() * 7);
+      var d = new Date(Date.UTC(2026, 11, 1 + Math.floor(i / 10), 9 + Math.floor(rnd() * 5)));
+      var sess = 's' + i;
+      out.push({created_at:d.toISOString(), session:sess, tester:String(1 + Math.floor(rnd() * 5)), event:'choose', practice:rnd() < .2 ? 'true' : 'false', chosen_tags:tg, cards_count:String(2 + Math.floor(rnd() * 3)), chosen_minutes:String(fast + extra), fast_minutes:String(fast), extra_minutes:String(extra), chosen_cctv:String(Math.floor(rnd() * 12)), chosen_bell:String(Math.floor(rnd() * 3)), chosen_light:String(Math.floor(rnd() * 60)), reroutes:'0'});
+      if(rnd() < .7) out.push({created_at:new Date(d.getTime() + (fast + extra) * 60000).toISOString(), session:sess, tester:out[out.length-1].tester, event:rnd() < .8 ? 'arrive' : 'stop', practice:'false', chosen_tags:tg, cards_count:'0', chosen_minutes:String(fast + extra), fast_minutes:String(fast), extra_minutes:String(extra), chosen_cctv:'0', chosen_bell:'0', chosen_light:'0', reroutes:String(Math.floor(rnd() * 2))});
+    }
+    return out;
+  }
+  function render(rows, label){
+    document.getElementById('src').textContent = label + ' · ' + rows.length + '줄';
+    document.getElementById('stats').hidden = !rows.length;
+    if(!rows.length) return;
+    var choose = rows.filter(function(r){ return r.event === 'choose'; });
+    var real = choose.filter(function(r){ return String(r.practice) !== 'true'; });
+    var arrive = rows.filter(function(r){ return r.event === 'arrive'; }).length;
+    var stop = rows.filter(function(r){ return r.event === 'stop'; }).length;
+    var safe = real.filter(function(r){ return /cctv|light/.test(r.chosen_tags || ''); }).length;
+    var avgExtra = real.length ? real.reduce(function(a, r){ return a + num(r.extra_minutes); }, 0) / real.length : 0;
+    var testers = {}; real.forEach(function(r){ var t = r.tester || '없음'; testers[t] = (testers[t] || 0) + 1; });
+    var k = document.getElementById('kpis'); k.textContent = '';
+    [[real.length, '길 고름 (연습 뺌)'], [choose.length - real.length, '연습 모드'], [real.length ? Math.round(safe / real.length * 100) + '%' : '-', 'CCTV·보안등 길을 고른 비율'], [avgExtra.toFixed(1) + '분', '빠른 길보다 평균 더 걸림'], [arrive, '도착'], [stop, '안내 끝냄']].forEach(function(x){
+      var d = el('div', null, 'kpi'); d.appendChild(el('b', String(x[0]))); d.appendChild(el('span', x[1])); k.appendChild(d);
+    });
+    // 기준별
+    var tc = {}; real.forEach(function(r){ (r.chosen_tags || '').split(',').forEach(function(t){ t = t.trim(); if(t) tc[t] = (tc[t] || 0) + 1; }); });
+    var NAME = {fast:'빠른 길', main:'큰길 우선', cctv:'CCTV 우선', light:'보안등 우선'};
+    var tt = document.getElementById('tags'); tt.textContent = ''; row(tt, ['기준', '횟수', '비율', ''], true);
+    var max = Math.max.apply(null, Object.values(tc).concat([1]));
+    Object.keys(tc).sort(function(a, b){ return tc[b] - tc[a]; }).forEach(function(t){
+      var bar = el('div', null, 'bar'); bar.style.width = (tc[t] / max * 100) + '%';
+      row(tt, [NAME[t] || t, String(tc[t]), Math.round(tc[t] / real.length * 100) + '%', bar]);
+    });
+    var te = document.getElementById('testers'); te.textContent = ''; row(te, ['테스터', '길 고름'], true);
+    Object.keys(testers).sort().forEach(function(t){ row(te, [t, String(testers[t])]); });
+    var re = document.getElementById('recent'); re.textContent = ''; row(re, ['시간', '일', '기준', '더 걸림', 'CCTV', '보안등', '비상벨'], true);
+    rows.slice().sort(function(a, b){ return String(b.created_at).localeCompare(String(a.created_at)); }).slice(0, 20).forEach(function(r){
+      var d = new Date(r.created_at);
+      row(re, [isNaN(d) ? (r.created_at || '') : d.toLocaleString('ko-KR', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'}), {choose:'고름', arrive:'도착', stop:'끝냄'}[r.event] || r.event, r.chosen_tags || '', (r.extra_minutes || 0) + '분', r.chosen_cctv || '0', r.chosen_light || '0', r.chosen_bell || '0']);
+    });
+  }
+  function readFile(f){
+    if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){ var rows = parseCSV(String(rd.result)); if(rows.length && !('event' in rows[0])){ document.getElementById('src').textContent = 'event 열이 없어요. route_choices_v2 표 CSV인지 확인해 주세요.'; document.getElementById('stats').hidden = true; return; } render(rows, f.name); };
+    rd.readAsText(f, 'utf-8');
+  }
+  document.getElementById('csv').addEventListener('change', function(e){ readFile(e.target.files[0]); });
+  var drop = document.getElementById('drop');
+  ['dragover', 'drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); if(ev === 'drop') readFile(e.dataTransfer.files[0]); }); });
+  document.getElementById('demo').addEventListener('click', function(){ render(demoRows(), '예시 기록 (가짜 데이터)'); });
+  document.getElementById('clear').addEventListener('click', function(){ render([], '비움'); document.getElementById('csv').value = ''; });
+
+  // 3 공지사항
+  var NKEY = 'adm_notices', notices = load(NKEY, []);
+  var today = new Date(); document.getElementById('nDate').value = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  function drawNotices(){
+    var box = document.getElementById('nList'); box.textContent = '';
+    document.getElementById('nCount').textContent = notices.length + '개';
+    if(!notices.length){ box.appendChild(el('p', '아직 공지가 없어요.', 'muted')); return; }
+    notices.slice().sort(function(a, b){ return b.date.localeCompare(a.date); }).forEach(function(n){
+      var d = el('div', null, 'note');
+      d.appendChild(el('h3', '[' + n.type + '] ' + n.title));
+      d.appendChild(el('div', n.date + ' · ' + n.gu + (n.place ? ' · ' + n.place : ''), 'muted'));
+      if(n.body) d.appendChild(el('p', n.body));
+      if(n.source) d.appendChild(el('div', '근거: ' + n.source, 'muted'));
+      var del = el('button', '지우기', 'btn ghost'); del.style.marginTop = '6px';
+      del.addEventListener('click', function(){ if(del.dataset.sure){ notices = notices.filter(function(x){ return x.id !== n.id; }); save(NKEY, notices); drawNotices(); } else { del.dataset.sure = 1; del.textContent = '한 번 더 누르면 지워요'; del.className = 'btn bad'; } });
+      d.appendChild(del); box.appendChild(d);
+    });
+  }
+  function v(id){ return document.getElementById(id).value.trim(); }
+  function msg(t){ document.getElementById('nMsg').textContent = t; }
+  // claude.ai 아티팩트 안에서는 내려받기 · 외부 주소 확인이 막혀 있어 버튼을 숨긴다
+  var framed = false; try{ framed = window.top !== window; }catch(e){ framed = true; }
+  if(framed){ ['nExport','ping'].forEach(function(id){ document.getElementById(id).hidden = true; }); }
+  document.getElementById('nAdd').addEventListener('click', function(){
+    if(!v('nTitle')){ msg('제목을 적어 주세요.'); return; }
+    if(v('nType') === '수리 완료' && !v('nSrc')){ msg('수리 완료 공지는 근거(구청 답변 등)를 적어 주세요.'); return; }
+    notices.push({id:Date.now(), title:v('nTitle'), type:v('nType'), gu:v('nGu'), date:v('nDate'), place:v('nPlace'), body:v('nBody'), source:v('nSrc')});
+    msg(''); save(NKEY, notices); ['nTitle', 'nPlace', 'nBody', 'nSrc'].forEach(function(i){ document.getElementById(i).value = ''; }); drawNotices();
+  });
+  function json(){ return JSON.stringify(notices.map(function(n){ return {title:n.title, type:n.type, gu:n.gu, date:n.date, place:n.place, body:n.body, source:n.source}; }), null, 2); }
+  document.getElementById('nExport').addEventListener('click', function(){
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json()], {type:'application/json'})); a.download = 'notices.json'; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  });
+  document.getElementById('nCopy').addEventListener('click', function(){
+    var b = this; (navigator.clipboard ? navigator.clipboard.writeText(json()) : Promise.reject()).then(function(){ b.textContent = '복사됨'; setTimeout(function(){ b.textContent = 'JSON 복사'; }, 1500); }, function(){ msg('복사가 안 돼요. 내려받기를 써 주세요.'); });
+  });
+  drawNotices();
+
+  // 4 완료 기준 (spec/spec.md 2026-12-07 기준 문장 요약)
+  var D = [
+    ['D1','서구 지구대·CCTV·비상벨·보안등 4가지가 lat·lng 표로 모였나'],
+    ['D2','4가지 데이터 이용허락범위를 적었나', true],
+    ['D3','가입 화면에 성별 칸이 있나'],['D4','"모으는 것·쓰는 곳" 동의해야 가입되나'],['D5','가입한 사람이 로그인할 수 있나'],['D6','집 주소를 묻는 칸이 없나'],
+    ['D7','첫 화면에 오늘 해 지는 시간이 "시:분"으로 나오나'],['D8','위치 권한 없이 출발지를 직접 넣을 수 있나'],['D9','위치 권한을 주면 현재 위치가 출발지에 들어가나'],
+    ['D10','도착지를 넣으면 추천 길이 지도에 선으로 나오나'],['D11','길마다 CCTV·비상벨·보안등 개수가 나오나'],['D12','CCTV·보안등 중 무엇을 더 볼지 고를 수 있나'],['D13','빠른 길보다 몇 분 더 걸리는지 나오나'],
+    ['D14','시설 아이콘이 종류마다 다른 모양인가'],['D15','아이콘을 누르면 이름·주소가 보이나'],['D16','의견함 글이 저장되고 팀이 볼 수 있나'],['D17','의견에 유저 위치가 붙지 않나'],
+    ['D18','공지사항 화면에서 수리 완료 소식을 볼 수 있나'],['D19','휴대전화 화면에서 D7·D10·D14가 되나'],['D20','위급 버튼·스카우트·구청 목록·반려견 말투가 없나'],['D21','12/22까지 길 추천을 쓴 사람 100명 이상인가']
+  ];
+  var CKEY = 'adm_checks', checks = load(CKEY, null);
+  if(!checks){ checks = {}; D.forEach(function(d){ if(d[2]) checks[d[0]] = true; }); }
+  var ul = document.getElementById('dlist');
+  function sum(){ var n = D.filter(function(d){ return checks[d[0]]; }).length; document.getElementById('dsum').textContent = n + ' / ' + D.length + ' 완료 (처음 값: spec.md에서 체크된 D2만)'; }
+  D.forEach(function(d){
+    var li = el('li'), lb = el('label'); lb.style.cssText = 'display:flex;gap:8px;color:var(--ink);font-size:14px;margin:0';
+    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.style.width = 'auto'; cb.checked = !!checks[d[0]];
+    cb.addEventListener('change', function(){ checks[d[0]] = cb.checked; save(CKEY, checks); sum(); });
+    lb.appendChild(cb); lb.appendChild(el('span', d[0] + ' ' + d[1])); li.appendChild(lb); ul.appendChild(li);
+  });
+  sum();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 고객 여정 지도 — 광주 안심 귀갓길 (김도현)</title>
+<!-- 원본 표: 김도현/journey/my-journey.md (2026-11-25). 고칠 때는 표를 먼저 고치고 아래 STAGES · BRANCH · PAINS만 바꾼다. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; }
+  body { display: flex; align-items: center; justify-content: center; font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  svg { width: 100vw; height: 100vh; display: block; }
+  text { font-family: inherit; }
+</style>
+</head>
+<body>
+<svg id="map" viewBox="0 0 1820 1272" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+/* ===== DATA — 김도현/journey/my-journey.md 그대로 ===== */
+// mood: 2 좋음 · 1 보통 · 0 나쁨 · null 확인 못 함 / moodImag: 기분이 (상상) / why: 기분 이유 / unk: 근거가 확인 못 함
+const STAGES = [
+  { n: "0. 알기 전", sub: "필요가 생김", mood: 0, why: "사건이 남 일 같지 않다",
+    act: ["21:30 카페 문 닫고 30분 정리", "22:00 퇴근, 혼자 걸어서 집으로", "발소리가 나면 돌아본다 (상상)"],
+    place: ["월계동 개인 카페 앞 (상상)", "광산구 대학교 인근 보행로", "(A2 사건 장소)"], ev: "S1 · A2 · A6" },
+  { n: "1. 지금 쓰는 방법", sub: "", mood: 1, moodImag: true, why: "통화하면 조금 덜 무섭다",
+    act: ["부모님께 \"출발\" 카톡 (상상)", "남친과 스피커폰 통화 (상상)", "골목 피해 빠른 이면도로 (상상)", "귀갓길 표지판은 안 보인다"],
+    place: ["카카오톡 · 스피커폰 (상상)", "여성안심귀갓길 · 표지판"], ev: "A1" },
+  { n: "2. 알게 됨", sub: "", mood: 1, moodImag: true, why: "반신반의", unk: true,
+    act: ["봉사 단체 홍보로 앱을", "알게 된다 (chain.md 5단계)", "사건 뒤라 바로 깔아 봄 (상상)"],
+    place: ["광주 지역 봉사 단체", "앱스토어 검색 화면"], ev: "확인 못 함", note: "간접(안심이): 사건 직후 신청 37배 — B6" },
+  { n: "3. 앱을 처음 엶", sub: "", mood: 2, moodImag: true, why: "길이 한눈에 보여 기대", unk: true,
+    act: ["21:50 정리 마치고 퇴근 전", "카페에서 앱을 연다 (상상)", "🌙 오늘 해 지는 시간 · 지도"],
+    place: ["앱 첫 화면", "카페 카운터 (상상)"], ev: "확인 못 함", note: "간접(안심이): 다운 10만+ · 회원 6.9만 — B2" },
+  { n: "4. 추천을 받음", sub: "", mood: 1, moodImag: true, why: "안전한 길 vs 빠른 길", unk: true,
+    act: ["카페 → 자취방 길을 고른다", "시설 많은 추천 길과", "빠른 이면도로를 비교", "추천 길이 돌아간다 (상상)"],
+    place: ["지도 위 추천 길", "지구대 · CCTV · 비상벨 아이콘"], ev: "확인 못 함" },
+  { n: "5. 실제로 걷기", sub: "", mood: 0, why: "어둠 · 차도 · 발소리",
+    act: ["약 20분, 22:20쯤 도착 (상상)", "인도 없는 이면도로라", "주정차 피해 차도로 (상상)", "한 손엔 통화 중 휴대폰 (상상)"],
+    place: ["원룸촌 이면도로 · 주정차", "비상벨 · CCTV · 보안등"], ev: "A1 · A3 · S2" },
+  { n: "6. 위급할 때", sub: "", mood: 0, why: "가장 무서운 순간",
+    act: ["누가 따라온다고 느끼면", "112 신고 · 안심벨을 누른다", "통화 중 남친에게 알림 (상상)", "와 줄 사람은 멀리 있다 (상상)"],
+    place: ["112 · 안심벨", "구 CCTV 통제실", "(chain.md 7단계)"], ev: "A5", note: "안심이: 출동 124건 / 신고 6,108건 — B4" },
+];
+const BRANCH = [
+  { n: "7-1. 다시 쓴다", count: "4만 5천여 명 (이용률 65%)", src: "B3 · 안심이 기준", mood: 2, moodImag: true, act: ["\"도착\" 카톡 보내고 다음", "알바 날에도 연다 (상상)"] },
+  { n: "7-2. 남에게 권한다", count: "확인 못 함", src: "안심이 평점 3.8 · 3.5만 있음 (B1)", mood: 2, moodImag: true, unk: true, act: ["같은 과 친구 · 알바 동료에게", "링크를 보낸다 (상상)"] },
+  { n: "7-3. 다시 안 쓴다", count: "회원의 약 35%", src: "B3 · 안심이 기준 · 이유 확인 못 함", mood: 0, moodImag: true, act: ["추천 길이 돌아가서 다시", "이면도로로 다닌다 (상상)"] },
+];
+// 불편한 점 — 자료에 적힌 것만. 리뷰가 없어 빈도 = 근거 번호, 강도 = 가장 센 표현 한 줄
+const PAINS = [
+  { s: 1, t: ["55곳을 지정했는데도", "불안감이 여전하다"], ev: "A1 · 리뷰 0건" },
+  { s: 1, t: ["귀갓길 표지판이 없다"], ev: "A1 · 리뷰 0건" },
+  { s: 5, t: ["비상벨이 차량 · 전단지에", "가려졌다"], ev: "A1 · 리뷰 0건" },
+  { s: 5, t: ["\"밤이면 으슥하다\"는 길이", "귀갓길로 지정되지 않았다"], ev: "A3 · 리뷰 0건" },
+  { s: 5, t: ["CCTV가 수백 m 떨어져 있다"], ev: "A3 · 리뷰 0건" },
+  { s: 5, t: ["불안 이유: 안전시설 부족", "광주 여성 20.9%"], ev: "S2 · 통계" },
+  { s: 5, t: ["불안 이유: 인적이 드묾", "광주 여성 17.8%"], ev: "S2 · 통계" },
+  { s: 6, t: ["112 신고 1,700여 건 중", "불안 호소 326건 (18.8%)"], ev: "A5 · 리뷰 0건" },
+];
+
+/* ===== 그리기 ===== */
+const C = { ink: "#1d2330", sub: "#5b6472", gray: "#8a93a3", line: "#b4bac5", unk: "#8a93a3", imag: "#b0457a", red: "#c0392b", redBg: "#fdecea", mood: "#1f3a93", good: "#1e8449", ok: "#e08a00", bad: "#c0392b" };
+const svg = document.getElementById("map"), NS = "http://www.w3.org/2000/svg";
+function el(n, a, t) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.appendChild(e); return e; }
+function txt(x, y, s, size, o = {}) { s = String(s).replace(/\s*\(상상\)/g, ""); const a = { x, y, "font-size": size, fill: o.fill || C.ink, "font-weight": o.bold ? 700 : 400, "text-anchor": o.anchor || "start", "font-style": o.italic ? "italic" : "normal" }; if (o.halo) Object.assign(a, { stroke: "#fff", "stroke-width": 5, "stroke-linejoin": "round", "paint-order": "stroke" }); return el("text", a, s); }
+const defs = el("defs", {});
+const mk = document.createElementNS(NS, "marker");
+for (const [k, v] of Object.entries({ id: "ah", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" })) mk.setAttribute(k, v);
+const mp = document.createElementNS(NS, "path"); mp.setAttribute("d", "M0,0 L10,5 L0,10 z"); mp.setAttribute("fill", C.line); mk.appendChild(mp); defs.appendChild(mk);
+const isImag = s => false; // (상상) 표시는 지도에 그리지 않음 — 원본 표(my-journey.md)에만 남김
+
+const W = 196, G = 22, X0 = 30, X = i => X0 + i * (W + G);
+const BX = X(7) + 14, BW = 1820 - BX - 24;   // 세 갈래 칸
+const SY = 112, SH = 262;                     // 단계 상자
+const MY = { 2: 430, 1: 490, 0: 550 };         // 기분: 좋음 위 · 나쁨 아래
+const PY = 600, PH = 58, PG = 8;               // 불편한 점 상자
+
+// 제목 · 범례
+txt(X0, 44, "내 고객 여정 지도 — 광주 안심 귀갓길", 28, { bold: true });
+txt(X0, 72, "고객 한 명: 김서연 — 밤에 혼자 귀가하는 광주 여성 (1순위 고객) · 원본 김도현/journey/my-journey.md (2026-11-25) · 우리 앱은 아직 없어 3~7은 서울안심이 숫자를 간접 근거로 씀", 14.5, { fill: C.sub });
+let lx = 1240;
+el("rect", { x: lx, y: 28, width: 34, height: 18, rx: 4, fill: "#fff", stroke: C.unk, "stroke-dasharray": "5 3", "stroke-width": 1.5 }); txt(lx + 42, 42, "확인 못 함", 13.5); lx += 130;
+// (페르소나 설정 범례는 지도에서 뺌)
+el("rect", { x: lx, y: 28, width: 34, height: 18, rx: 4, fill: C.redBg, stroke: C.red, "stroke-width": 1.5 }); txt(lx + 42, 42, "불편한 점", 13.5); lx += 110;
+el("line", { x1: lx, y1: 37, x2: lx + 34, y2: 37, stroke: C.mood, "stroke-width": 3 }); txt(lx + 42, 42, "기분 선", 13.5);
+txt(1790, 72, "Top 3: 팀이 아직 고르지 않음 (pain-top3.md 전)", 13.5, { anchor: "end", fill: C.gray, italic: true });
+
+// 단계 상자
+STAGES.forEach((s, i) => {
+  const x = X(i);
+  el("rect", { x, y: SY, width: W, height: SH, rx: 10, fill: "#fff", stroke: s.unk ? C.unk : C.ink, "stroke-width": 1.7, "stroke-dasharray": s.unk ? "8 5" : "none" });
+  txt(x + 12, SY + 26, s.n, 17, { bold: true });
+  if (s.sub) txt(x + W - 12, SY + 26, s.sub, 12, { anchor: "end", fill: C.sub });
+  let y = SY + 50;
+  txt(x + 12, y, "고객이 하는 일", 11, { bold: true, fill: C.gray }); y += 17;
+  s.act.forEach(l => { if (isImag(l)) el("rect", { x: x + 7, y: y - 13, width: W - 14, height: 18, rx: 4, fill: "none", stroke: C.imag, "stroke-dasharray": "4 3", "stroke-width": 1.1 }); txt(x + 12, y, l, 12.5, { fill: isImag(l) ? C.imag : C.ink }); y += 17; });
+  y += 6; txt(x + 12, y, "만나는 곳", 11, { bold: true, fill: C.gray }); y += 17;
+  s.place.forEach(l => { txt(x + 12, y, l, 12.5); y += 17; });
+  txt(x + 12, SY + SH - 12, "근거 " + s.ev, 12, { bold: true, fill: s.unk ? C.gray : C.mood, italic: !!s.unk });
+  if (s.note) txt(x + 12, SY + SH + 16, s.note, 11, { fill: C.gray, italic: true });
+  if (i < STAGES.length - 1) el("path", { d: `M${x + W + 2},${SY + SH / 2} L${X(i + 1) - 2},${SY + SH / 2}`, stroke: C.line, "stroke-width": 2, fill: "none", "marker-end": "url(#ah)" });
+});
+
+// 세 갈래 (다녀온 뒤)
+txt(BX, SY - 12, "7. 다녀온 뒤 — 세 갈래 (건수)", 15, { bold: true });
+const BH = 84, BG = 5;
+BRANCH.forEach((b, k) => {
+  const y = SY + k * (BH + BG);
+  el("rect", { x: BX, y, width: BW, height: BH, rx: 10, fill: "#fff", stroke: b.unk ? C.unk : C.ink, "stroke-width": 1.6, "stroke-dasharray": b.unk ? "8 5" : "none" });
+  txt(BX + 12, y + 20, b.n, 15, { bold: true });
+  b.act.forEach((l, j) => txt(BX + 12, y + 37 + j * 15, l, 11.5, { fill: isImag(l) ? C.imag : C.ink }));
+  txt(BX + 12, y + 67, b.count, 13.5, { bold: true, fill: b.unk ? C.gray : C.mood, italic: !!b.unk });
+  txt(BX + 12, y + 79, b.src, 10, { fill: C.gray });
+  el("path", { d: `M${X(6) + W + 2},${SY + SH / 2} C${BX - 30},${SY + SH / 2} ${BX - 40},${y + BH / 2} ${BX - 2},${y + BH / 2}`, stroke: C.line, "stroke-width": 1.8, fill: "none", "marker-end": "url(#ah)" });
+});
+
+// 기분 선 그래프
+const gx0 = X0, gx1 = 1796;
+txt(X0, 412, "기분 (분홍 점선 = 페르소나에 맞춰 정한 기분)", 15, { bold: true });
+[[2, "좋음", C.good], [1, "보통", C.ok], [0, "나쁨", C.bad]].forEach(([v, l, c]) => {
+  el("line", { x1: gx0 + 50, y1: MY[v], x2: gx1, y2: MY[v], stroke: "#e3e6eb", "stroke-width": 1 });
+  txt(gx0 + 42, MY[v] + 5, l, 13, { anchor: "end", fill: c, bold: true });
+});
+const pts = STAGES.map((s, i) => ({ x: X(i) + W / 2, m: s.mood, imag: !!s.moodImag, why: s.why }))
+  .concat(BRANCH.map((b, k) => ({ x: BX + 40 + k * ((BW - 80) / 2), m: b.mood, imag: !!b.moodImag, lab: b.n.split(".")[0] })));
+function seg(a, b) {
+  const known = a.m != null && b.m != null, solid = known && !a.imag && !b.imag;
+  const ya = a.m != null ? MY[a.m] : MY[1], yb = b.m != null ? MY[b.m] : MY[1];
+  el("line", { x1: a.x, y1: ya, x2: b.x, y2: yb, stroke: solid ? C.mood : (known ? C.imag : C.unk), "stroke-width": solid ? 3 : 2.2, "stroke-dasharray": solid ? "none" : "6 5" });
+}
+for (let i = 0; i < STAGES.length - 1; i++) seg(pts[i], pts[i + 1]);   // 0 → 6
+pts.slice(STAGES.length).forEach(b => seg(pts[STAGES.length - 1], b)); // 6 → 각 갈래
+pts.forEach(p => {
+  const y = p.m != null ? MY[p.m] : MY[1];
+  if (p.m == null) { el("circle", { cx: p.x, cy: y, r: 8, fill: "#fff", stroke: C.unk, "stroke-width": 2, "stroke-dasharray": "3 2" }); txt(p.x, y - 14, "확인 못 함", 11, { anchor: "middle", fill: C.gray, italic: true }); }
+  else if (p.imag) { el("circle", { cx: p.x, cy: y, r: 8, fill: "#fff", stroke: C.imag, "stroke-width": 2, "stroke-dasharray": "3 2" }); txt(p.x, y - 14, p.why || "", 11, { anchor: "middle", fill: C.mood, bold: true, halo: true }); }
+  else { el("circle", { cx: p.x, cy: y, r: 8, fill: C.mood }); if (p.why) txt(p.x, y - 14, p.why, 11, { anchor: "middle", fill: C.mood, bold: true, halo: true }); }
+  if (p.lab) txt(p.x, MY[0] + 28, p.lab, 12, { anchor: "middle", fill: C.sub, bold: true });
+});
+
+// 불편한 점 (빨간 상자)
+const stack = {};
+PAINS.forEach(p => {
+  const k = stack[p.s] = (stack[p.s] || 0) + 1;
+  const x = X(p.s), y = PY + (k - 1) * (PH + PG);
+  el("rect", { x, y, width: W, height: PH, rx: 8, fill: C.redBg, stroke: C.red, "stroke-width": 1.5 });
+  p.t.forEach((l, j) => txt(x + 10, y + 19 + j * 16, l, 12.5, { bold: j === 0 }));
+  txt(x + W - 10, y + PH - 7, p.ev, 11, { anchor: "end", fill: C.red, bold: true });
+});
+STAGES.forEach((s, i) => { if (!stack[i]) txt(X(i) + W / 2, PY + 24, s.unk ? "불편한 점: 확인 못 함" : "불편한 점: 자료에 없음", 12, { anchor: "middle", fill: C.gray, italic: true }); });
+txt(X0, PY - 12, "불편한 점 — 자료에 적힌 것만 (리뷰가 없어 빈도 대신 근거 번호, 강도 대신 원문 표현)", 14, { bold: true, fill: C.red });
+
+// 페르소나 (불편한 점이 없는 2~4단계 아래 빈자리) — my-journey.md "페르소나"
+const PERSONA = [
+  ["누구", "밤에 혼자 귀가하는 광주 여성 (팀 1순위 고객)", "readme", false],
+  ["누구 (세부)", "22세 · 남부대 스포츠레저학과 · 러닝 · 외동", "설정", true],
+  ["사는 곳", "광산구 월계동 원룸 자취 · 부모님 타지 · 자차 없음", "설정", true],
+  ["귀가", "개인 카페 21:30 마감 → 22시 퇴근, 걸어서 약 20분", "설정", true],
+  ["귀갓길", "골목 대신 인도 없는 이면도로 — 주정차로 차도로도", "설정", true],
+  ["지금 하는 방법", "장거리 남친과 스피커폰 통화 · 부모님께 출발·도착 카톡", "설정", true],
+  ["마음", "밤길이 불안 — 광주 여성 47.4% (매우 불안 10.0%)", "S1", false],
+  ["왜 불안한가", "안전시설 부족 20.9% · 인적 드묾 17.8%", "S2", false],
+  ["평소 무서운 이유", "광산구 귀갓길 여고생 피살 — 범인은 스토킹 신고된 사람", "A2·A6", false],
+  ["서연의 마음", "\"알바 뒤 혼자 귀가하는 나와 같다, 운동해도 소용없다\"", "설정", true],
+  ["가장 힘든 순간", "걷는 동안 — 비상벨 가림 · 으슥한 길 · CCTV 멀다", "A1·A3", false],
+  ["바라는 것", "해 지는 시간에 맞춘, CCTV · 비상벨 · 보안등 많은 길", "readme", false],
+  ["받지 않는 정보", "집 위치 · 보호자 연락처", "readme", false],
+  ["아직 모르는 것", "알게 된 길 · 여는 때 · 따라 걷나 · 권하나", "2·3·4·7-2", false],
+];
+const QX = X(2), QW = 3 * W + 2 * G, QY = 680, QH = 372;
+el("rect", { x: QX, y: QY, width: QW, height: QH, rx: 12, fill: "#f4f6fb", stroke: C.mood, "stroke-width": 1.6 });
+txt(QX + 16, QY + 28, "페르소나 — 김서연 (가명) · 22세", 17, { bold: true, fill: C.mood });
+txt(QX + QW - 16, QY + 28, "my-journey.md 페르소나", 11.5, { anchor: "end", fill: C.gray });
+txt(QX + 16, QY + 50, "\"걷는 20분 내내 이 길에 CCTV나 비상벨이 있는지 모른 채 불안하다\" (한 문장 정리)", 12.5, { italic: true, fill: C.sub });
+PERSONA.forEach(([k, v, src, imag], i) => {
+  const y = QY + 76 + i * 21;
+  if (false) el("rect", { x: QX + 10, y: y - 15, width: QW - 20, height: 20, rx: 4, fill: "#fff", stroke: C.imag, "stroke-dasharray": "4 3", "stroke-width": 1.1 });
+  txt(QX + 18, y, k, 12, { bold: true, fill: C.gray });
+  txt(QX + 132, y, v, 12.5, { fill: C.ink });
+  txt(QX + QW - 18, y, src, 11, { anchor: "end", fill: C.mood, bold: true });
+});
+
+// 세어 본 것 · 근거 번호
+const FY = 1092;
+el("line", { x1: X0, y1: FY - 22, x2: 1796, y2: FY - 22, stroke: "#e3e6eb", "stroke-width": 1 });
+txt(X0, FY, "세어 본 것", 15, { bold: true });
+[
+  "불편한 점 8개 (1단계 2 · 5단계 5 · 6단계 1) — 모두 통계 · 기사, 고객이 직접 쓴 리뷰 0건",
+  "확인 못 한 단계 3개 (2 · 3 · 4, 근거) + 갈래 1개 (7-2) / 페르소나로 정한 기분 7곳: 1 · 2 · 3 · 4 · 7-1 · 7-2 · 7-3 / my-evidence.md 늘어난 근거 0",
+  "기분 흐름: 나쁨 → 보통 → 보통 → 좋음 → 보통 → 나쁨 → 나쁨 → (좋음 · 좋음 · 나쁨) — 가장 낮고 불편한 점이 가장 많은 단계는 5. 실제로 걷기 (5개)",
+].forEach((l, k) => txt(X0, FY + 26 + k * 22, "· " + l, 13.5));
+txt(1040, FY, "근거 번호", 15, { bold: true });
+[
+  "S1 · S2  KOSIS 사회조사 2026 광주 (readme.md)",
+  "A1 전남일보 2024-08-20 · A2 매일경제 2026-05-05 · A3 남도일보 2026-05-10",
+  "A5 광주MBC 2026-11-12 · A6 뉴시스 2026-05-14 · B1~B6 서울안심이 (이현지/research/my-company.md)",
+].forEach((l, k) => txt(1040, FY + 26 + k * 22, l, 13, { fill: C.sub }));
+</script>
+</body>
+</html>

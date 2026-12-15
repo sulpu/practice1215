@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>팀 고객 여정 지도 — 광주 안심 귀갓길 (나지우)</title>
+<style>
+  :root{--ink:#1d2433;--sub:#5b6475;--line:#d5d9e2;--bg:#f4f5f8;--card:#fff;--bad:#e0565b;--good:#2f9e6b;--mid:#d9a21b;--navy:#1f2a44}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);padding:28px 32px;width:max-content}
+  h1{font-size:28px;letter-spacing:-.5px}
+  .sub{color:var(--sub);font-size:15px;margin-top:6px;line-height:1.6}
+  .persona{display:flex;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
+  .pc{background:var(--navy);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.5}
+  .pc .k{font-size:12px;color:#a9b4cc}
+  .pc .imag{border-color:#8b97b3;color:#dfe4ee}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 14px;font-size:14px;color:var(--sub);align-items:center}
+  .legend i{display:inline-block;width:26px;height:0;border-top:3px solid var(--navy);vertical-align:middle;margin-right:6px}
+  .legend .dash{border-top-style:dashed}
+  .box-dash{display:inline-block;border:1.5px dashed #9aa1af;border-radius:5px;padding:0 5px;color:#6b7280}
+  .imag{border:1.5px dashed #9aa1af;border-radius:6px;padding:1px 5px;color:#5f6673}
+  .grid{display:grid;grid-template-columns:96px repeat(5,200px) 320px 200px 24px repeat(3,200px);column-gap:8px;position:relative}
+  .lab{font-size:15px;font-weight:700;color:var(--sub);padding-top:10px}
+  .stage{background:var(--card);border-radius:10px;border-top:4px solid var(--navy);padding:10px 11px;font-size:13px;line-height:1.55}
+  .stage h3{font-size:16px;margin-bottom:6px}
+  .stage .k{font-size:12px;font-weight:700;color:var(--sub);margin-top:7px}
+  .stage p{margin:2px 0}
+  .stage.low{border-top-color:var(--bad)}
+  .stage.branch{border-top-color:#64748b}
+  .mood{height:230px;background:var(--card);border-radius:10px}
+  .pains{display:flex;flex-direction:column;gap:7px}
+  .chip{background:var(--card);border:1px solid var(--line);border-left:5px solid #94a3b8;border-radius:8px;padding:7px 9px;font-size:12.5px;line-height:1.45}
+  .chip b{font-size:13.5px}
+  .chip .row{color:var(--sub)}
+  .chip.top{border-left-color:var(--bad);box-shadow:0 0 0 2px #fbd5d6}
+  .chip.none{border-style:dashed;border-left-width:1.5px}
+  .badge{display:inline-block;background:var(--bad);color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;font-size:13px;font-weight:700;margin-right:5px}
+  .zero{color:#9aa1af}
+  .fork{grid-column:10 / span 3;text-align:center;font-size:14px;font-weight:700;color:#475569;border:2px solid #94a3b8;border-bottom:none;border-radius:10px 10px 0 0;height:24px;margin:0 6px}
+  .gap{grid-column:1 / -1;height:10px}
+  .ev{font-size:12px;color:var(--sub);margin-top:6px}
+  svg#mood{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+  .foot{margin-top:16px;font-size:13px;color:var(--sub);line-height:1.7}
+</style>
+</head>
+<body>
+<h1>팀 고객 여정 지도 — 광주 안심 귀갓길</h1>
+<p class="sub">페르소나: <code>김도현/journey/my-journey.md</code> 나지우 (원래 김서연 · 2026-12-03 이름 · 사는 곳 · 알바하는 곳 변경) · 빈도 · 강도 · 리뷰 번호: <code>journey/journey.md</code> 페인포인트 목록 (<code>reviews/all-reviews.csv</code> 179건) · Top 3: <code>journey/pain-top3.md</code></p>
+
+<div class="persona">
+  <div class="pc"><div class="k">누구</div>밤에 혼자 귀가하는 광주 여성 (readme 1순위 고객)</div>
+  <div class="pc"><div class="k">페르소나</div><span class="imag">나지우 · 22세 · 남부대 스포츠레저학과 · 취미 러닝 (상상)</span></div>
+  <div class="pc"><div class="k">사는 곳 · 하는 일</div><span class="imag">서구 쌍촌동 원룸촌 자취 · 화정동 카페 마감 알바 · 외동 · 장거리 연애 · 자차 없음 (상상)</span></div>
+  <div class="pc"><div class="k">귀가</div><span class="imag">21:30 마감 → 22:00 퇴근 → 걸어서 약 16~22분 (상상 · 시간은 안내로 v4.3 계산 값)</span></div>
+</div>
+
+<div class="legend">
+  <span><i></i>기분 선 (자료 근거)</span>
+  <span><i class="dash"></i>점선 · 빈 점 = (상상) · 확인 못 함</span>
+  <span><span class="imag">점선 상자</span> = (상상)</span>
+  <span><span class="box-dash">확인 못 함</span></span>
+  <span><span class="badge">2</span>Top 3 번호 (pain-top3.md)</span>
+</div>
+
+<div class="grid"><div class="fork">다녀온 뒤 세 갈래</div></div>
+
+<div class="grid" id="grid">
+  <div class="lab">단계<br>하는 일<br>만나는 곳</div>
+  <div class="stage"><h3>0. 알기 전 — 필요가 생김</h3>
+    <p><span class="imag">21:30 카페 문을 닫고 정리한 뒤 22시에 퇴근해 혼자 걸어서 집에 간다. 뒤에서 발소리가 나면 돌아본다 (상상)</span></p>
+    <div class="k">만나는 곳</div><p><span class="imag">화정동 개인 카페 앞 · 쌍촌동 원룸촌 골목 (상상)</span></p></div>
+  <div class="stage"><h3>1. 지금 쓰는 방법</h3>
+    <p><span class="imag">부모님께 "출발" 카톡, 남자친구와 이어폰 없이 스피커폰 통화하며 골목 대신 빠른 이면도로로 걷는다 (상상)</span></p>
+    <p>여성안심귀갓길 표지판은 보이지 않는다</p>
+    <div class="k">만나는 곳</div><p><span class="imag">카카오톡 · 휴대폰 스피커폰 (상상)</span> · 여성안심귀갓길 · 귀갓길 표지판</p></div>
+  <div class="stage"><h3>2. 알게 됨</h3>
+    <p>광주 봉사 단체의 홍보로 앱을 알게 된다 (chain.md 5단계 계획)</p>
+    <p><span class="imag">사건 뒤라 바로 깔아 본다 (상상)</span></p>
+    <div class="k">만나는 곳</div><p>광주 지역 봉사 단체 · 앱스토어 검색 화면</p></div>
+  <div class="stage"><h3>3. 앱을 처음 엶</h3>
+    <p><span class="imag">21:50쯤 퇴근 전 카페에서 앱을 열어 🌙 오늘 해 지는 시간과 지도를 본다 (상상)</span></p>
+    <div class="k">만나는 곳</div><p>앱 첫 화면 · <span class="imag">카페 카운터 (상상)</span></p></div>
+  <div class="stage"><h3>4. 추천을 받음</h3>
+    <p>카페 → 자취방 길을 고른다. CCTV · 비상벨 · 보안등이 많은 추천 길과 늘 다니던 빠른 이면도로를 비교한다</p>
+    <p><span class="imag">추천 길이 조금 돌아간다 (상상)</span></p>
+    <div class="k">만나는 곳</div><p>지도 위 추천 길 · 지구대 · CCTV · 비상벨 · 보안등 아이콘</p></div>
+  <div class="stage low"><h3>5. 실제로 걷기 — 불편한 점 가장 많음</h3>
+    <p><span class="imag">약 16~22분을 걸어 22시 20분쯤 도착. 인도 없는 원룸촌 이면도로에서는 주정차 때문에 차도로 걷고, 한 손은 통화 중인 휴대폰에 묶여 있다 (상상)</span></p>
+    <div class="k">만나는 곳</div><p>원룸촌 이면도로 · <span class="imag">주정차 차량 (상상)</span> · 안전비상벨 · 방범 CCTV · 보안등</p></div>
+  <div class="stage"><h3>6. 위급할 때</h3>
+    <p><span class="imag">누가 따라온다고 느끼면 112에 신고하거나 안심벨을 누르고, 통화 중인 남자친구에게 알린다. 직접 와 줄 사람은 없다 (상상)</span></p>
+    <div class="k">만나는 곳</div><p>112 · 안심벨 · 구 CCTV 통제실 (chain.md 7단계)</p></div>
+  <div></div>
+  <div class="stage branch"><h3>7-1. 다시 쓴다</h3>
+    <p><span class="imag">집에 와 부모님께 "도착" 카톡을 보내고, 다음 알바 날에도 앱을 연다 (상상)</span></p>
+    <div class="k">만나는 곳</div><p>앱 · 카카오톡</p>
+    <p class="ev">B3 안심이 주요 서비스 이용 4만 5천여 명 · 이용률 65%</p></div>
+  <div class="stage branch"><h3>7-2. 남에게 권한다</h3>
+    <p><span class="imag">같은 과 친구 · 알바 동료에게 앱 링크를 보낸다 (상상)</span></p>
+    <div class="k">만나는 곳</div><p><span class="imag">카카오톡 (상상)</span></p>
+    <p class="ev"><span class="box-dash">확인 못 함</span> 안심이 평점 3.8 · 3.5만 있음 (B1)</p></div>
+  <div class="stage branch"><h3>7-3. 다시 안 쓴다</h3>
+    <p><span class="imag">추천 길이 돌아가서 다시 빠른 이면도로로 다니고 앱을 열지 않는다 (상상)</span></p>
+    <div class="k">만나는 곳</div><p>원룸촌 이면도로</p>
+    <p class="ev">B3 안심이 회원 35%가 주요 서비스를 안 씀</p></div>
+
+  <div class="gap"></div>
+
+  <div class="lab">기분<br><span style="font-weight:400;font-size:12px">위 = 좋음<br>아래 = 나쁨</span></div>
+  <div class="mood" data-col="0"></div><div class="mood" data-col="1"></div><div class="mood" data-col="2"></div><div class="mood" data-col="3"></div>
+  <div class="mood" data-col="4"></div><div class="mood" data-col="5"></div><div class="mood" data-col="6"></div>
+  <div></div>
+  <div class="mood" data-col="7"></div><div class="mood" data-col="8"></div><div class="mood" data-col="9"></div>
+
+  <div class="gap"></div>
+
+  <div class="lab">불편한 점<br><span style="font-weight:400;font-size:12px">빈도 · 강도<br>· 리뷰 번호</span></div>
+  <div class="pains">
+    <div class="chip"><b>밤길이 불안하다</b><div class="row">빈도 <span class="box-dash">팀 표에 P 번호 없음</span> · 강도 광주 여성 47.4% (매우 불안 10.0%) · S1</div></div>
+  </div>
+  <div class="pains">
+    <div class="chip"><b>P3</b> 55곳을 지정했는데도 불안감이 여전하다<div class="row zero">빈도 0건 · 강도 기사 제목 "55곳 지정에도 불안감 여전" · A1</div></div>
+    <div class="chip"><b>P2</b> 귀갓길 표지판이 없다<div class="row zero">빈도 0건 · 강도 쌍촌동 주민 "지정된 지 몰랐다" · A1</div></div>
+  </div>
+  <div class="pains"><div class="chip none"><span class="box-dash">확인 못 함</span></div></div>
+  <div class="pains"><div class="chip none"><span class="box-dash">확인 못 함</span></div></div>
+  <div class="pains"><div class="chip none"><span class="box-dash">확인 못 함</span></div></div>
+  <div class="pains">
+    <div class="chip top"><span class="badge">2</span><b>P6</b> CCTV가 수백 m 떨어져 있다<div class="row">빈도 15건 · 강도 "CCTV는 수백 m 거리" · A3</div><div class="row">#12 · 25 · 27 · 34 · 36 · 37 · 51 · 56 · 60 · 120 · 126 · 128 · 137 · 169 · 171</div></div>
+    <div class="chip top"><span class="badge">3</span><b>P5</b> 인적이 드물다<div class="row">빈도 10건 (서울 1) · 강도 "인적 드묾" 광주 여성 17.8% · S2</div><div class="row">#14 · 28 · 39 · 41 · 52 · 56 · 58 · 115 · 140 / 서울 73</div></div>
+    <div class="chip"><b>P8</b> "밤이면 으슥하다"는 길이 귀갓길로 지정되지 않았다<div class="row">빈도 6건 (서울 1) · 강도 "밤이면 으슥하다" (예산 문제로 미지정) · A3</div><div class="row">#14 · 25 · 39 · 50 · 52 / 서울 96</div></div>
+    <div class="chip"><b>P7</b> 비상벨이 차량 · 전단지에 가려졌다<div class="row zero">빈도 0건 · 강도 비상벨 가림이 1년 뒤 기사에도 다시 나옴 · A1</div></div>
+    <div class="chip"><b>CCTV 등 안전시설 부족</b><div class="row">빈도 <span class="box-dash">팀 표에 P 번호 없음</span> · 강도 광주 여성 20.9% · S2</div></div>
+  </div>
+  <div class="pains">
+    <div class="chip"><b>P11</b> 위험을 느껴 112에 신고한다<div class="row">빈도 3건 (서울 2) · 강도 112 신고 1,700여 건 중 불안 호소 326건 (18.8%) · A5</div><div class="row">#127 / 서울 100 · 108</div></div>
+  </div>
+  <div></div>
+  <div class="pains"><div class="chip">—</div></div>
+  <div class="pains"><div class="chip none"><span class="box-dash">확인 못 함</span></div></div>
+  <div class="pains"><div class="chip none"><span class="box-dash">쓰지 않는 이유는 확인 못 함</span></div></div>
+
+  <svg id="mood"></svg>
+</div>
+
+<p class="foot">
+  · 단계 · 하는 일 · 만나는 곳 · 기분 · 불편한 점 = <code>김도현/journey/my-journey.md</code> 「고객 여정 표」 그대로 (P 번호 · 빈도 · 강도 · 리뷰 번호만 <code>journey/journey.md</code>에서 붙임) · S · A · B 번호는 김도현 「근거 표」 번호<br>
+  · 빈도 = <code>reviews/all-reviews.csv</code> 179건에서 그 불편이 적힌 글 수 · 서울안심이 후기(61~109번)는 "서울"로 따로 적음 · 회색 글씨 = 리뷰 0건<br>
+  · Top 3 ① P9 "가로등이 없다"(62건)는 나지우(원래 김서연) 표에 불편한 점으로 없어 지도에 넣지 않았다 (5단계 기분 이유 "어둡고"는 상상)
+</p>
+
+<script>
+// [칸, 높이(0 좋음 · 1 보통 · 2 나쁨), (상상)이면 1, 글자]
+const pts=[[0,2,0,'나쁨 — 광산구 사건이 남 일 같지 않다'],[1,1,1,'보통 — 통화하면 덜 무섭다'],[2,1,1,'보통 — 반신반의'],[3,0,1,'좋음 — 길이 한눈에 보여 기대'],
+           [4,1,1,'보통 — 안전한 길 vs 빠른 길'],[5,2,0,'나쁨 — 어둡고, 차도로 걷고, 발소리'],[6,2,0,'나쁨 — 가장 무서운 순간']];
+const br=[[7,0,1,'좋음 — 무사히 왔다는 안도'],[8,0,1,'좋음'],[9,2,1,'나쁨 — 다시 예전처럼 불안']];
+const grid=document.getElementById('grid'), g=grid.getBoundingClientRect(), svg=document.getElementById('mood');
+svg.setAttribute('width',g.width); svg.setAttribute('height',g.height);
+const cells={}; document.querySelectorAll('.mood').forEach(el=>{const b=el.getBoundingClientRect(); cells[el.dataset.col]={x:b.left-g.left+b.width/2, top:b.top-g.top, h:b.height, l:b.left-g.left, w:b.width};});
+const lv=(c,i)=>c.top+[40,c.h/2,c.h-48][i];
+const X=c=>cells[c].x, Y=(c,i)=>lv(cells[c],i);
+const navy='#1f2a44', colr=['#2f9e6b','#d9a21b','#e0565b'];
+let s='';
+for(const k in cells){const c=cells[k]; [0,1,2].forEach(i=>{s+=`<line x1="${c.l+6}" x2="${c.l+c.w-6}" y1="${lv(c,i)}" y2="${lv(c,i)}" stroke="#eceef2" stroke-dasharray="4 5"/>`;});}
+const c0=cells[0]; ['좋음','보통','나쁨'].forEach((t,i)=>{s+=`<text x="${c0.l-8}" y="${lv(c0,i)+5}" text-anchor="end" font-size="13" font-weight="700" fill="${colr[i]}">${t}</text>`;});
+const seg=(a,b,d)=>{s+=`<line x1="${X(a[0])}" y1="${Y(a[0],a[1])}" x2="${X(b[0])}" y2="${Y(b[0],b[1])}" stroke="${navy}" stroke-width="3.5" ${d?'stroke-dasharray="8 6"':''}/>`;};
+for(let i=1;i<pts.length;i++) seg(pts[i-1],pts[i], pts[i-1][2]||pts[i][2]);
+br.forEach(b=>seg(pts[6],b,b[2]));
+const dot=a=>{const x=X(a[0]),y=Y(a[0],a[1]),col=colr[a[1]];
+  s+=`<circle cx="${x}" cy="${y}" r="9" fill="${a[2]?'#fff':col}" stroke="${col}" stroke-width="3" ${a[2]?'stroke-dasharray="3 2"':''}/>`;
+  const w=cells[a[0]].w-16; s+=`<foreignObject x="${x-w/2}" y="${a[1]==2?y+12:y-34}" width="${w}" height="34"><div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font-size:12px;font-weight:700;color:${col};line-height:1.25">${a[3]}</div></foreignObject>`;};
+pts.forEach(dot); br.forEach(dot);
+svg.innerHTML=s;
+</script>
+</body>
+</html>

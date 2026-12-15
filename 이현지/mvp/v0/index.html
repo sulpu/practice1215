@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>귀갓길 비교 v0</title>
+<style>
+  /* 색 세 가지: 글자(ink) · 강조(accent) · 바탕(paper) / 글자 크기 세 단계: 14 · 18 · 28 */
+  :root { --ink:#1f2433; --accent:#4f46e5; --paper:#f6f7fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:14px/1.5 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif; }
+  .wrap { max-width:720px; margin:0 auto; padding:16px; }
+  h1 { margin:0 0 8px; font-size:28px; }
+  h2 { margin:0 0 4px; font-size:18px; }
+  .notice { padding:10px 12px; border:1px solid var(--ink); border-radius:8px; margin-bottom:12px; }
+  #map { height:300px; border:1px solid var(--ink); border-radius:8px; overflow:hidden; }
+  #map svg { width:100%; height:100%; display:block; }
+  .legend { margin:8px 0; display:flex; gap:14px; flex-wrap:wrap; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+  .card { text-align:left; padding:12px; background:var(--paper); color:var(--ink); border:2px solid var(--ink); border-radius:10px; cursor:pointer; font:inherit; }
+  .card.rich { border-color:var(--accent); }
+  .card:hover { background:#fff; }
+  .min { font-size:28px; font-weight:700; }
+  .tag { display:inline-block; margin-top:6px; padding:2px 8px; background:var(--accent); color:var(--paper); border-radius:999px; }
+  #done { display:none; padding:12px; border:2px solid var(--accent); border-radius:10px; }
+  #sample { margin-top:12px; }
+  @media (max-width:520px) { .cards { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>귀갓길 비교</h1>
+  <div class="notice">고른 길을 기록합니다 (위치는 저장하지 않음). 가려는 길을 눌러 주세요.</div>
+  <div id="map"></div>
+  <div class="legend">
+    <span>선: 검은색 = 빠른 길 · 보라색 = 시설이 많은 길</span>
+    <span>○ 감시카메라 · △ 비상벨 · ◇ 지구대</span>
+  </div>
+  <div id="status">길을 찾는 중</div>
+  <div class="cards" id="cards"></div>
+  <div id="done">기록되었습니다. 고맙습니다.</div>
+  <div id="sample"></div>
+  <div id="foot"></div>
+</div>
+
+<script>
+// ===== 설정 (키는 이 칸에만 직접 입력. 저장소에 올리지 마세요) =====
+const CONFIG = {
+  KAKAO_JS_KEY: "",      // 카카오 지도 JavaScript 키 (도메인 제한 설정)
+  TMAP_KEY: "",          // TMAP 보행자 경로 appKey
+  SUPABASE_URL: "",      // 예: https://xxxx.supabase.co
+  SUPABASE_KEY: "",      // anon key
+  SUPABASE_TABLE: "choices",
+  CENTER: { lat: 35.1520, lng: 126.8895 }, // 임시 값 - 서구 중심 좌표로 바꾸기
+  COUNT_TRAFFIC_CCTV: true,               // C-3: 교통단속 CCTV도 시설로 셀지
+  NEAR_M: 30,                             // C-1: 길에서 30 m 안 시설
+  WALK_M_PER_MIN: 67,                     // 도보 약 4 km/h
+  MAX_EXTRA_MIN: null                     // C-2: 몇 분 더까지 추천할지 (null = 제한 없음)
+};
+
+// ===== 시설 데이터 (예시 - 실제 서구 CSV로 교체) =====
+// kind: cctv | cctv_traffic | bell | police, 위치는 CENTER 기준 미터(x동, y북)
+const FACILITIES_SAMPLE_M = [
+  { kind:"cctv", x:60, y:30 }, { kind:"bell", x:150, y:90 }, { kind:"cctv", x:230, y:160 },
+  { kind:"police", x:330, y:230 }, { kind:"cctv", x:450, y:270 }, { kind:"bell", x:560, y:230 },
+  { kind:"cctv", x:660, y:160 }, { kind:"cctv", x:760, y:80 }, { kind:"cctv_traffic", x:450, y:6 },
+  { kind:"bell", x:850, y:20 }
+];
+
+// ===== 좌표 도우미 =====
+const R = 6371000, C = CONFIG.CENTER;
+const kx = Math.cos(C.lat * Math.PI / 180);
+const toXY = p => ({ x:(p.lng - C.lng) * Math.PI / 180 * R * kx, y:(p.lat - C.lat) * Math.PI / 180 * R });
+const toLL = m => ({ lat: C.lat + m.y / R * 180 / Math.PI, lng: C.lng + m.x / (R * kx) * 180 / Math.PI });
+const FACILITIES = FACILITIES_SAMPLE_M
+  .filter(f => CONFIG.COUNT_TRAFFIC_CCTV || f.kind !== "cctv_traffic")
+  .map(f => ({ kind:f.kind, ...toLL(f) }));
+
+function segDist(p, a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y, l2 = dx*dx + dy*dy;
+  let t = l2 ? ((p.x-a.x)*dx + (p.y-a.y)*dy) / l2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(p.x - (a.x + t*dx), p.y - (a.y + t*dy));
+}
+function pathLen(path) {
+  let s = 0; const xy = path.map(toXY);
+  for (let i = 1; i < xy.length; i++) s += Math.hypot(xy[i].x-xy[i-1].x, xy[i].y-xy[i-1].y);
+  return s;
+}
+function countFacilities(path) {
+  const xy = path.map(toXY);
+  return FACILITIES.filter(f => {
+    const p = toXY(f);
+    for (let i = 1; i < xy.length; i++) if (segDist(p, xy[i-1], xy[i]) <= CONFIG.NEAR_M) return true;
+    return false;
+  }).length;
+}
+function makeRoute(path) {
+  const len = pathLen(path), count = countFacilities(path);
+  return { path, len, count, min: Math.max(1, Math.round(len / CONFIG.WALK_M_PER_MIN)), score: count / (len / 100) };
+}
+
+// ===== 후보 길 =====
+let origin, dest, live = !!(CONFIG.KAKAO_JS_KEY && CONFIG.TMAP_KEY);
+
+async function tmapRoute(from, to, via) {
+  const body = { startX:from.lng, startY:from.lat, endX:to.lng, endY:to.lat,
+    reqCoordType:"WGS84GEO", resCoordType:"WGS84GEO", startName:"s", endName:"e" };
+  if (via) body.passList = via.lng + "," + via.lat;
+  const r = await fetch("https://apis.openapi.sk.com/tmap/routes/pedestrian?version=1", {
+    method:"POST", headers:{ "Content-Type":"application/json", appKey:CONFIG.TMAP_KEY }, body:JSON.stringify(body) });
+  if (!r.ok) throw new Error("TMAP " + r.status);
+  const j = await r.json(), path = [];
+  for (const f of j.features) if (f.geometry.type === "LineString")
+    for (const c of f.geometry.coordinates) path.push({ lat:c[1], lng:c[0] });
+  return makeRoute(path);
+}
+
+async function candidates() {
+  if (!live) { // 키가 없을 때: 예시 길 두 개
+    origin = toLL({ x:0, y:0 }); dest = toLL({ x:900, y:0 });
+    const detour = [origin, toLL({x:150,y:90}), toLL({x:330,y:230}), toLL({x:450,y:270}), toLL({x:660,y:160}), toLL({x:760,y:80}), dest];
+    return [makeRoute([origin, dest]), makeRoute(detour)];
+  }
+  const direct = await tmapRoute(origin, dest);
+  const mid = toXY({ lat:(origin.lat+dest.lat)/2, lng:(origin.lng+dest.lng)/2 });
+  const near = FACILITIES.map(f => ({ f, d: Math.hypot(toXY(f).x-mid.x, toXY(f).y-mid.y) }))
+    .sort((a, b) => a.d - b.d).slice(0, 3);
+  const extra = await Promise.allSettled(near.map(n => tmapRoute(origin, dest, n.f)));
+  return [direct, ...extra.filter(e => e.status === "fulfilled").map(e => e.value)];
+}
+
+function pickTwo(list) {
+  const fast = list.reduce((a, b) => b.min < a.min ? b : a);
+  const pool = list.filter(r => r !== fast && (CONFIG.MAX_EXTRA_MIN == null || r.min - fast.min <= CONFIG.MAX_EXTRA_MIN));
+  const rich = pool.length ? pool.reduce((a, b) => b.score > a.score ? b : a) : null;
+  return { fast, rich: rich && rich.score > fast.score ? rich : null };
+}
+
+// ===== 지도 그리기 (이모지 없이 도형으로) =====
+function shape(kind, x, y, s) {
+  const c = "var(--ink)";
+  if (kind === "bell") return `<polygon points="${x},${y-s} ${x+s},${y+s} ${x-s},${y+s}" fill="${c}"/>`;
+  if (kind === "police") return `<polygon points="${x},${y-s} ${x+s},${y} ${x},${y+s} ${x-s},${y}" fill="${c}"/>`;
+  return `<circle cx="${x}" cy="${y}" r="${s}" fill="${c}"/>`;
+}
+function drawMock(fast, rich) {
+  const all = [...fast.path, ...(rich ? rich.path : []), ...FACILITIES].map(toXY);
+  const minX = Math.min(...all.map(p=>p.x)) - 50, maxX = Math.max(...all.map(p=>p.x)) + 50;
+  const minY = Math.min(...all.map(p=>p.y)) - 50, maxY = Math.max(...all.map(p=>p.y)) + 50;
+  const W = maxX - minX, H = maxY - minY, u = Math.max(W, H) / 60;
+  const P = p => { const q = toXY(p); return [q.x - minX, maxY - q.y]; };
+  const line = (r, col) => `<polyline points="${r.path.map(p => P(p).join(",")).join(" ")}" fill="none" stroke="${col}" stroke-width="${u}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const [ox, oy] = P(origin), [dx, dy] = P(dest);
+  document.getElementById("map").innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" fill="none">` +
+    line(fast, "var(--ink)") + (rich ? line(rich, "var(--accent)") : "") +
+    FACILITIES.map(f => { const [x, y] = P(f); return shape(f.kind, x, y, u * 1.4); }).join("") +
+    `<circle cx="${ox}" cy="${oy}" r="${u*2.4}" fill="var(--accent)"/><text x="${ox}" y="${oy-u*3.2}" text-anchor="middle" font-size="${u*3}" fill="var(--ink)">출발</text>` +
+    `<rect x="${dx-u*2.4}" y="${dy-u*2.4}" width="${u*4.8}" height="${u*4.8}" fill="var(--accent)"/><text x="${dx}" y="${dy-u*3.2}" text-anchor="middle" font-size="${u*3}" fill="var(--ink)">도착</text>` +
+    `</svg>`;
+}
+
+function loadKakao() {
+  return new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = "https://dapi.kakao.com/v2/maps/sdk.js?appkey=" + CONFIG.KAKAO_JS_KEY + "&autoload=false";
+    s.onload = () => kakao.maps.load(ok); s.onerror = no; document.head.appendChild(s);
+  });
+}
+function drawKakao(map, fast, rich) {
+  const LL = p => new kakao.maps.LatLng(p.lat, p.lng);
+  const pl = (r, col) => new kakao.maps.Polyline({ map, path:r.path.map(LL), strokeWeight:6, strokeColor:col, strokeOpacity:.9 });
+  pl(fast, "#1f2433"); if (rich) pl(rich, "#4f46e5");
+  const mark = { cctv:"○", cctv_traffic:"○", bell:"△", police:"◇" };
+  FACILITIES.forEach(f => new kakao.maps.CustomOverlay({ map, position:LL(f), content:`<b style="color:#1f2433;font-size:14px">${mark[f.kind]}</b>` }));
+  const b = new kakao.maps.LatLngBounds(); fast.path.concat(rich ? rich.path : []).forEach(p => b.extend(LL(p)));
+  map.setBounds(b);
+}
+
+// ===== 기록 (위치 · 좌표는 저장하지 않음) =====
+const tag = new URLSearchParams(location.search).get("t") || "";
+async function record(chosen, fast, rich) {
+  const row = { tag, chosen, diff_min: rich ? rich.min - fast.min : 0,
+    facilities_fast: fast.count, facilities_rich: rich ? rich.count : 0, chosen_at: new Date().toISOString() };
+  if (CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY) {
+    try {
+      const r = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/" + CONFIG.SUPABASE_TABLE, {
+        method:"POST", headers:{ "Content-Type":"application/json", apikey:CONFIG.SUPABASE_KEY,
+        Authorization:"Bearer " + CONFIG.SUPABASE_KEY, Prefer:"return=minimal" }, body:JSON.stringify(row) });
+      if (r.ok) return;
+    } catch (e) {}
+  }
+  try {
+    const log = JSON.parse(localStorage.getItem("choices") || "[]"); log.push(row);
+    localStorage.setItem("choices", JSON.stringify(log));
+  } catch (e) { console.warn("기록을 저장하지 못했습니다", row); }
+}
+
+// ===== 화면 =====
+function showCards(fast, rich) {
+  const box = document.getElementById("cards");
+  const card = (cls, title, r, extra, key) => `<button class="card ${cls}" data-k="${key}">
+      <h2>${title}</h2><div class="min">${r.min}분</div>
+      <div>시설 ${r.count}개 · ${Math.round(r.len)} m</div>${extra}</button>`;
+  box.innerHTML = card("fast", "빠른 길", fast, "", "fast") +
+    (rich ? card("rich", "시설이 많은 길", rich, `<span class="tag">빠른 길보다 ${rich.min - fast.min}분 더</span>`, "rich") : "");
+  box.onclick = async e => {
+    const b = e.target.closest(".card"); if (!b) return;
+    box.onclick = null; box.style.opacity = .5;
+    await record(b.dataset.k, fast, rich);
+    document.getElementById("done").style.display = "block";
+  };
+}
+
+function setupAdmin() {
+  if (new URLSearchParams(location.search).get("admin") !== "1") return;
+  document.getElementById("foot").innerHTML = '<button id="ex">기록 내보내기 (JSON)</button>';
+  document.getElementById("ex").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([localStorage.getItem("choices") || "[]"], { type:"application/json" }));
+    a.download = "choices.json"; a.click();
+  };
+}
+
+function getOrigin() {
+  return new Promise(res => navigator.geolocation
+    ? navigator.geolocation.getCurrentPosition(p => res({ lat:p.coords.latitude, lng:p.coords.longitude }), () => res(null), { timeout:8000 })
+    : res(null));
+}
+
+(async function main() {
+  const st = document.getElementById("status");
+  setupAdmin();
+  try {
+    let map;
+    if (live) {
+      origin = await getOrigin();
+      if (!origin) { st.textContent = "위치를 허용해 주세요."; return; }
+      dest = C; // 도착지 고르기는 v0 이후 (지도 클릭으로 바꾸기)
+      await loadKakao();
+      map = new kakao.maps.Map(document.getElementById("map"), { center:new kakao.maps.LatLng(origin.lat, origin.lng), level:5 });
+    } else {
+      document.getElementById("sample").textContent = "지도 키가 없어 예시 길과 예시 시설로 보여 주고 있어요. 실제 길과 시설이 아닙니다.";
+    }
+    const { fast, rich } = pickTwo(await candidates());
+    if (live) drawKakao(map, fast, rich); else drawMock(fast, rich);
+    st.textContent = rich ? "" : "시설이 더 많은 다른 길이 없습니다.";
+    showCards(fast, rich);
+  } catch (e) {
+    st.textContent = "길을 불러오지 못했습니다: " + e.message;
+  }
+})();
+</script>
+</body>
+</html>

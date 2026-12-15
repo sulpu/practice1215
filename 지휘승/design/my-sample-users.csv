@@ -1,0 +1,5 @@
+﻿table,row_meaning,status,column,meaning,links_to,ex1,ex2,ex3,ex4,ex5
+users,앱을 쓰는 보호자 1명,데이터 필요,user_id,보호자 번호,,,,,,
+users,앱을 쓰는 보호자 1명,데이터 필요,nickname,닉네임 (말풍선 '주인 닉네임'),,,,,,
+users,앱을 쓰는 보호자 1명,데이터 필요,home_gu,자주 걷는 구 (구 선택 기본값),places.gu,,,,,,
+users,앱을 쓰는 보호자 1명,데이터 필요,alert_on,알림 받기 여부,,,,,,

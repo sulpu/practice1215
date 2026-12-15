@@ -1,0 +1,7 @@
+﻿table,row_meaning,status,column,meaning,links_to,ex1,ex2,ex3,ex4,ex5
+dogs,반려견 1마리 ('우리 아이' 탭),데이터 필요,dog_id,반려견 번호,,,,,,
+dogs,반려견 1마리 ('우리 아이' 탭),데이터 필요,user_id,보호자,users.user_id,,,,,
+dogs,반려견 1마리 ('우리 아이' 탭),데이터 필요,dog_name,부르는 이름,,,,,,
+dogs,반려견 1마리 ('우리 아이' 탭),데이터 필요,size,크기 (소형·중형·대형),,,,,,
+dogs,반려견 1마리 ('우리 아이' 탭),데이터 필요,birth_date,태어난 날,,,,,,
+dogs,반려견 1마리 ('우리 아이' 탭),데이터 필요,heat_sensitive,더위를 타는지 (더운 날 조심할 점 고르기),cautions.caution_kind,,,,,

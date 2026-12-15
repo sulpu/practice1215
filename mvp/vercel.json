@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": { "api/ask.js": { "maxDuration": 60 } },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/v6.1/annaero.html"
+    },
+    {
+      "source": "/data.js",
+      "destination": "/v5.2/data.js"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/posts?cron=1",
+      "schedule": "30 0 * * *"
+    }
+  ]
+}

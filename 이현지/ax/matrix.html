@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>임팩트 × 실현성</title>
+<style>
+  body { margin: 0; padding: 24px; background: #ffffff; color: #1f2328;
+         font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 16px; color: #59636e; font-size: 14px; }
+  svg { width: 100%; max-width: 1120px; height: auto; display: block; }
+  .grid { stroke: #e3e6ea; stroke-width: 1; }
+  .axis { stroke: #59636e; stroke-width: 1.5; }
+  .tick { fill: #59636e; font-size: 13px; }
+  .axis-title { fill: #1f2328; font-size: 15px; font-weight: 700; }
+  .label { fill: #1f2328; font-size: 13px; }
+  .num { font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+  .top3 circle { fill: #2f6fed; stroke: #1b4fc4; stroke-width: 2; }
+  .top3 .num { fill: #ffffff; }
+  .top3 .label { font-weight: 700; fill: #1b4fc4; }
+  .ai circle { fill: #e9ecef; stroke: #6b7280; stroke-width: 2; }
+  .noai circle { fill: #ffffff; stroke: #6b7280; stroke-width: 2; stroke-dasharray: 5 4; }
+  .ai .num, .noai .num { fill: #1f2328; }
+  .legend text { font-size: 13px; fill: #1f2328; }
+</style>
+</head>
+<body>
+<h1>임팩트 × 실현성</h1>
+<p class="sub">아이디어 10개</p>
+
+<svg viewBox="0 0 1120 690" role="img" aria-label="세로 임팩트, 가로 실현성으로 아이디어 10개를 놓은 그림">
+  <!-- 범례 -->
+  <g class="legend" transform="translate(110,18)">
+    <g class="top3"><circle cx="10" cy="10" r="9"/></g><text x="26" y="15">Top 3</text>
+    <g class="ai" transform="translate(110,0)"><circle cx="10" cy="10" r="9"/></g><text x="136" y="15">AI 필요</text>
+    <g class="noai" transform="translate(230,0)"><circle cx="10" cy="10" r="9"/></g><text x="256" y="15">AI 없이 됨 (점선)</text>
+  </g>
+
+  <!-- 격자: 가로 x = 110 + (값-0.5)*190, 세로 y = 600 - (값-0.5)*108 -->
+  <g class="grid">
+    <line x1="205" y1="60" x2="205" y2="600"/>
+    <line x1="395" y1="60" x2="395" y2="600"/>
+    <line x1="585" y1="60" x2="585" y2="600"/>
+    <line x1="775" y1="60" x2="775" y2="600"/>
+    <line x1="965" y1="60" x2="965" y2="600"/>
+    <line x1="110" y1="546" x2="1060" y2="546"/>
+    <line x1="110" y1="438" x2="1060" y2="438"/>
+    <line x1="110" y1="330" x2="1060" y2="330"/>
+    <line x1="110" y1="222" x2="1060" y2="222"/>
+    <line x1="110" y1="114" x2="1060" y2="114"/>
+  </g>
+  <line class="axis" x1="110" y1="600" x2="1060" y2="600"/>
+  <line class="axis" x1="110" y1="60" x2="110" y2="600"/>
+
+  <!-- 눈금 -->
+  <g class="tick" text-anchor="middle">
+    <text x="205" y="622">1</text><text x="395" y="622">2</text><text x="585" y="622">3</text>
+    <text x="775" y="622">4</text><text x="965" y="622">5</text>
+  </g>
+  <g class="tick" text-anchor="end">
+    <text x="98" y="551">1</text><text x="98" y="443">2</text><text x="98" y="335">3</text>
+    <text x="98" y="227">4</text><text x="98" y="119">5</text>
+  </g>
+  <text class="axis-title" x="585" y="660" text-anchor="middle">실현성 →</text>
+  <text class="axis-title" x="40" y="330" text-anchor="middle" transform="rotate(-90 40 330)">임팩트 →</text>
+
+  <!-- 1. 실현성 4 · 임팩트 5 · Top 3 -->
+  <g class="top3">
+    <circle cx="775" cy="114" r="18"/><text class="num" x="775" y="114">1</text>
+    <text class="label" x="775" y="150" text-anchor="middle">파일 우르르 넣으면</text>
+    <text class="label" x="775" y="167" text-anchor="middle">경험으로 정리</text>
+  </g>
+  <!-- 2. 실현성 5 · 임팩트 5 · Top 3 -->
+  <g class="top3">
+    <circle cx="965" cy="114" r="18"/><text class="num" x="965" y="114">2</text>
+    <text class="label" x="965" y="150" text-anchor="middle">빈 칸만 골라</text>
+    <text class="label" x="965" y="167" text-anchor="middle">질문하기</text>
+  </g>
+  <!-- 3. 실현성 4 · 임팩트 4 · Top 3 -->
+  <g class="top3">
+    <circle cx="775" cy="222" r="18"/><text class="num" x="775" y="222">3</text>
+    <text class="label" x="775" y="258" text-anchor="middle">말로 쏟아 놓는</text>
+    <text class="label" x="775" y="275" text-anchor="middle">하루 기록</text>
+  </g>
+  <!-- 4. 실현성 3 · 임팩트 4 -->
+  <g class="ai">
+    <circle cx="585" cy="222" r="18"/><text class="num" x="585" y="222">4</text>
+    <text class="label" x="585" y="258" text-anchor="middle">자소서 문항에 맞는</text>
+    <text class="label" x="585" y="275" text-anchor="middle">소재 찾기</text>
+  </g>
+  <!-- 5. 실현성 4 · 임팩트 3 (9번과 같은 자리라 왼쪽으로 조금 비킴) -->
+  <g class="ai">
+    <circle cx="745" cy="330" r="18"/><text class="num" x="745" y="330">5</text>
+    <text class="label" x="718" y="326" text-anchor="end">역량 태그</text>
+    <text class="label" x="718" y="343" text-anchor="end">자동으로 달기</text>
+  </g>
+  <!-- 9. 실현성 4 · 임팩트 3 (5번과 같은 자리라 오른쪽으로 조금 비킴) -->
+  <g class="noai">
+    <circle cx="805" cy="330" r="18"/><text class="num" x="805" y="330">9</text>
+    <text class="label" x="805" y="366" text-anchor="middle">날짜별 · 태그별로</text>
+    <text class="label" x="805" y="383" text-anchor="middle">다시 보기</text>
+  </g>
+  <!-- 6. 실현성 3 · 임팩트 2 -->
+  <g class="ai">
+    <circle cx="585" cy="438" r="18"/><text class="num" x="585" y="438">6</text>
+    <text class="label" x="585" y="474" text-anchor="middle">같은 경험이 겹치면</text>
+    <text class="label" x="585" y="491" text-anchor="middle">알려 주기</text>
+  </g>
+  <!-- 7. 실현성 5 · 임팩트 3 (8번과 같은 자리라 왼쪽으로 조금 비킴) -->
+  <g class="noai">
+    <circle cx="935" cy="330" r="18"/><text class="num" x="935" y="330">7</text>
+    <text class="label" x="935" y="366" text-anchor="middle">기록 칸 빈 양식</text>
+    <text class="label" x="935" y="383" text-anchor="middle">나눠 주기</text>
+  </g>
+  <!-- 8. 실현성 5 · 임팩트 3 (7번과 같은 자리라 오른쪽으로 조금 비킴) -->
+  <g class="noai">
+    <circle cx="995" cy="330" r="18"/><text class="num" x="995" y="330">8</text>
+    <text class="label" x="995" y="290" text-anchor="middle">정리한 기록을</text>
+    <text class="label" x="995" y="307" text-anchor="middle">내 컴퓨터로 내려받기</text>
+  </g>
+  <!-- 10. 실현성 5 · 임팩트 2 -->
+  <g class="noai">
+    <circle cx="965" cy="438" r="18"/><text class="num" x="965" y="438">10</text>
+    <text class="label" x="965" y="474" text-anchor="middle">올리기 전 개인정보</text>
+    <text class="label" x="965" y="491" text-anchor="middle">지우기 안내</text>
+  </g>
+</svg>
+</body>
+</html>

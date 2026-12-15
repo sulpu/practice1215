@@ -1,0 +1,12 @@
+table,row_meaning,column,meaning,example,links_to
+cautions,장소 1곳의 조심할 점 1건 (지도 핀을 누르면 나오는 '조심할 점' 한 줄),caution_id,조심할 점 번호,C01,
+cautions,장소 1곳의 조심할 점 1건,place_id,어느 장소의 조심할 점인지 (이현지 places의 장소 번호),P05,places.place_id
+cautions,장소 1곳의 조심할 점 1건,caution_type,지도 범례 두 가지 — 반려견 주의구역(다른 반려견·사람 때문에 조심할 곳) / 위험 요소(시설·환경)(시설·자연·날씨·교통 때문에 조심할 것) · 나누는 기준은 김도현 제안이라 팀 확정 필요,위험 요소(시설·환경),
+cautions,장소 1곳의 조심할 점 1건,caution_kind,조심할 점 종류 (야생동물·물림 사고 대응·더위·붐빔·자전거·목줄 미착용·인적 드묾·차량·도로·생활 위험),야생동물,
+cautions,장소 1곳의 조심할 점 1건,detail,무엇을 조심할지 (말풍선 '조심할 점' 줄),산책로에 야생 너구리 출몰,
+cautions,장소 1곳의 조심할 점 1건,condition,적용 조건 — 언제 조심할지 (날씨·시간대 · 자료에 적힌 것만),더운 날,
+cautions,장소 1곳의 조심할 점 1건,source_name,자료를 낸 곳,남도일보 [현장속으로],
+cautions,장소 1곳의 조심할 점 1건,source_date,자료 날짜 (기사일·블로그 작성일·리뷰일),2026-07-06,
+cautions,장소 1곳의 조심할 점 1건,checked_on,팀 파일에서 옮겨 적은 날 (출처 원문을 다시 열어 본 날은 아님),2026-11-23,
+cautions,장소 1곳의 조심할 점 1건,url,출처 주소,https://www.youtube.com/watch?v=7adoRSd6iUM,
+cautions,장소 1곳의 조심할 점 1건,source_file,팀 파일 위치,reviews/all-reviews.csv 번호 262,

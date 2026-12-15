@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안내로 — 피칭덱 (김도현)</title>
+<style>
+  /* 색 3가지: 바탕 #0f1b2d · 글자 #f4f1ea · 강조 #f2c200 (회색은 글자색 투명도) */
+  /* 글자 크기 3단계: 36 · 22 · 16 (1280 x 720 슬라이드 기준) */
+  :root { --bg: #0f1b2d; --ink: #f4f1ea; --acc: #f2c200; --dim: rgba(244, 241, 234, 0.6); --line: rgba(244, 241, 234, 0.16); --box: rgba(244, 241, 234, 0.06); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; color: var(--ink); font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  body { display: grid; place-items: center; overflow: hidden; }
+  .stage { width: 1280px; height: 720px; position: relative; transform-origin: center; }
+  .slide { position: absolute; inset: 0; background: var(--bg); padding: 48px 72px 32px; display: none; flex-direction: column; gap: 24px; }
+  .slide.on { display: flex; }
+  .kicker { font-size: 16px; color: var(--acc); font-weight: 700; letter-spacing: 0.04em; }
+  h1, h2 { font-size: 36px; line-height: 48px; font-weight: 700; }
+  p, li, td, th { font-size: 22px; line-height: 32px; }
+  .s { font-size: 16px; line-height: 24px; }
+  .dim { color: var(--dim); }
+  .acc { color: var(--acc); }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .row { display: flex; gap: 24px; }
+  .box { flex: 1; background: var(--box); border: 1px solid var(--line); border-radius: 16px; padding: 16px 24px; display: flex; flex-direction: column; gap: 8px; }
+  .box.hi { border-color: var(--acc); }
+  .big { font-size: 36px; line-height: 48px; font-weight: 700; color: var(--acc); }
+  .unknown { background: transparent; border: 1px dashed var(--line); color: var(--dim); }
+  .unknown .big { color: var(--dim); }
+  /* 표지 */
+  .cover { justify-content: center; gap: 24px; }
+  .cover .name { margin-top: auto; font-size: 36px; line-height: 48px; font-weight: 700; color: var(--acc); }
+  .cover h1 { max-width: 960px; }
+  /* 문제 막대 */
+  .bars { display: flex; flex-direction: column; gap: 16px; }
+  .bar { display: grid; grid-template-columns: 360px 1fr 96px; align-items: center; gap: 16px; }
+  .bar span { font-size: 22px; }
+  .bar i { display: block; height: 24px; background: var(--acc); border-radius: 4px; }
+  .bar.dimbar i { background: var(--dim); }
+  .bar b { font-size: 22px; text-align: right; }
+  blockquote { font-size: 22px; line-height: 32px; border-left: 4px solid var(--acc); padding-left: 24px; }
+  /* 단계 */
+  .steps { display: flex; gap: 24px; }
+  .step { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .num { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--acc); color: var(--acc); display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+  /* 제품 */
+  .product { display: grid; grid-template-columns: 300px 1fr; gap: 48px; flex: 1; min-height: 0; }
+  .phone { height: 400px; justify-self: center; border: 2px solid var(--line); border-radius: 24px; overflow: hidden; }
+  .phone img { display: block; height: 100%; width: auto; }
+  ul.feat { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  ul.feat li { display: grid; grid-template-columns: 24px 1fr; gap: 16px; }
+  ul.feat li::before { content: ""; width: 12px; height: 12px; margin-top: 10px; background: var(--acc); border-radius: 2px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 4px 16px 4px 0; border-bottom: 1px solid var(--line); }
+  th { font-size: 16px; color: var(--dim); font-weight: 400; }
+  /* BM 흐름 */
+  .flow { display: grid; grid-template-columns: 1fr 64px 1fr 64px 1fr; align-items: stretch; }
+  .arrow { display: grid; place-items: center; color: var(--acc); font-size: 22px; }
+  .nav { position: fixed; right: 16px; top: 8px; font-size: 13px; color: rgba(244, 241, 234, 0.4); }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { background: var(--bg); overflow: visible; display: block; height: auto; }
+    .stage { transform: none !important; width: 1280px; height: auto; }
+    .slide { position: relative; display: flex !important; width: 1280px; height: 720px; page-break-after: always; break-after: page; }
+    .nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- 표지 -->
+  <section class="slide cover on">
+    <div class="name">안내로</div>
+    <h1>밤에 혼자 걸어 귀가하는 광주 서구 시민에게, CCTV · 보안등 · 비상벨이 많은 길을 알려 드립니다.</h1>
+    <p class="dim">L.L.M Academy 광주 2기 · AI 데이터 서비스 2팀 — 이현지 · 이서림 · 지휘승 · 김도현</p>
+    <div class="foot s dim"><span>2026-12-04 발표</span><span>마스코트 내로</span></div>
+  </section>
+
+  <!-- 1 문제 -->
+  <section class="slide">
+    <div class="kicker">1 문제</div>
+    <h2>광주 여성 47.4%는 밤길이 불안하지만, 어느 길이 안전한지 알 방법이 없습니다.</h2>
+    <blockquote>"늦게 돌아오는길에 집 주변이 너무 어두워서 무서웠던 적이 많았습니다"<br><span class="s dim">리뷰 #1 (2025-10-19, 광산구)</span></blockquote>
+    <div class="bars">
+      <div class="bar"><span>가로등이 없고 길이 어둡다</span><i style="width:100%"></i><b>62건</b></div>
+      <div class="bar"><span>CCTV가 없거나 멀다</span><i style="width:24.2%"></i><b>15건</b></div>
+      <div class="bar"><span>지나다니는 사람이 없다</span><i style="width:16.1%"></i><b>10건</b></div>
+    </div>
+    <div class="foot s dim"><span>리뷰 · 민원 179건 중 불편 Top 3 (journey/pain-top3.md) · 밤길 불안 = 약간 + 매우 불안, 광주 여성 13세 이상 (KOSIS 사회조사 2026)</span><span>1 / 5</span></div>
+  </section>
+
+  <!-- 2 해결 -->
+  <section class="slide">
+    <div class="kicker">2 해결</div>
+    <h2>서구 공공데이터로 길마다 시설을 세어, 시설이 많은 길을 걸리는 시간과 함께 보여 드립니다.</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><p>출발 · 도착을 고른다</p><p class="s dim">현재 위치 또는 지도에서 고르기</p></div>
+      <div class="step"><div class="num">2</div><p>길을 비교한다</p><p class="s dim">길마다 거리 · 걸리는 시간 · 30 m 안 시설 수</p></div>
+      <div class="step"><div class="num">3</div><p>골라서 걷는다</p><p class="s dim">GPS로 내 위치를 따라가며 안내</p></div>
+    </div>
+    <div class="row">
+      <div class="box"><span class="s dim">쓰는 데이터 4가지</span><p>CCTV · 보안등 · 안전비상벨 · 지구대</p><span class="s dim">행정안전부 · 광주광역시 · 서구청 · 경찰청 공공데이터</span></div>
+      <div class="box"><span class="s dim">지키는 것</span><p>위치는 휴대폰 안에서만 쓰고 저장하지 않음</p><span class="s dim">참고용이며 안전을 보장하지 않음</span></div>
+    </div>
+    <div class="foot s dim"><span>mvp/mvp.md 핵심 가설 · 걷는 속도 1분에 67 m (가정)</span><span>2 / 5</span></div>
+  </section>
+
+  <!-- 3 제품 -->
+  <section class="slide">
+    <div class="kicker">3 제품</div>
+    <h2>지금 화면(v4.4)은 서구 화정동 둘레를 3D 지도로 그리고, 우선하는 시설별로 길 3가지를 보여 줍니다.</h2>
+    <div class="product">
+      <div class="phone"><img src="product.png" alt="안내로 v4.4 화면: 3D 지도 위 시설 아이콘과 큰길 · CCTV · 보안등 우선 경로 카드"></div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <ul class="feat">
+          <li><span>큰길 · CCTV · 보안등 우선 경로 카드 (거리 · 걸리는 시간)</span></li>
+          <li><span>3D 지도 위 시설 아이콘, 누르면 이름 · 주소 · 두 손가락으로 돌리기</span></li>
+          <li><span>GPS 길 안내 · 즐겨찾기 (이 기기에만 저장) · 다크 / 라이트</span></li>
+        </ul>
+        <table>
+          <tr><th>예: 상무중학교 → 호남대학교 평생교육원</th><th>거리</th><th>걸리는 시간</th></tr>
+          <tr><td>큰길 우선</td><td>1.81 km</td><td>약 27분</td></tr>
+          <tr><td>CCTV 우선</td><td>2.25 km</td><td>약 34분</td></tr>
+          <tr><td>보안등 우선</td><td>2.12 km</td><td>약 32분</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="foot s dim"><span>mvp/v4.4/annaero.html 화면 계산 값 · 지도 © OpenStreetMap 기여자 · 배포 https://annaero-team.vercel.app</span><span>3 / 5</span></div>
+  </section>
+
+  <!-- 4 시장 -->
+  <section class="slide">
+    <div class="kicker">4 시장</div>
+    <h2>첫해 서구에서 데려올 수 있는 사람은 약 218명으로 봅니다.</h2>
+    <div class="row">
+      <div class="box"><span class="s dim">TAM · 전국 13세 이상 밤길이 불안한 사람</span><div class="big">13,326,728명</div><span class="s dim">주민등록 인구 2026-10 × KOSIS 불안 비율 (여 42.1% · 남 14.5%)</span></div>
+      <div class="box"><span class="s dim">SAM · 광주 5개 구 · 밤길 불안 · 인터넷 이용</span><div class="big">약 428,646명</div><span class="s dim">(판단) 광주 여 47.4% · 남 21.7% × 인터넷 이용률 97.8%</span></div>
+      <div class="box hi"><span class="s dim">SOM · 광주 서구 · 출시 첫 1년</span><div class="big">약 218명</div><span class="s dim">(판단) 서울안심이 가입 속도 0.80% ÷ 9.3년을 빌림</span></div>
+    </div>
+    <div class="row">
+      <div class="box unknown"><span class="s">시장 크기 (원)</span><div class="big">모름</div></div>
+      <div class="box unknown"><span class="s">밤에 혼자 걸어 귀가하는 횟수</span><div class="big">모름</div></div>
+    </div>
+    <div class="foot s dim"><span>market/size.md (2026-12-01) · 행정안전부 주민등록 인구 · KOSIS 사회조사 2026 · 2025 인터넷이용실태조사</span><span>4 / 5</span></div>
+  </section>
+
+  <!-- 5 비즈니스 모델 -->
+  <section class="slide">
+    <div class="kicker">5 비즈니스 모델</div>
+    <h2>시민은 무료로 쓰고, 돈은 구청 · 시와 지원 사업에서 받으려 합니다.</h2>
+    <div class="flow">
+      <div class="box"><span class="s dim">시민</span><p>길 추천 · 길 안내</p><div class="big">무료</div></div>
+      <div class="arrow">→</div>
+      <div class="box hi"><span class="s dim">안내로</span><p>시설 데이터로 길을 고르고, 어두운 구간 · 시민 의견을 모은다</p></div>
+      <div class="arrow">→</div>
+      <div class="box"><span class="s dim">구청 · 시 (1순위 후보)</span><p>고칠 구간 목록 · 의견 모음 · 앱 운영</p></div>
+    </div>
+    <table>
+      <tr><th>돈을 내는 쪽 (후보)</th><th>무엇에</th><th>얼마</th></tr>
+      <tr><td>구청 · 시</td><td>고칠 구간 목록 · 앱 운영</td><td class="dim">모름 · 미정</td></tr>
+      <tr><td>지원 사업 (시작 자금)</td><td>청년 공익 활동</td><td class="dim">모름 · 미정</td></tr>
+      <tr><td>배너 광고 (구청이 안 사면)</td><td>안심 제품 광고</td><td class="dim">모름 · 미정</td></tr>
+    </table>
+    <div class="foot s dim"><span>bm/revenue.md · bm/redteam.md · 금액을 아는 후보 0개, 아직 물어본 곳 없음</span><span>5 / 5</span></div>
+  </section>
+
+</div>
+<div class="nav">← → 또는 클릭으로 넘기기 · F 전체 화면 · Ctrl+P로 PDF</div>
+<script>
+  var slides = document.querySelectorAll(".slide"), i = 0, stage = document.getElementById("stage");
+  function show(n) { i = Math.max(0, Math.min(slides.length - 1, n)); slides.forEach(function (s, k) { s.classList.toggle("on", k === i); }); }
+  function fit() { var k = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = "scale(" + k + ")"; }
+  addEventListener("resize", fit); fit();
+  addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") show(i + 1);
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") show(i - 1);
+    else if (e.key === "f" || e.key === "F") { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+  });
+  document.addEventListener("click", function (e) { show(e.clientX > innerWidth / 2 ? i + 1 : i - 1); });
+</script>
+</body>
+</html>

@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>안내로</title>
+<!-- Vercel Web Analytics: 방문 수 측정 (쿠키 없음) -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #eef1ef; --panel: #fff; --card: #f4f6f5; --chip: #e7ece9;
+  --ink: #1d2724; --muted: #54625d; --accent: #145b52; --on-accent: #fff;
+  --line: #dfe6e2; --line2: #a9b9b3; --selection: #e8f3ef;
+  --r-big: #215b98; --r-cctv: #8a426c; --r-light: #906000; --r: 14px;
+  --sh: none;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1b2d; --panel: #0f1b2d; --card: #1a2638; --chip: #1f2b3c;
+  --ink: #f4f1ea; --muted: #afb1b1; --accent: #f2c200; --on-accent: #0f1b2d;
+  --line: #2b3646; --line2: #556070; --selection: #22324a;
+  --r-big: #6cb4ff; --r-cctv: #ff8a65; --r-light: #f2c200; --sh: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+h1, h2, p { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.s { font-size: 13px; line-height: 1.45; }
+.dim { color: var(--muted); }
+main {
+  --side: clamp(340px, 32vw, 414px);
+  min-height: 100dvh; height: 100dvh; display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "top map" "panel map";
+  background: var(--panel);
+}
+.top { grid-area: top; padding: max(12px, env(safe-area-inset-top)) 18px 16px; border-bottom: 1px solid var(--line); min-width: 0; }
+.bar { min-height: 42px; display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+
+.logo { margin-right: auto; line-height: 0; }
+.lg-box { --lgs: .2749; display: block; position: relative; width: calc(232px * var(--lgs)); height: calc(148.8px * var(--lgs)); }
+.lg-k { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(var(--lgs)); }
+.lg-clip { position: absolute; left: 0; top: 0; overflow: hidden; }
+.lg-tilt { position: absolute; top: 0; transform-origin: 50% 100%; background: var(--cat) center / contain no-repeat; }
+.lg-sg { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; color: #fff; filter: drop-shadow(0 2px 2px rgba(5, 30, 22, .14)); transition: background-color .45s ease, color .45s ease, text-shadow .45s ease; }
+.lg-sg > s { position: absolute; inset: 0; clip-path: polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%); transition: background-color .45s ease, color .45s ease, text-shadow .45s ease; }
+.lg-side { background-color: #4f6a63; transform: translate(3px, 5px); }
+.lg-face { background-color: #6f8f86; background-image: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0) 50%, rgba(0,0,0,.05)); border-radius: 7px; }
+.lg-rim { inset: 3px !important; background-color: #eef1ef; }
+.lg-in { inset: 5.5px !important; background-color: #6f8f86; background-image: linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.04)); }
+.lg-gl { inset: 5.5px 5.5px 55% 5.5px !important; background-image: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,0)); }
+.lg-word { position: relative; z-index: 3; display: inline-flex; align-items: flex-end; margin-right: 13%; font-size: 34px; font-weight: 900; letter-spacing: -.06em; line-height: 1; white-space: nowrap; transform: skewX(-9deg); text-shadow: 0 2px 0 rgba(0, 40, 28, .35); transition: background-color .45s ease, color .45s ease, text-shadow .45s ease; }
+.lg-w { position: absolute; left: 0; top: 0; overflow: visible; z-index: 3; fill: currentColor; filter: drop-shadow(0 1px 0 rgba(0, 40, 28, .18)); transition: filter .45s ease; }
+[data-theme="dark"] .lg-w { filter: drop-shadow(0 2px 0 rgba(255, 244, 200, .45)); }
+.lg-w text { font-weight: 900; }
+.lg-sg i { position: absolute; z-index: 3; border-radius: 50%; background: #e4ede9; box-shadow: inset -1px -1px 0 rgba(0,0,0,.25), 0 1px 0 rgba(0,0,0,.25); transition: background-color .45s ease, color .45s ease, text-shadow .45s ease; }
+.lg-pw { position: absolute; z-index: 4; overflow: visible; }
+/* v4.83 도움말 맨 위 사용 지역 안내 */
+.area-note { padding: 10px 12px; border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); font-size: 15px; font-weight: 700; color: var(--ink); }
+[data-theme="dark"] .lg-sg { color: #1b1d22; }
+[data-theme="dark"] .lg-side { background-color: #7a5b00; }
+[data-theme="dark"] .lg-face, [data-theme="dark"] .lg-in { background-color: #f5c21a; }
+[data-theme="dark"] .lg-rim { background-color: #1b1d22; }
+
+[data-theme="dark"] .lg-sg i { background-color: #fff3c4; }
+.theme { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: transparent; font-size: 13px; font-weight: 650; }
+@media (hover: hover) { .theme:hover, .map-button:hover, .sheet-toggle:hover, .swap:hover { background: var(--chip); } }
+/* v4.83 터치: 누르는 동안만 색이 바뀌고 손을 떼면 원래대로 */
+.theme:active, .map-button:active, .sheet-toggle:active, .swap:active { background: var(--chip); }
+.theme svg { width: 20px; height: 20px; }
+.route { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.route-fields { min-width: 0; }
+.route .field b { font-size: 0; line-height: 0; }
+.route .field b::before { margin-right: 4px; }
+.field select.ph { color: var(--muted); font-weight: 500; }
+.od-line, .od-x { display: none; }
+.route.one .route-fields, .route.one .swap { display: none; }
+.route.one { grid-template-columns: minmax(0, 1fr) auto; }
+.route.one .od-line { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 50px; padding: 0 4px 0 13px; border: 0; background: transparent; color: var(--ink); font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
+.route.one .od-x { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 3px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--muted); }
+.od-x svg { width: 19px; height: 19px; }
+.od-p { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 0 1 auto; }
+.od-p span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.od-arr { width: 16px; height: 16px; flex: none; color: var(--muted); }
+.od-o, .od-d { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.od-o { border: 1.5px solid var(--accent); }
+.od-d { background: var(--accent); }
+.field { display: flex; align-items: center; min-height: 48px; gap: 8px; padding: 0 0 0 11px; }
+.field + .field { border-top: 1px solid var(--line); }
+.field b { font-size: 13px; color: var(--muted); font-weight: 650; white-space: nowrap; }
+.field b::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 0; border-radius: 50%; background: var(--accent); }
+.field:first-child b::before { background: transparent; border: 1px solid var(--accent); }
+.field select { border: 0; background: transparent; min-width: 0; flex: 1; min-height: 44px; font-size: 16px; font-weight: 570; text-overflow: ellipsis; cursor: pointer; }
+.field select option, .field select optgroup { background: var(--panel); color: var(--ink); }
+.swap { margin: 0 4px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: transparent; border: 0; border-radius: 7px; color: var(--accent); }
+.swap:disabled { opacity: .4; }
+.swap svg, .map-button svg { width: 20px; height: 20px; stroke: currentColor; }
+.mapwrap { grid-area: map; position: relative; min-height: 0; overflow: hidden; background: var(--bg); }
+#cv, #ov { position: absolute; inset: 0; }
+#ov { cursor: grab; touch-action: none; -webkit-touch-callout: none; user-select: none; }
+#ov:active { cursor: grabbing; }
+.ctrls { position: absolute; top: 14px; right: max(12px, env(safe-area-inset-right)); display: grid; justify-items: end; gap: 8px; z-index: 3; }
+.map-stack { display: grid; border-radius: 10px; background: var(--panel); box-shadow: var(--sh); border: 1px solid var(--line); }
+.map-button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: var(--panel); border-radius: 8px; font-size: 19px; }
+.map-stack .map-button + .map-button { border-top: 1px solid var(--line); }
+.map-button.on { color: var(--accent); background: var(--selection); }
+.map-control { border: 1px solid var(--line); box-shadow: var(--sh); }
+.ctrls-bottom { position: absolute; right: max(12px, env(safe-area-inset-right)); bottom: 14px; display: grid; gap: 8px; z-index: 3; }
+.map-layers { position: absolute; left: max(12px, env(safe-area-inset-left)); top: 14px; z-index: 2; min-height: 44px; display: flex; gap: 7px; align-items: center; white-space: nowrap; padding: 0 11px; font-size: 13px; font-weight: 650; box-shadow: var(--sh); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.map-layers svg { width: 17px; height: 17px; flex: none; }
+.map-layers { gap: 0; padding: 0 13px; transition: background-color .3s ease, border-color .3s ease, color .3s ease, padding .36s cubic-bezier(.22, 1, .36, 1); }
+.map-layers span { display: inline-block; max-width: 0; opacity: 0; overflow: hidden; transform: translateX(-4px); transition: max-width .36s cubic-bezier(.22, 1, .36, 1), opacity .24s ease, transform .36s cubic-bezier(.22, 1, .36, 1), margin .36s cubic-bezier(.22, 1, .36, 1); }
+.map-layers[aria-pressed="true"] { padding: 0 12px 0 11px; }
+.map-layers[aria-pressed="true"] span { max-width: 6em; opacity: 1; transform: none; margin-left: 7px; transition-delay: 0s, .06s, 0s, 0s; }
+.map-layers[aria-pressed="true"] { background: var(--selection); border-color: var(--line2); color: var(--accent); }
+.attr { position: absolute; bottom: 5px; left: max(10px, env(safe-area-inset-left)); z-index: 2; padding: 2px 4px; font-size: 11px; background: var(--panel); color: var(--muted); text-underline-offset: 2px; border-radius: 3px; }
+.pop { position: absolute; display: none; flex-direction: column; max-width: min(240px, calc(100% - 16px)); padding: 8px 12px; border-radius: 8px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); font-size: 13px; box-shadow: var(--sh); pointer-events: none; z-index: 4; }
+.pop.on { display: flex; }
+.toast { position: absolute; left: 50%; bottom: 31px; transform: translateX(-50%); max-width: calc(100% - 136px); width: max-content; padding: 9px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; opacity: 0; pointer-events: none; text-align: center; z-index: 5; }
+.toast.on { opacity: 1; }
+.toast { white-space: pre-line; } /* v4.83 두 줄 안내 */
+.panel { grid-area: panel; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--panel); overflow: auto; padding: 0 18px max(14px, env(safe-area-inset-bottom)); z-index: 4; }
+.sheet-head { display: flex; align-items: center; gap: 4px; justify-content: space-between; min-height: 53px; }
+.sheet-head h2 { font-size: 19px; letter-spacing: -.035em; }
+.sheet-toggle { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 7px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.sheet-toggle svg { width: 15px; height: 15px; }
+.sheet-toggle[aria-expanded="false"] svg { transform: rotate(180deg); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.card { min-width: 0; width: 100%; min-height: 116px; display: grid; gap: 4px; align-content: start; justify-items: start; text-align: left; padding: 11px clamp(6px, 2vw, 12px) 10px; border: 0; background: transparent; }
+.card + .card { border-inline-start: 1px solid var(--line); }
+.card.picked { background: var(--selection); box-shadow: inset 0 -2px var(--c); }
+.card:not(.picked):hover { background: var(--card); }
+.card:focus-visible { outline-offset: -2px; }
+.card.empty { grid-column: 1 / -1; display: block; padding: 12px 4px; font-size: 14px; color: var(--muted); min-height: auto; }
+.route-heading { width: 100%; min-width: 0; display: flex; align-items: center; gap: 4px; }
+.route-key { width: 6px; height: 6px; border-radius: 50%; background: var(--c); flex: none; }
+.route-title { font-size: clamp(12px, 3.35vw, 14px); font-weight: 700; line-height: 1.25; word-break: keep-all; }
+.route-check { margin-left: auto; color: var(--accent); font-size: 11px; font-weight: 800; flex: none; line-height: 1; }
+.route-time { margin-top: 2px; font-size: clamp(17px, 5vw, 22px); line-height: 1.15; font-weight: 730; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.route-details, .route-delta { color: var(--muted); font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.route-delta { margin-top: 1px; }
+.sheet-note { font-size: 12px; color: var(--muted); padding: 8px 1px 5px; }
+.sheet-summary { color: var(--muted); font-size: 13px; margin-bottom: 7px; }
+.panel-actions { background: var(--panel); padding-top: 4px; }
+.start { width: 100%; min-height: 46px; }
+.start:disabled { background: var(--card); color: var(--muted); }
+.pill, .ghost { min-height: 44px; padding: 0 13px; border-radius: 8px; font-weight: 700; }
+.pill { border: 1px solid transparent; background: var(--accent); color: var(--on-accent); }
+.ghost { border: 1px solid var(--line2); background: var(--panel); color: var(--ink); }
+.sw { display: inline-block; width: 21px; border-top: 3px solid var(--c); border-radius: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 7px 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 720px), (hover: none) and (max-width: 950px) {
+  main { min-height: 100dvh; height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(264px, 1fr) auto; grid-template-areas: "top" "map" "panel"; }
+  .top { padding: max(5px, env(safe-area-inset-top)) 14px 9px; }
+  .bar { min-height: 38px; margin-bottom: 1px; }
+  .lg-box { --lgs: .25; }
+  .panel { padding-inline: 14px; overflow: visible; border-top: 1px solid var(--line); }
+  .sheet-head { min-height: 47px; }
+  .map-layers, .ctrls { top: 9px; }
+  .ctrls-bottom { bottom: 9px; }
+}
+@media (max-width: 360px) {
+  .sheet-note { font-size: 11px; }
+  .card { padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+
+  /* 도움말 · 즐겨찾기 창 */
+  .modal { position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.5); display: grid; place-items: center; padding: 16px; }
+  .modal[hidden] { display: none; }
+  .hbox { width: min(440px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--sh); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .hrow { display: flex; align-items: center; justify-content: space-between; font-size: 1rem; }
+  .x { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 1rem; }
+  .hbox .legend { padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .hbox .legend img { width: 28px; height: 28px; }
+  .hbox .legend .emo { width: 24px; text-align: center; font-size: 1.1rem; line-height: 1; }
+  .hbox p { margin: 0; }
+  .favname { height: 2.75rem; padding: 0 1rem; border-radius: 12px; border: 1px solid var(--line2); background: var(--card); }
+  .icons { display: flex; flex-wrap: wrap; gap: 8px; }
+  .icons button { height: 2.5rem; padding: 0 0.8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); cursor: pointer; }
+  .icons button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .btns { display: flex; gap: 8px; justify-content: flex-end; }
+  .favrow { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .favrow span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .favrow button, .addhere { height: 2.25rem; padding: 0 0.9rem; font-size: 0.875rem; }
+
+
+.navtop, .navbot { display: none; }
+body.nav main > :not(#map) { display: none; }
+body.nav .mapwrap { position: fixed; inset: 0; }
+body.nav #fav { display: none; }
+body.nav .ctrls { top: max(12px, env(safe-area-inset-top)); }
+body.nav .ctrls-bottom { bottom: calc(75px + env(safe-area-inset-bottom)); }
+body.nav .map-layers { top: auto; bottom: calc(87px + env(safe-area-inset-bottom)); }
+body.nav .navtop {
+  display: grid; gap: 6px; position: absolute; top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left)); right: auto; width: min(390px, calc(100% - 86px)); padding: 13px 15px;
+  border: 1px solid var(--line); border-radius: 10px; z-index: 2; background: var(--panel); box-shadow: var(--sh);
+}
+.navtop .row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.navtop .nav-route { color: var(--muted); font-size: 13px; font-weight: 650; }
+.navtop .big { font-size: clamp(22px, 5.7vw, 30px); font-weight: 760; letter-spacing: -.04em; line-height: 1.2; }
+.navtop .tag { font-size: 12px; color: var(--muted); }
+body.nav .navbot { display: flex; position: absolute; inset: auto 12px calc(15px + env(safe-area-inset-bottom)); gap: 8px; z-index: 2; }
+body.nav .toast { bottom: calc(138px + env(safe-area-inset-bottom)); }
+body.nav .attr { bottom: calc(60px + env(safe-area-inset-bottom)); }
+
+/* v4.7 한 화면 맞춤: 휴대폰 화면 높이(dvh)와 너비(vw)에 따라 크기 · 글자가 함께 줄고 늘어난다.
+   390x844를 기준 크기로 두고, 작은 화면에서도 안내 시작 버튼까지 스크롤 없이 보이게 한다.
+   지도 버튼은 손가락 누르기 영역 44px를 지킨다. 선택 상자 글자는 아이폰 확대를 막으려고 16px 유지 */
+.fav-left { position: absolute; left: max(12px, env(safe-area-inset-left)); bottom: 30px; z-index: 3; }
+html, body { height: 100%; overflow: hidden; }
+@media (max-width: 720px), (hover: none) and (max-width: 950px) {
+  main { height: 100vh; height: 100dvh; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+  .top { padding: max(clamp(2px, 0.6dvh, 5px), env(safe-area-inset-top)) 14px clamp(4px, 1.1dvh, 9px); }
+  .bar { min-height: clamp(32px, 4.4dvh, 38px); }
+
+  .theme { min-height: clamp(36px, 5.2dvh, 44px); }
+  .field { min-height: clamp(38px, 5.7dvh, 48px); }
+  .field b { font-size: clamp(12px, min(3.4vw, 1.55dvh), 13px); }
+  .field select { min-height: clamp(36px, 5.2dvh, 44px); }
+  .sheet-head { min-height: clamp(34px, 5.6dvh, 47px); }
+  .sheet-head h2 { font-size: clamp(16px, min(4.9vw, 2.25dvh), 19px); }
+  .sheet-toggle { height: clamp(34px, 5.2dvh, 44px); }
+  .card { min-height: 0; gap: clamp(1px, 0.45dvh, 4px); padding: clamp(6px, 1.3dvh, 11px) clamp(6px, 2vw, 12px) clamp(6px, 1.2dvh, 10px); }
+  .route-title { font-size: clamp(12px, min(3.35vw, 1.66dvh), 14px); }
+  .route-time { margin-top: 0; font-size: clamp(17px, min(5vw, 2.6dvh), 22px); }
+  .route-details, .route-delta { font-size: clamp(11px, min(3.1vw, 1.42dvh), 12px); }
+  .sheet-note { font-size: clamp(10.5px, min(3vw, 1.42dvh), 12px); padding: clamp(3px, 0.95dvh, 8px) 1px clamp(3px, 0.6dvh, 5px); }
+  .sheet-summary { font-size: clamp(12px, min(3.4vw, 1.55dvh), 13px); margin-bottom: clamp(3px, 0.8dvh, 7px); }
+  .panel-actions { padding-top: clamp(2px, 0.5dvh, 4px); }
+  .start { min-height: clamp(42px, 5.5dvh, 46px); font-size: clamp(15px, min(4.3vw, 1.95dvh), 16px); }
+  .panel { padding-bottom: max(clamp(6px, 1.7dvh, 14px), env(safe-area-inset-bottom)); }
+}
+/* 휴대폰을 가로로 눕히면: 왼쪽에 출발 · 도착 · 경로, 오른쪽에 지도 (한 화면) */
+@media (orientation: landscape) and (max-height: 520px) {
+  main { --side: clamp(290px, 42vw, 380px); height: 100dvh; grid-template-columns: var(--side) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "top map" "panel map"; }
+  .panel { overflow: auto; border-top: 0; }
+  .mapwrap { border-left: 1px solid var(--line); }
+  .top { padding-left: max(14px, env(safe-area-inset-left)); }
+  .panel { padding-left: max(14px, env(safe-area-inset-left)); }
+  .bar { min-height: 30px; }
+  .lg-box { --lgs: .2; }
+  .field { min-height: 36px; }
+  .field select { min-height: 34px; }
+  .sheet-head { min-height: 32px; }
+  .card { padding-block: 5px; gap: 1px; }
+  .route-time { font-size: 17px; }
+  .sheet-note { display: none; }
+  .start { min-height: 40px; }
+}
+@media (max-height: 520px) { .fav-left { bottom: 26px; } }
+/* v4.83 낮은 휴대폰 화면: 로고를 조금 더 작게 */
+@media (max-width: 720px) and (max-height: 700px), (hover: none) and (max-width: 950px) and (max-height: 700px) { .lg-box { --lgs: .225; } }
+/* v4.8 지도 출처는 더 작게, 즐겨찾기는 그 위로 살짝 내린다 */
+.attr { bottom: 4px; padding: 1px 3px; font-size: 9.5px; line-height: 1.25; }
+.fav-left { bottom: 24px; }
+@media (max-height: 520px) { .fav-left { bottom: 22px; } }
+/* v4.8 도움말 */
+.hsec h3 { margin: 0 0 4px; font-size: 14px; font-weight: 750; letter-spacing: -.02em; }
+.hsec ul { margin: 0; padding-left: 18px; display: grid; gap: 2px; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.hsec li::marker { color: var(--ink); }
+.hsec.src p { font-size: 13px; line-height: 1.5; color: var(--ink); }
+.hsec a { color: var(--ink); text-underline-offset: 2px; }
+/* v4.8 누를 때 살짝 눌리고, 색은 부드럽게 바뀐다 */
+button, .attr { -webkit-tap-highlight-color: transparent; transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, opacity .18s ease, transform .32s cubic-bezier(.34, 1.45, .64, 1); }
+button:active:not(:disabled) { transform: scale(.95); transition-duration: .18s, .18s, .18s, .18s, .18s, .07s; }
+.card:active:not(:disabled), .start:active:not(:disabled), .navbot button:active { transform: scale(.985); }
+.sheet-toggle svg { transition: transform .24s cubic-bezier(.2, .8, .2, 1); }
+.theme.spin svg { animation: v48spin .42s cubic-bezier(.2, .8, .2, 1); }
+.toast { transition: opacity .22s ease, transform .22s cubic-bezier(.2, .8, .2, 1); transform: translate(-50%, 6px); }
+.toast.on { transform: translate(-50%, 0); }
+.pop.on { animation: v48fade .16s ease; }
+.modal:not([hidden]) { animation: v48fade .18s ease; }
+.modal:not([hidden]) .hbox { animation: v48rise .24s cubic-bezier(.2, .8, .2, 1); }
+#routes-body:not([hidden]), #routes-summary:not([hidden]) { animation: v48fade .22s ease; }
+@keyframes v48fade { from { opacity: 0; } }
+@keyframes v48rise { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+@keyframes v48spin { from { transform: rotate(-120deg) scale(.82); opacity: .5; } }
+.modal.closing { animation: v48out .16s ease forwards; pointer-events: none; }
+.modal.closing .hbox { animation: v48sink .16s ease forwards; }
+@keyframes v48out { to { opacity: 0; } }
+@keyframes v48sink { to { opacity: 0; transform: translateY(6px) scale(.99); } }
+::view-transition { pointer-events: none; }
+.cvfade { position: absolute; inset: 0; pointer-events: none; transition: opacity .32s ease; }
+.theming, .theming *, .theming *::before, .theming *::after { transition: background-color .32s ease, color .32s ease, border-color .32s ease, fill .32s ease, stroke .32s ease, transform .32s cubic-bezier(.34, 1.45, .64, 1) !important; }
+button, .card { will-change: transform; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .26s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.area-note .area-sub{display:block;margin-top:4px;font-size:13px;font-weight:500;opacity:.8}
+/* v5: 카카오 지도 · 장소 검색 */
+.top { position: relative; z-index: 10; }
+.field input { border: 0; background: transparent; min-width: 0; flex: 1; min-height: 44px; font-size: 16px; font-weight: 570; text-overflow: ellipsis; outline: none; }
+.field input::placeholder { color: var(--muted); font-weight: 500; }
+.field:focus-within { box-shadow: inset 3px 0 var(--accent); }
+.sugg { position: absolute; left: 18px; right: 18px; top: calc(100% - 10px); z-index: 20; max-height: min(52dvh, 380px); overflow: auto; margin: 0; padding: 4px 0; list-style: none; background: var(--panel); border: 1px solid var(--line2); border-radius: 10px; box-shadow: 0 10px 28px rgba(0, 0, 0, .2); }
+.sugg li { display: grid; gap: 1px; padding: 9px 13px; cursor: pointer; }
+.sugg li b { font-size: 15px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sugg li span { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sugg li[aria-selected="true"], .sugg li:not(.msg):hover { background: var(--selection); }
+.sugg li.msg { color: var(--muted); font-size: 13px; cursor: default; }
+.sugg li.gps b::before { content: "◎ "; color: var(--accent); }
+.sugg li.fav b::before { content: "★ "; color: var(--accent); }
+#kmap { position: absolute; inset: 0; }
+.mapmsg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); font-size: 14px; white-space: pre-line; pointer-events: none; }
+.k-end { position: relative; margin-bottom: 6px; padding: 3px 9px; border-radius: 6px; background: var(--ink); color: var(--bg); font: 700 12px/1.4 system-ui, "Malgun Gothic", sans-serif; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.k-end::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: var(--ink); }
+.k-end.d { background: var(--accent); color: var(--on-accent); }
+.k-end.d::after { border-top-color: var(--accent); }
+.k-pin { display: block; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
+.k-pin svg { display: block; width: 100%; height: 100%; }
+.k-pin.police { width: 30px; height: 30px; }
+.k-pin .bgc { fill: var(--ink); stroke: var(--bg); stroke-width: 1.5; }
+.k-pin.light .bgc, .k-pin.bell .bgc { fill: var(--accent); }
+.k-pin .gl { fill: var(--bg); }
+.k-dot { width: 9px; height: 9px; border-radius: 50%; background: #6b7672; border: 1.5px solid #fff; cursor: pointer; }
+.k-fav { width: 28px; height: 28px; margin-bottom: 4px; border-radius: 50%; background: var(--panel); border: 2.5px solid var(--accent); color: var(--accent); display: grid; place-items: center; font: 700 13px/1 system-ui, "Malgun Gothic", sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.k-me { position: relative; width: 44px; height: 44px; pointer-events: none; }
+.k-me .ring { position: absolute; inset: -16px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 40%, transparent); animation: mepulse 1.6s ease-out infinite; }
+.k-me .disc { position: absolute; inset: 0; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
+.k-me img { position: absolute; left: -8px; top: -14px; width: 60px; height: 60px; }
+@keyframes mepulse { from { transform: scale(.45); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+.pop { pointer-events: auto; }
+/* v5.1 길 안내 화면: 가는 방향이 위로 (지도 상자를 크게 만들어 통째로 돌리고, 표시는 반대로 돌려 세운다) */
+#north { display: none; }
+body.nav #north { display: grid; }
+#north svg { width: 24px; height: 24px; transform: rotate(var(--mr, 0deg)); transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+#north[aria-pressed="true"] { color: var(--accent); background: var(--selection); }
+.mapwrap.rot #kmap { inset: auto; transform: rotate(var(--mr, 0deg)); transform-origin: 50% 50%; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.mapwrap.rot .k-pin, .mapwrap.rot .k-dot, .mapwrap.rot .k-me { transform: rotate(calc(-1 * var(--mr, 0deg))); transform-origin: 50% 50%; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.mapwrap.rot .k-end, .mapwrap.rot .k-fav { transform: rotate(calc(-1 * var(--mr, 0deg))); transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+@media (prefers-reduced-motion: reduce) { .mapwrap.rot #kmap, #north svg { transition: none; } }
+.kattr { display: none; } /* 돌린 지도에서는 카카오 로고가 화면 밖 모서리로 가서, 출처를 따로 적는다 */
+.mapwrap.rot .kattr { display: block; }
+body.nav .sugg { display: none; }
+/* v5.2 +, - 누르면 잠깐 불이 켜졌다가 바로 꺼진다 (서서히 꺼지지 않음) */
+.map-stack .map-button.flash { animation: zflash .15s step-end; }
+@keyframes zflash {
+  0% { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 35%, transparent); }
+  100% { background: var(--panel); color: var(--ink); box-shadow: 0 0 0 0 transparent; }
+}
+/* v5.2 경로를 고르면 길이 그려지는 대로 그 길의 시설도 하나씩 나타난다 */
+.k-pin.k-wait { opacity: 0; transform: scale(.3); }
+/* v5.2 지도를 눌러 출발지 · 도착지 고르기 */
+.k-pick { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--panel); box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+.pop .pick { display: flex; gap: 6px; margin-top: 8px; }
+.pop .pick button { flex: 1; min-height: 36px; padding: 0 10px; font-size: 13px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="bar">
+      <h1 class="logo" aria-label="안내로"><span class="lg-box" aria-hidden="true"><span class="lg-k" style="width:232px;height:148.8px"><span class="lg-clip" style="width:232px;height:97.7px"><span class="lg-tilt" style="left:36px;width:128px;height:128px;transform:rotate(14deg)"></span></span><span class="lg-sg" style="left:3.2px;top:73px;width:219.2px;height:68.8px"><s class="lg-side"></s><s class="lg-face"></s><s class="lg-rim"></s><s class="lg-in"></s><s class="lg-gl"></s><i style="width:4.8px;height:4.8px;left:15.1px;top:calc(50% - 2.4px)"></i><svg class="lg-w" id="lgw"><g><text>안내로</text><path/></g></svg></span><svg class="lg-pw" viewBox="0 0 40 42" style="left:146.5px;top:56.8px;width:32px;height:33.6px"><defs><linearGradient id="lgfa1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3439" stop-opacity="0"/><stop offset=".55" stop-color="#3d3439"/></linearGradient></defs><path d="M10 4C10 2 30 2 30 4L32 20 8 20Z" fill="url(#lgfa1)"/><path d="M13 11C14 13 14 16 13.5 18M27 11C26 13 26 16 26.5 18" stroke="#4d454a" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="33" rx="15" ry="6" fill="rgba(4,32,22,.35)"/><path d="M5 24C5 15 12 13 20 13S35 15 35 24 29 34 20 34 5 31 5 24Z" fill="#f6ebe0" stroke="#2f282c" stroke-width="1.8"/><path d="M14.5 33C14 29.5 14 27.5 14.5 25.5M25.5 33C26 29.5 26 27.5 25.5 25.5" stroke="#2f282c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M9 21C10.5 17 14 15.5 18 15.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/><path d="M7 29C11 32.5 29 32.5 33 29" stroke="#e2cfbd" stroke-width="2" fill="none" stroke-linecap="round"/></svg><svg class="lg-pw" viewBox="0 0 40 42" style="left:85px;top:56.8px;width:32px;height:33.6px;transform:scaleX(-1)"><defs><linearGradient id="lgfa2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3439" stop-opacity="0"/><stop offset=".55" stop-color="#3d3439"/></linearGradient></defs><path d="M10 4C10 2 30 2 30 4L32 20 8 20Z" fill="url(#lgfa2)"/><path d="M13 11C14 13 14 16 13.5 18M27 11C26 13 26 16 26.5 18" stroke="#4d454a" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="33" rx="15" ry="6" fill="rgba(4,32,22,.35)"/><path d="M5 24C5 15 12 13 20 13S35 15 35 24 29 34 20 34 5 31 5 24Z" fill="#f6ebe0" stroke="#2f282c" stroke-width="1.8"/><path d="M14.5 33C14 29.5 14 27.5 14.5 25.5M25.5 33C26 29.5 26 27.5 25.5 25.5" stroke="#2f282c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M9 21C10.5 17 14 15.5 18 15.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/><path d="M7 29C11 32.5 29 32.5 33 29" stroke="#e2cfbd" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span></span></h1>
+      <button class="theme" id="theme" type="button"></button>
+      <button class="theme help" id="help" type="button" aria-label="도움말 보기" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8.6a3 3 0 1 1 4.2 2.75c-.75.33-1.2 1.07-1.2 1.9v.9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.6" fill="currentColor"/></svg></button>
+    </div>
+    <div class="route" role="group" aria-label="출발지와 도착지">
+      <div class="route-fields">
+        <label class="field"><b>출발</b><input id="from" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="출발지 검색 (광주)" aria-label="출발지 검색" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg"></label>
+        <label class="field"><b>도착</b><input id="to" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="도착지 검색 (광주)" aria-label="도착지 검색" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg"></label>
+      </div>
+      <button class="od-line" id="odline" type="button" aria-label="출발지 · 도착지 바꾸기"><span class="od-p"><i class="od-o" aria-hidden="true"></i><span id="odfrom"></span></span><svg class="od-arr" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-5 5 5-5 5"/></svg><span class="od-p"><i class="od-d" aria-hidden="true"></i><span id="odto"></span></span></button>
+      <button class="od-x" id="odx" type="button" aria-label="출발지 · 도착지 지우기" title="지우기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button class="swap" id="swap" type="button" aria-label="출발지와 도착지 바꾸기" title="출발지와 도착지 바꾸기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4m-4 4 4-4 4 4m4-4v16m-4-4 4 4 4-4"/></svg></button>
+    </div>
+    <ul class="sugg" id="sugg" role="listbox" aria-label="검색 결과" hidden></ul>
+  </header>
+
+  <div class="mapwrap" id="map">
+    <div id="kmap" aria-label="카카오 지도. 끌어서 옮기고, 휠이나 두 손가락으로 확대해요. 시설을 누르면 이름과 주소가 보여요. 지도를 누르면 그곳을 출발지나 도착지로 고를 수 있어요. 길게 누르면 즐겨찾기로 저장해요"></div>
+    <div class="mapmsg" id="mapmsg">지도를 불러오는 중이에요…</div>
+    <div class="navtop" id="navtop" aria-live="polite"></div>
+    <button id="layers" class="map-layers" type="button" aria-pressed="false" aria-label="시설 표시" title="시설 표시"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></svg><span>시설 표시</span></button>
+    <div class="ctrls" role="group" aria-label="지도 조작">
+      <div class="map-stack">
+      <button class="map-button" id="zin" type="button" aria-label="지도 확대">+</button>
+      <button class="map-button" id="zout" type="button" aria-label="지도 축소">−</button>
+      </div>
+      <button class="map-button map-control" id="north" type="button" aria-pressed="true" aria-label="북쪽이 위로 보기" title="북쪽이 위로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 16.5 12h-9z" fill="#d23b2f"/><path d="M12 21.5 7.5 12h9z" fill="currentColor" opacity=".45"/><text x="12" y="10.6" text-anchor="middle" font-size="5.2" font-weight="800" fill="#fff">N</text></svg></button>
+      <button class="map-button map-control" id="zfit" type="button" aria-label="지도 전체 보기" title="지도 전체 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+    <div class="ctrls-bottom" role="group" aria-label="내 위치">
+      <button class="map-button map-control" id="me" type="button" aria-label="내 위치 보기" title="내 위치 보기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+    </div>
+      <button class="map-button map-control fav-left" id="fav" type="button" aria-label="즐겨찾기 보기" aria-haspopup="dialog" title="즐겨찾기 보기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z"/></svg></button>
+    <div class="navbot">
+      <button class="pill" id="gpsbtn" type="button">GPS 끄기</button>
+      <button class="ghost" id="back" type="button">안내 끝내기</button>
+    </div>
+    <div class="pop" id="pop"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <span class="attr s kattr">지도 © Kakao</span>
+  </div>
+
+  <section class="panel" aria-labelledby="route-heading">
+    <header class="sheet-head">
+      <h2 id="route-heading">도보 경로</h2>
+      <button id="routes-toggle" class="sheet-toggle" type="button" aria-expanded="true" aria-controls="routes-body"><span>접기</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
+    </header>
+    <div id="routes-body">
+      <div class="cards" id="cards" role="group" aria-label="경로 비교"></div>
+      <p class="sheet-note">광주 전체 · 길: TMAP 보행자 경로 · 시설은 경로 30m 이내 기준</p>
+    </div>
+    <p class="sheet-summary" id="routes-summary" aria-live="polite" hidden></p>
+    <div class="panel-actions"><button class="pill start" id="start" type="button" disabled>안내할 경로 선택</button></div>
+  </section>
+</main>
+
+<div class="modal" id="helpbox" hidden role="dialog" aria-modal="true" aria-labelledby="helpttl">
+  <div class="hbox">
+    <div class="hrow"><b id="helpttl">도움말</b><button class="x" id="helpx" type="button" aria-label="닫기">✕</button></div>
+    <p class="area-note" role="note"><span aria-hidden="true">📍</span> 광주에서만 쓸 수 있어요<br><span class="area-sub">출발지 · 도착지 검색도 광주 안 장소만 나와요 · 남구는 보안등 자료가 없어 가로등 위치로 세어요 · 광산구 보안등은 주소로 찾은 대략 위치예요</span></p>
+    <div class="legend s" id="legend"></div>
+    <section class="hsec"><h3>🔎 출발지 · 도착지</h3><ul>
+      <li>장소 이름이나 주소를 입력해 골라요 (예: 전남대학교, 광주역)</li>
+      <li>목록 맨 위 "현재 위치"를 고르면 GPS로 내 위치를 찾아요</li>
+      <li>지도나 시설 아이콘을 누르면 그곳을 출발지 · 도착지로 고를 수 있어요</li>
+    </ul></section>
+    <section class="hsec"><h3>⭐ 즐겨찾기</h3><ul>
+      <li>지도를 길게 누르면 저장돼요 (컴퓨터는 오른쪽 클릭)</li>
+      <li>즐겨찾기 버튼에서 보고 지울 수 있어요</li>
+      <li>즐겨찾기는 이 기기에만 저장돼요</li>
+    </ul></section>
+    <section class="hsec"><h3>📏 시설 · 도로</h3><ul>
+      <li>TMAP이 알려 준 걷는 길 후보들 중에서, 길에서 30m 안에 있는 시설을 셌어요</li>
+      <li>큰길은 차도와 보도가 나뉜 길이에요</li>
+    </ul></section>
+    <section class="hsec"><h3>🔒 내 위치</h3><ul>
+      <li>길 안내에만 쓰고 저장하지 않아요</li>
+    </ul></section>
+    <section class="hsec src"><h3>출처</h3>
+      <p>CCTV · 안전비상벨 · 보안등 · 경찰서 · 지구대 · 파출소: 공공데이터포털</p>
+      <p>지도 · 장소 검색 · 경찰서 위치 일부: 카카오맵 · 걷는 길: TMAP</p>
+    </section>
+  </div>
+</div>
+
+<div class="modal" id="favbox" hidden role="dialog" aria-modal="true" aria-labelledby="favttl">
+  <div class="hbox">
+    <div class="hrow"><b id="favttl">즐겨찾기</b><button class="x" id="favx" type="button" aria-label="닫기">✕</button></div>
+    <div id="favadd" hidden>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <p class="s dim">고른 곳을 즐겨찾기로 저장해요. 이 기기에만 저장돼요.</p>
+        <input class="favname" id="favname" type="text" maxlength="20" placeholder="이름 (예: 우리 집)" aria-label="즐겨찾기 이름">
+        <div class="icons" id="favicons" role="group" aria-label="종류 고르기"></div>
+        <div class="btns"><button class="ghost" id="favcancel" type="button">취소</button><button class="pill" id="favsave" type="button">저장</button></div>
+      </div>
+    </div>
+    <div id="favmanage">
+      <div id="favlist"></div>
+      <p class="s dim" style="margin-top:12px">지도를 길게 누르면 (컴퓨터는 오른쪽 클릭) 그곳을 즐겨찾기로 저장해요.</p>
+    </div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script>
+var DATA = window.ANNAERO_DATA;
+(function () {
+"use strict";
+/* v5: v4.84 화면 그대로, 지도는 카카오 지도 · 길은 TMAP 보행자 경로 · 장소는 카카오 검색 (광주 안만)
+   키는 코드에 없다. /api/route · /api/search · /api/kakao-key 가 서버(Vercel 환경 변수)에서 키를 꺼내 쓴다 */
+var THEMES = {
+  dark: { bg: "#0f1b2d", ink: "#f4f1ea", acc: "#f2c200", big: "#6cb4ff", cctv: "#ff8a65", light: "#f2c200" },
+  light: { bg: "#eef1ef", ink: "#1d2724", acc: "#145b52", big: "#215b98", cctv: "#8a426c", light: "#906000" }
+};
+var THEME_KEY = "annaero-v6-theme";
+var THEME = "light"; try { if (localStorage.getItem(THEME_KEY) === "dark") THEME = "dark"; } catch (e) {}
+var C = THEMES[THEME];
+var R30 = DATA.r, MAX_EXTRA = DATA.maxExtra;
+var ENOUGH = 0.8; // v4.5: 가장 많은 길의 80% 이상이면 "시설이 많은 길"로 본다 (가정)
+var NAME = { cctv: "CCTV", bell: "비상벨", light: "보안등", police: "경찰" };
+var KINDS = ["big", "cctv", "light"];
+var RNAME = { big: "큰길 우선 경로", cctv: "CCTV 우선 경로", light: "보안등 우선 경로" };
+var SHORT_ROUTE = { big: "큰길 우선", cctv: "CCTV 우선", light: "보안등 우선" };
+var SHOW_FACILITIES = false;
+var BOX = DATA.box;
+// 좌표 ↔ 미터 (v4.84 와 같은 기준점)
+var REF = { lat: 35.15555, lng: 126.834 }, KX = 91014.32450986734, KY = 111320;
+function toXY(lat, lng) { return [(lng - REF.lng) * KX, (lat - REF.lat) * KY]; }
+function toLL(x, y) { return [REF.lat + y / KY, REF.lng + x / KX]; }
+var AREA = (DATA.area || []).map(function (r) { var o = []; for (var i = 0; i < r.length; i += 2) { var p = toXY(r[i + 1], r[i]); o.push(p[0], p[1]); } return o; });
+
+var FAV_KEY = "annaero-favs", FAV_MAX = 30;
+var FAV_ICONS = [["집", "집"], ["일터", "일터"], ["학교", "학교"], ["기타", "기타"]];
+var FAVS = [];
+try {
+  FAVS = (JSON.parse(localStorage.getItem(FAV_KEY) || "[]") || []).map(function (f) {
+    if (f && !isFinite(f.lat) && isFinite(f.x) && isFinite(f.y)) { var ll = toLL(f.x, f.y); f.lat = ll[0]; f.lng = ll[1]; } // v4.84 에서 저장한 것 옮기기
+    return f;
+  }).filter(function (f) { return f && f.id && f.name && isFinite(f.lat) && isFinite(f.lng); });
+} catch (e) { FAVS = []; }
+function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify(FAVS)); return true; } catch (e) { return false; } }
+function favById(id) { for (var i = 0; i < FAVS.length; i++) if (FAVS[i].id === id) return FAVS[i]; return null; }
+var CAT_SRC = "data:image/webp;base64,UklGRgIlAABXRUJQVlA4WAoAAAAwAAAAnwAAnwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIdQoAAAGgRW2bIUmKP0vNsWd67LVt27Zt27Zte8eeWcxaY1urVjErM76/bqorMjIys68jYgJEACnRZf+7P5464c17j+xbSyKosfpBxzz0zjtPnT+sjkTIVu98z6+NOcd1nXzT8g8v3L1DzDxKNhx4+5hVLXnHsdPrPzq5ZyxMrB53bXIBZgYzM4rNH+1aHzeLUv1O/isjmQEwM2Tut+2SFBqxYT8VAHBlAGidsG3SModitTcssgFWhbvy7CSFRPzQxQ5YHWC4LWN3jxnT8cpNtoQHhmx9pD4crGErHLBOWWy6rQsZYQ0bm5GsEbLlkngoNPzggvVCZmZsmTKg/qIlNqCD4f53lhUCtU/ZYN2As+GKOr+s/q+2uGA9zO7SvrHAxY9rAvsItN7V2fKDUnssKEiwfueDjhS0AfPB/iI3o4vlQ/LCZgn2E7mzk57IMHq2wB5LnhjOuF764le1gH2Wqwd5I6PoyGbpRSPgTOmniarvaQX7jeK91Z6E0dYYm00szupBWmK3tID9x4r+CkQkSBgd37sJRnDmsW4aqOqiTZJNLLxUXUkQkTC7fprDZiJzv+UteXJGwgis3UpJmG0NbYS3kh7Gxh7kxRrdKMFmFB4nD0Tm1H0o2Vi5dgB56PiVZFOxvi9VEG2RMQ0bYA67r9Wr0clZqMAfTh9vVSo3iI7Mm4T8OYmqrj16DhnYt1+PDvEhi8DmFl5OkAqR8JsqJW+XbPTcc1/6bc6CdevXrl4w9aEXbTbYXVxvqRio0GkyzGLXlRKQAOC4MAmZ/eNGKQ7eyOYDHEQ4H1YH47J8ALTDL3dh90BYb7rh4Tdk46BAdPlBRgXD3sYKwsAlCAACwrgqGYTN/w4AAsMf1QXhuCwA0wK8uGsQ7rSjA2jcNgD0oQOOCubsYUGY4QKsH2FTPIMC8JNkP0JX3hALwJ+IEjyTCsAicITi0/oAzI+WCR3Ms+ZGy6zO5tGcaJnTNQA/RUy3AHwjI+Uv36x4MpVKJhOWyngnUub5lRh6zVtfjvnglTt2SSrcbwPGIUDfdvbBGnnJ60sbswXbtvO55t/v3y/Zhjg9x8YjSN900kXJrd/blHEkKrv5pm/270pCiJ2aYR4H6KkqTfHuL68vgj3CbZ6yR5UQI9aZgwpBdi6z9KR2nO1IsGfA2XhNZ6vnrxGC3GFCa/z4TRJgnUDh7V5VH7qmgNuEJhiyvkHPwctdgDXDmdzrihxMQRkAPYbijVotZ29woI9R/GKn34GIQG5rS0Ns5AYHYDA0MTK3POxGxprewjt1GGuDy/XJTQ/k2GhwAFHBvqLGW+pSG+wvIHOOWYGswGg6OemFhqyQHP3gylg+0kvV7S6HLYKg7LxieRi4kNsZWLONGp2V1QYtAMpQCQghtqd3Vkq+JCvAk16AvUND4NF8oqXS+UdUaD/CnpAkhV3+BeAFiDhGereYwplpcLsTxXeqFR4vtENYNo6yKr1pt0fgvlhT6dVie4SxuFel521ul/47tNLZmfZJ7oBK/VajXeKcVCn1SvvEPZcq0CmtCmhH4Eqrguj8kQRQBgDth8sUrJGLpEp5u8C9REHEtl7ktMGAtLPZIhB5QPFUUhBWlzkOmBmQrZ8dsOXPTvQx8ocJZarb5ezX/k0vv+uAjlWx2MBlHPlA89ZqQohYbc/e3astIYTo/FOwSqUQAPBdV0/KXf8KVjgid23Kj63+jj65usHyIXZ/vh2waO9OSdLWdz1HLTQw459Hq0kT3ZiNHmiR+XWP1pKO2OZ/u2ECMzQDMv9NH0tD1cdF1ojgBB3f9bQ8JfZthY7oLn7a0VO/RWCNiC60HEYeYqe5bDDCAtpKzHDfjHkYtRTeAF0AhyS4cslLOX7pqpZ6rAB44rYAMNSicnV/tUEroaNNOH+tsIEI+m9HpcTnRdYuW8/ealxatgWEDeBD+hilYWuhDc4PvawOt64rSrSB0JHQljlX6fIsMwNlgJeWU4QQYtCMnAQzM2AAjHIzjdCE5t0UqMNSl5kZ0ADM6VgWq9vqoww4ZAEn/eReM1j3v6MU4sel0QaXo1xBvh8vE4Lq91mIkClOO7xhxJgsdM3prpB6odBGRSXAfZTaoOQef7aGjdvy3r4/58Ca5ftJherZRW9AheI9QghBqUFvt0hwyAKQAGtG7mKhWL9Jsrpa4TYhRKzTlf9yGIN9lD/3VqDeeWjgCvbdJBLb/SllcEp++Jo91lKI7w1WB6vCfTNR+2GLw1GL++uEYuIk9gIlfHPWnCI4ap0fulkqyePgwWsxA45ce8qguFA6AwwfIjl7OgnlxAmAN0Rb5iQP8f0luF2Jtb2EurWlyx4BRFv6JPJAfXJeGBzpLdfXCa+1KyUDShE/paPwXDXJQfSgDejInxL3lnw4DwARox1yYmfhPbZvGgBHYMmI//oLjVS3yOUwLpU8aYUn+8aUFuuObCgF0v6khnQIMWqNbB8Ufx9BQm/irTzCp1QqGecsHiW0950r9ZXKSkEwudQGin/uLpRJjc5sgbaIBMOeMFj4WfeYAy+lUqQwWs+ts3yx+s9y4SFq0bxlXPgbb/ijiEhzvqj1ScR3WVlAlMmmUTGfhNhykY2IgQoD79b6JoZOKUhEikdk9vIvVntBY8gBfrB8sdo3QdU7jMkjFKCN/V0/0j8hYp3edcLMb/ulhAGCXrRDIaBY2GDE3YVogBZOn0wGiFMyUQBokn+kTBj1XxQwWHPLfmRA4r1CFGgv3G8ZIBr+cKPL/S1mQmyPJQWUh0bJJLR0MEFYg5/6p+CCo9hdX2WEELEhLy5xowi5uy1DBCWGb4ggFJ5MCHN7zYsgbt1XGFz9uYygNSNNotsKiBz80tUksfX6yIHzTrwCGZG62zWjFCLy//1FJTKBtvvPjBCF+3qtWaLqagfRsn7zWAUiIhOoy+xilCB7aRWpCCPj2692owP22I6iMpEwlE5plpFR/Lm3VYnMEdatzWBEgrtyNxIViUiYm7ytmX1FaMj5W1miIpEwmWquTvuDkHBnj0yKgAiqO3WhA32hCCD74YiEUBGmx7eY2epCB4yAAZDFDc90tIQimSdEt6tX5qWGUATgpGfvkyShJAI58Mm0RDg5i8+pEWFI1Sf/LUPJ/XxogkJBUGrzddIPlME8OL/2jwllKg+IELHHbF/AjLbNaj06IbwGybqr4APsv+ava8rkbMd1pZQSUkrXsXNNKxcsKPohl3QiT0G2nrd9cBcO7jN8n0seHjtrzrzF69Zt/GfD2vk/jX/9ij2G9B2x0oUPfySFR2qDTCHy8mAe+rK3xYnIsiwrmajt1KlXz+6dUhYRCSGsB/Lsw7yUF8O97f0/AF0za4QikSAioVjzDfQVX497ICKjPFPNt0WUa0DrKaTinQ5qBKAF8v89rTARNHpqVqJcBQDkfzd0Er7WnbnKBQAvgPPPZQnyIAImqPtDv21MZzPZoiuldOy8bRdyrWumHlkrfK7aZcy6dMFxnIIjAbhOIZfNNq+YsFeN8B4wQYmuWxx7xVkXf/nN7N9nT3juxsdee/HOkwfWWcJ3qhl53sfjvpn48Pi5y9etnTv5gTPOOmvn/rUk/AYAVlA4IJYYAADQXgCdASqgAKAAPj0aikOiIaEVSP8YIAPEoAynZeW/6TfufO4tH+e4tU9PdHnU9Ef6F/8HuCfq70sPMp+0f7Ve856Yv876hv7Idap6AHSwf2H/s+pF/eMwg/Df3FeL35P8mfPHyX++vbr2Kst/Yx8+eq38t/Cf7L/Cemf/P8W/lB/j+oX+Q/zL/Sf2r9xfQz32NsPQO9nvqX++/w/7t/5v1P9ZXwb7AH62f8z1+8CX1T2AP6N/eP2a92v+3/9X+f/Lj3DfT//k/03wD/yr+r/8f+//5j3z/YZ+5HsS/rT/0nVpdNQkuybwTswoXSAc2P5d2vwCSf/xeSb15vvXuFeQ3fdQL120s0vNovT611tyFLsbJr63jY9NYukXP/Js7vfdXFJ93SFBqOaQA3sgrTOHT/hWOkDNxtL6AB/EItlL0djq3ADJfsKVpwZTrQQXVgfsLOyf7b39vKSwe/ZG2+E19r0SnzfcWOac6pLoL0QuSzt79nOXRvJboiUgHLJBJdq73TcwifRjUJw9AG+bg5v4BldhS4X3MnIdA+T5w3WhbJoVHnWOzvVRheO6hUMHqqDr2Mw6GT0e/pCA619lgZSKoAQEos/0P6dSqump5yXoc3k8wifzFhIuf4zWj3MxDRg45kP0df6HXkZJxDNBkP/fguzh1kyNWsyEFl/vbNMHLc72NjHOCUaiawMx/GxYiqDF80iu5lOSDzLv0vNnmH4f93DbPne7f0cf23b9GCeNYSalghnfy9nn67fo2mUt6cOnPc9lGGQNL8/7pVKJCvugl5wxs4YTIB7RuDSsAg8qcHa4c8HC9V1/Bg2zTGjxu63CXvVFpTg6BnJy17FBw5qHzrSqm69a2QP/ByIT5pDGLef1MdHFRa0V2jcvn9yMP9M8OZBeN621z7XSCmht7SpFs5/Wn/oInnBvPLmNu9f/nB5GS4ueqcI3lxj7jP3DGfQzeD6AYBjbFsHs4cX62vWhwxWUr0NtmMaa/86uNnf5LjgWGE971ehZcLoizqRoAAD+/2AYJn/acjR03vTvbBoZQGTn4OFo/Bd/JNiYgmtXS7m2VvueuxsyXAHeF8373GWm8/OEFv5GP5X3wb6pctWnC/3pJ90fUy+BgWJJwB0+5tqDcz9gnj5cQSAxbxw4lviKf+Y2vfXmVyaquCzKhia9ox3xDahm1od9CF9qLlX3F/FMjOVwHeDlqNgyOArni9v4UW6rrupgOCPeqpMV4zSuxH5/TUllxCWRDTnpeeBZEyhPX58Zt/cWlsN44NVPrgqxuPlOoOjgcxtCDxjBx4M3+8E/clAVPjjTow2KY/ayXGNlXIbBWjixO91yNU+Soh51gU/fiVvabgZ4xdxrXYel3nQwPhuVxvNUmuMWM4xFiMsQjtaZNRJ3sFRBDVdZe5LQRc2AqoLMaLScdz3CLtiT3+PcSsKa4iuzVXPdvcj/obBQeK8KLbBykcxlkMty0DLemKnZkmgBr0qEgODwg5vy7pPm1wwR9CLBrgEN+wdltEGxkv2WQhyrAXZY6wTDBxsypqRsZpuNbntwNo5szahHbrM7/ecmKXIVY7oqjTOImDjo8DBhwAZCHY0GM+TYxVHs3Bqpj+/8+h5mTjST6ee/yvQ/ADHv9w5rTicVFIZq8yv3c563fiWvplwW1wqrpwOHE/yh6F2C7qiu2kMFagE6hTHC4M8BZBsbg8gZs+NyRkv/dCNvufQajnzRgpI+G7PzAmLrQNG0TYGrViYXLgiHaDJlWC6j51Asgg6/AQeeP7WF/4YPI55Gm2xa3QR5MY+obE/sddcsCOxJwv0hO7VOF27LQzAZCfiM4TEwXv42kEMr1BEETpfbndj4uT5oMvgN1oHd87DZ7Srm/UB6blTDUQbHUqdhsORnOoWGAFXEUewwZaznwBFd7K45vc1GwHm0h0RJYcIy4V8HYzhGWBhpfUPxzQUGLaoGlLKtqRmYaufIOdUCwwWGlYCO5zHhQPMIsYWwHNRUS0unvnNot++Jae5xxj7jVunGp6TpwWagqMcWkQJYVh5P2RY3t/X0dCWkLD/F2mpZlt7XOcKlXsUeHt3CdbwqRms9G5axXpTWXE8dDTfK8Dln+stDrLSA+SJRwRLcfdUwU8QDpF+X95QX+C1Abf9CZvk5CM5p8uZRpNf3vN8/S/emjDYMmT8yDHyy404i6ht5vewMEoiwnmylV50ni7R46ooLVqlDpu/HowSL0z8oeGTj72ENP00r8Vq1kAXA4ML+SFX5y+129r7tHTBBi8j2Lom4OCzPpXLojuLB/LcA9end/4t+MOy6ZtKiXEz4/mVFV4iFGSRei+FBNakUCij2qRKArPwdzdq+rBgkK1cx8OtnBhrY2Ov2NqIc3GqYIDHIdYbbZr4shQpKEG8ngnoNkZPfX6NcGNE0NISFNqgeUkrhL0wzb5Fu8WlbD8p7jlRNjALibf3+SnAAtr4kIZX+xbC+7F50veELAnH5o+XQhp5tjcrlmik2AoHU6SUNr5rr0j+V9XWkZCssLMjqhUFOgK4Mdj2ZO8prUgtaUCyGB7OuDatzx6uY6pAtM/XTnqK4Ngm9qhwfHf7qUh3D6khfbUFzh+IZ+D4r/8D7k6RgfFsf/CS2sffLDDwyag+JyrwnCzzUeUKNgnC1txi+Iv17xpiQI0CtxCfEQ9peb9V5HU8q2iFK1eZC5qRDL0sgcrdL3nr+IVfreAqtlJwCA3iqzUwzu+iRUSpXSQq3qkyjuf5Ikdgx/2HxNDwgz8TAOkdacGxp4CYVeyHfS+VXASK5pQMS85hlzQtE9VFSYPJFSsPMsZxwHMKydnYZMM+WiFyPrC4jpSuFCkDTnEg9S2Qn8iA3duEMFbT1LwJQp1FzZo558Tyy88151icRbpHugKzmdQqOX62vPZDc2CE8hQZHdkyQCjpOsUmf+NWxA/TBOhSrFiVwZbFTzKvFry14v7dom23wYG4JB5TTLQyqr8IHFRxCH2mZbgx8IcRamnculb2IYbCXCy3/cAzbdddhM+ACy6v5vcaUTHtfgyIpsCsvBD+Ux5XcWSlphYunzCzIDglZ1x/WFmnZYmrB1S/ECL9l+N8ex7p8bfHD44HHaugge/lN/8P8ZRt9s7unae+aZms7VatjbmOt05JV4xFtXovMmsE82RDb6l3YS2uNmc9wp+YL7/GDWdriO2o8ABgDLw6p8o+3yroxrq1cSGnPaow3DNb/cjOgt9clmwgsI69Nt/8LZU6JoYwpcaGl8tlLYf18gx0EzZG6xC4003RWlT0gFoN8LBHyr2zDs8NRb0TCr60gWxL6XTbN5JaMmLhswRZuqh7rxLzxh60gR1QBjTYDHxi7FBMWi9fKCdfBccF7c/gBHWjtP8Pv/4uGQbkSeOQQuVwHrQ2aSHKq18pDdTZHmCGS6Y5xa1gbZvp2oHQa9iPBeh3Zp7Mkt/6Pc6R98vv7+JYRk+Q+QKOCkNecaES87/+Jj7H/iasC9rJsd90wFH5P/NayokZw2Fd8YXSzpXbspDK623LWRr+DiHhrd4Zq+RmTEgAEK6ypfJihloqY+yPL+CueWLS/5iLYKs6KTts4PmN9EIi7BTcd3QczAd/oZRdVOvvJoEEiSogkDKjhh+ApJjGkRyW7Wh+YT/Oql029iypp4aNJi53hBLX2K67PWOM0dTPxNRjGevC/VmwgENYtf8sT/HEtgYdz+ghVkQ64QWxwFPhoBojLKaDbyP8Ox6BUVTC8EntFx6cAKSksaTsvzPo/y2l/l4ctHhkpDRgs/K3s5uykPPzZ5AEWxo44yIDw5Z48DiEBkMKHwBUwd9q3593J7Aq/aQNxsZMbEpQVDC7jk3Rwh0NHvK0XgBHTOniFNMAY43EJBC9iHap8xNF2qEh3xWRaSb6Y6bX4JILV+ujXkkgx078kKzCo5xBffy7FYqMJpP5ixyB/08Ez7JXFH0zB9VCrPwaQE3RwR+gyKMwAA3iEZy6GhEt+9FUw29RQQYjasrOJh5nKW9JW1YAOR7GbNZABZ331JVRNkh+DTkMOZgwo3yq95UMA95FuXudc3t8I/2holY/FS3qzdQ4sKlRYMZFJXbbkpT1ANSI23BGfxG+sTgV6gPw86i8hczV6j22fIzom/UhbUtVmvdESQHWicXMXDtNSz/agcZummmu2/k8CAr125/xRMhNPvJKpODL6Bvk3pUIcGmlD5CYrhuVIROwVLTYTSNr2mczNYB4VODeCP3NIuGtfD0l/k/D0Qt8weEqeV+VAsrig4UnEBwYOHF40TggPjWiuubNiemW/D8Ey24wS/VT7/hGmQT1Sla1lToQf83ClhsbdD2MJ89SoaLozja7s6Nq5q1tvvAkTm5ivyH4ZxeHe9puo9DAKCiXyicCMOQYjiYWofrsXmXquFVlg3M4adDfJV8Lf3dPMBNl7uLyrnny4acm2BdFp3DM0IgLhtx9i6wDjDHiMiGEYOKv6k87xrzP5c1UVW1BUYBUcitu07D3Tx8wJmmXAFuhij7tzhnv6YsW7DcS56DyVYcNX2mAhSAEKR5CK87r22OH5KGXg2NNhs5vjbHbwVy2eQL29hhcGo6nbdZs/OyCxbxbcPGHgPYe/C/IQnQVQ/8sVPNsb+jp2IssZr2XLHh92KoYg6koexlsP2nubxKhAC9qjbLtU8fRa+JFzEsuB/qYTAW55rlmJ6V8ajEf2BMdvzV9tgEn9tQtioySVfSUTBbifxoLUkZQQhiDNEP4FXPvl0g+TjKPLDtvsfYtwgeeb97Hp7XawD+cmdDt+r761iEqhsFj/vwF8jHStCQXBGlnv91E1VgyXjL1dxn2ly96C5zRgT6DXRAYsruDUFSQtJhwsuT6hbAtkrpsejp5oj1OV3N8wD+JPbSZcZcJMuVMqHHOEhqcZ4OU+p1ThWyD1lV52hrKri9oSjLWStnsWFmVVlUAW0qKbLcyAnjZT3mx+p82wpqN2XP5azw6nr5MHKdNa57HO+OWFkz24v9FW/fObLH06DrNkxxDlvv1XZKhOjfgxtCnsl/ti4dHl5rXbCuHkFWqNLhqugUjJl2tS3gu6JfAMRQFxMfdDaRRPwNZW8lHoycGI+ZP+8yZ5BOEXXIzR5pPmJUaUzxotHQ1SrFSE99vU7zvD3tjqy2jrbfqH1M5tS3i7JtZBlul0k2bUc9OWuTd8SS2xGX0hAN2xo6cvOA7G9MRMXaptQLtrwplSuAo34C4AVOSDrqt+Z7h9JHHzf3zZw1ptRjkf8wOzplbn+R3L8dvvjhyxgHU3eNgRUW4GRQ2GCz7gfDyUubEWRbcmH54kNJWBzsA6sQgn/clwXrk8dW2dNGHPIVZTWs2QpMkvphrYJsVRloQQUmRrvuN172QQXdlci71uUEhNbGWd7AOFGFPIxVX9jiJaXVuqLlWXsaBn4fwdUXPmb9Sliw7jypOmSmILwkdJz/S9C+lOA+OzQx594ywfGsQ84gA4VtHNjjmqGc+2PvhUIOeuUm+jQfFmuWN+KHoaTac0hjGkvrd+XOmbseQVL0HYD2YL4W1JEqJfceossf4OCAS1El6RjlyohmZH68HYDxlel/5M6oMptv3rX1s4jQ5zPCA2AvFIpJwvVAOwir0L2aRPRU3vDLAk30GO15QVKIISMvBVgOwSfe2fw3KDdsBUvQrpJq6jmWv2/3/Xm6RXP79lEJSa2tySbGa1hy1oVkRjx7Z+41Ozla0oPgmoj5rmeWhY0o5W+CN2TsJ30q2pzrGNvxW4V8dAUTpfpUmLSFQuLYd33jCzq2E7NOtcvmA8f8Y3H+OOKaff6ilA8XUDk4P8bfw3byyjS6YY/tCZRZlyTT8rvoVKmyJAMs+Z6xbrRH0joEyf5p4tegbqY77LrHGlmZIF335bCorYe2VSPYES5gygylEzU+nhMQByM/SmFSEjkHqQc4rCFzOInrD2s74U9gGTbmhndIHx7nY8CLJTd09LRKi1m/eekZt11sauqaKGn6u3btQSyi4ByKIBDDHl7+fhBVSDMMRcjK14n7TqTj00f6Hdr1IsGbS28v6yOyUZez9QG9bbVSfq/r8BhNyNRGCf/WbWDs5Q//7IKqBN5ct2aUX6F1Iw0IfrZW9pOXkMET3V5c+8jSpWOf8UvaYVOuuqOkRgAFKnxMDh88CJcda0/O+OxpSHubiawImxmoSPDbH9nkW8KoO/pJBjYVNDL/6FTmaDCOi2jzuMhLHzAX4aqY0w83onuE7x+lLtQ2AowJrBCiaLQOdJ3DT+t+Oyy0L+Kd+j3c5vho590dr7vN/JafbR8nzHFPhYVMxSmYtOlxHGdQdJ2+0AON2dhJL3eX51FZ1LjGtrHxIS+cTZ68O/wRoNOf/lbcwXR7Pp3QD2M0dFUL9qIT+V0D+ByWGrGFxSw+dERdC1vWzG74Ht28A++wczxcfZi66haGjMfFGBiIPAHiWn8WXrT1M4PLUQaJyG48NMWrz7Kh0cO4Op+S0J+rG1uUcCzQZ5LaZ/ztm3u5+0Tv2quG6hcstzEhR1hA+nUji5VvIzk7fn5AYb8y/BUAml8cQWiNjQPGlBrLbsI6AH3QC9qxJngMiZ7/zgo6Jw+0wN8FaD6lQ6y/MrpNwnwYXm7V/T0BFBtJBTxcvKSSYa19S+p/C58rnh1OahDHmSJkL3EssLmfAxpM+pNmbFRybyDtPfQXbA5nWG2Rn+UOfGd0fGLqRn3BTHMazD5MQ+J1+I3a7iWWEHWrS9uX5hvX4kSLLNTLJKaXPBaZGyuBo4Au7IyualhO8vF+oP2GWk8knyU2Hp5Yd/xqyqkC+dkojPW2R1hxzOnjvHHHlibpjX56WPPrAtkflr/UIH7ZSTYhb3VHZ2tV4QYVIKFYCFUxsggVmp6+lv+Ur8Q8UaWUiPDPxPkffnElI818iF93ACPhRQ/mVMuesMxnIgDEGfqiFS+FHIPUoNzKXG+wMjxBIKHrPMDip+M2TJqcsQuCQGuBaoNWIvu0797xxR7A5oZz4YKksB8Gkwcbi9H85i8lBPmAHdzIOp3AzzzruAHlBkLdRPL8M4M91qP+VZd3X5lCjF7mwqr6EE78sQIeRckxvkyVrbTAyYEp6M85LYM8X+zbTAUqvnomnkrm3sALE3i3+W9NZ9SF9ZoppGfj47HEpe4/S3+DCJodKg4eZQyzzQ1lQ4ozwsNv5YqFRzz5lFdBS+4cuddjejdRovF6RcfmVqir8NaBJzY6E7Q5K/tD997x9Z/bjuk6JP5YLsfLSV5oeLJP6rahN5nrPbeaREhOP30HNKPzNSk8xdf09RPydo85SsgWMUtv7SsnfaAsRS3PSxdfzRxDEvGhYW9fBqDFRKtEmo/YoHhDERmifQE7r5Z1wEGiSW+GvaPGPGebs6elYmNFZjdPLma372BrxnZNl1D1X+HH50jL6WeIPI2s94zcNAI+bSkCqE87t/yMzMarczPPYbcOe5yjtMKynvCKIqa/1J7oXRx1IfbX28Uw/YsrSbJTB/QoERkdHJmrfQAi6YOMX/O5XA8YQCYmGUHsila228ZdjC5mngOrU6P4L311hrsjWlca0Jw/gcLM3bG9cL59m5lA7s1jqQCrTFy+k+Kj8OPYcUYjxlDPPRVx9UN9NX2AMMqXiLnq9M8t98wSi5wazI0lJ5HSszflMAZnEh5gW29HjZ3OEdG8UdzyNAb8+jl1NrjknNgq38SHFOUVaneHdiBoNKDXD6i7jLo11aDfoa9MA3HgorFOPHwg7PkcxDB8XaJ+/xB+8YjE3xwLa8jBkRqsMtNSsLTiGrPpY/+GDanUS7Mw4GUL+Zdwfo3HJ5387fUg1OLJ9BQK3F9enqcSF2BpXPc4IwWbwtPlXGkhPydCruYxgA1QpJ3pFgH/Ggh0UgNtQuZalxE7yaIf9ULJk/J6I4GiIBm8gXsG+GVxTj3jw7/8msHJ+mvY+KL5frj9PTCT+BYjlrS95y8Xxe7Io7yryB9+rXNCcOOsTXHxR/L2VF0P9f62PceBvCL3SR19rvfxUsttSRRL8Ky7y6dhpdSCc5JdvGPFPHPhadn0gcB1Q3KUVP+O5eUFiiKLPcZdZj+K+/lA2rseFGLgapMeffWnGO4BMd4D4rNftwte8ASHdMlL+IM7StFVJok/HWACvvA+wjuI4y5nXvMgmPq8eVxDL/i8O+Epf3vcs2U6LmPlDriq0GF4onODng4GehQLY5opW1nUddr2y+MFmyKF2BGCdmT4vgayfLOtRNwMlvCpz6skNF6iXATRNAjvRB67illiU2wE8wEUlFv1x2i28rXHUqbAOgzunOeYdxmbMnPrSMwZZDrgIxvJqVcT1nstnYKbCKEoWGjCZdSuKxpqfxnRz/JfTqVG0D4zFlAiO7IWvKEgeyKOl3aOrzXcUQy8LJE/bYHG3zqeqHVz/logZQAAA="; // 팀 캐릭터 내로 (160px로 줄임)
+document.documentElement.style.setProperty("--cat", 'url("' + CAT_SRC + '")');
+function fitLogo() {
+  var svg = document.getElementById("lgw"); if (!svg) return;
+  var sg = svg.parentNode, sw = sg.offsetWidth, sh = sg.offsetHeight; if (!sw) return;
+  var FS = 34, LS = -2, fam = getComputedStyle(document.body).fontFamily, font = "900 " + FS + "px " + fam;
+  var c = document.createElement("canvas"); c.width = 260; c.height = 90;
+  var x = c.getContext("2d"); x.font = font; if ("letterSpacing" in x) x.letterSpacing = LS + "px"; else LS = 0;
+  var BX = 10, BY = 64; x.fillText("안내로", BX, BY);
+  var wAn = x.measureText("안내").width, d = x.getImageData(0, 0, c.width, c.height).data;
+  function ink(px, py) { return d[(py * c.width + px) * 4 + 3] > 110; }
+  var top = 99, bot = -1, l0 = Math.floor(BX + wAn), rr = -1;
+  for (var py = 0; py < c.height; py++) for (var px = 0; px < c.width; px++) if (ink(px, py)) { if (py < top) top = py; if (py > bot) bot = py; if (px > rr) rr = px; }
+  // '로'의 아래 가로획: 맨 아래에서 위로, '로' 너비의 절반 넘게 칠해진 줄들
+  var lw = rr - l0, b1 = -1, b0 = -1;
+  for (py = bot; py > top; py--) { var n = 0; for (px = l0; px <= rr; px++) if (ink(px, py)) n++; if (n > lw * 0.5) { if (b1 < 0) b1 = py; b0 = py; } else if (b1 >= 0) break; }
+  if (b1 < 0) { b1 = bot; b0 = bot - 4; }
+  var th = Math.max(3, b1 - b0 + 1), my = (b0 + b1 + 1) / 2 - BY;           // 획 굵기 · 기준선 기준 가운데 높이
+  var ax0 = rr - BX - th * 0.6, ax1 = ax0 + th * 6.2, hl = th * 2.7, hh = th * 1.55; // 화살표: 획에서 이어서
+  var arrow = "M" + ax0 + " " + (my - th / 2) + "H" + (ax1 - hl) + "V" + (my - hh) + "L" + ax1 + " " + my + "L" + (ax1 - hl) + " " + (my + hh) + "V" + (my + th / 2) + "H" + ax0 + "Z";
+  var inkTop = top - BY, inkBot = Math.max(bot - BY, my + hh), ww = ax1;
+  var IN = 5.5, M = 3, lo = IN + M, hi = sh - IN - M, base = (lo + hi) / 2 - (inkTop + inkBot) / 2;
+  while (base + inkBot > hi && base + inkTop > lo) base -= 0.5;              // 아래 테두리에 닿으면 미세하게 올림
+  var left = (sw * 0.86 - ww) / 2 + 4;
+  var t = svg.querySelector("text"), p = svg.querySelector("path"), g = svg.querySelector("g");
+  t.setAttribute("x", 0); t.setAttribute("y", 0); t.setAttribute("font-size", FS); t.setAttribute("letter-spacing", LS); t.style.fontFamily = fam;
+  p.setAttribute("d", arrow);
+  var cy = (inkTop + inkBot) / 2;
+  g.setAttribute("transform", "translate(" + left + " " + base + ") translate(" + ww / 2 + " " + cy + ") skewX(-9) translate(" + (-ww / 2) + " " + (-cy) + ")");
+  svg.setAttribute("width", sw); svg.setAttribute("height", sh);
+}
+fitLogo(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLogo);
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function $(id) { return document.getElementById(id); }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+function vt(fn) { if (RM || !document.startViewTransition) { fn(); return; } try { document.startViewTransition(fn); } catch (e) { fn(); } }
+function toast(msg, ms) { var t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("on"); }, ms || 3200); }
+
+/* ---------- 광주 안 · 밖 ---------- */
+function segDist(px, py, ax, ay, bx, by) { var dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy, t = L ? ((px - ax) * dx + (py - ay) * dy) / L : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(px - ax - t * dx, py - ay - t * dy); }
+function inArea(x, y) { var c = false; AREA.forEach(function (r) { for (var i = 0, j = r.length - 2; i < r.length; j = i, i += 2) { var xi = r[i], yi = r[i + 1], xj = r[j], yj = r[j + 1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } }); return c; }
+function inBox(lat, lng) { if (!(lat >= BOX.s && lat <= BOX.n && lng >= BOX.w && lng <= BOX.e)) return false; if (!AREA.length) return true; var p = toXY(lat, lng); return inArea(p[0], p[1]); }
+function outDist(x, y) { var bd = Infinity; AREA.forEach(function (r) { for (var i = 2; i < r.length; i += 2) bd = Math.min(bd, segDist(x, y, r[i - 2], r[i - 1], r[i], r[i + 1])); }); return bd; }
+
+/* ---------- 시설 (길 30m 안 세기) ---------- */
+var FAC = DATA.facs, FXY = FAC.map(function (f) { return toXY(f[0], f[1]); }), CELL = 30, GRID = {};
+FAC.forEach(function (f, i) { if (f[2] === "police") return; var p = FXY[i], key = Math.floor(p[0] / CELL) + "," + Math.floor(p[1] / CELL); (GRID[key] = GRID[key] || []).push(i); });
+function countNear(pts) {
+  var seen = {}, near = { cctv: 0, bell: 0, light: 0 }, len = 0;
+  for (var i = 1; i < pts.length; i++) {
+    var a = pts[i - 1], b = pts[i]; len += Math.hypot(b[0] - a[0], b[1] - a[1]);
+    var x0 = Math.floor((Math.min(a[0], b[0]) - R30) / CELL), x1 = Math.floor((Math.max(a[0], b[0]) + R30) / CELL);
+    var y0 = Math.floor((Math.min(a[1], b[1]) - R30) / CELL), y1 = Math.floor((Math.max(a[1], b[1]) + R30) / CELL);
+    for (var cx = x0; cx <= x1; cx++) for (var cy = y0; cy <= y1; cy++) {
+      var list = GRID[cx + "," + cy]; if (!list) continue;
+      for (var j = 0; j < list.length; j++) { var id = list[j]; if (seen[id]) continue; var p = FXY[id]; if (segDist(p[0], p[1], a[0], a[1], b[0], b[1]) <= R30) { seen[id] = 1; near[FAC[id][2]]++; } }
+    }
+  }
+  return { len: len, near: near, ids: seen };
+}
+
+/* ---------- 길 찾기 (TMAP 후보 → v4.5 규칙으로 고르기) ---------- */
+function getRoute(a, b, opt, via) {
+  var u = "/api/route?sy=" + a[0] + "&sx=" + a[1] + "&ey=" + b[0] + "&ex=" + b[1] + "&opt=" + opt + (via ? "&via=" + via[1].toFixed(6) + "," + via[0].toFixed(6) : "");
+  return fetch(u).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || "길찾기 오류 " + r.status); return j; }); });
+}
+function stat(j) {
+  var ll = j.path.map(function (p) { return [p[1], p[0]]; }), pts = ll.map(function (p) { return toXY(p[0], p[1]); });
+  var c = countNear(pts); c.ll = ll; c.pts = pts; c.geo = c.len; c.len = j.m || c.len; c.sec = j.sec; c.min = Math.max(1, Math.round(j.sec / 60)); c.bigPct = j.bigPct || 0;
+  c.per = { cctv: c.near.cctv / (c.len / 100), light: c.near.light / (c.len / 100) };
+  c.cum = [0]; for (var i = 1; i < pts.length; i++) c.cum.push(c.cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return c;
+}
+function planRoutes(a, b) {
+  var pa = toXY(a[0], a[1]), pb = toXY(b[0], b[1]), dx = pb[0] - pa[0], dy = pb[1] - pa[1], d = Math.hypot(dx, dy);
+  // TMAP 길찾기 4가지(추천 · 큰길 우선 · 최단 · 계단 빼기) + 300m 넘으면 양옆으로 조금 돌아가는 후보 2개
+  var jobs = [0, 4, 10, 30].map(function (o) { return getRoute(a, b, o); });
+  if (d >= 300) {
+    var off = clamp(d * 0.25, 80, 300), nx = -dy / d, ny = dx / d, mx = (pa[0] + pb[0]) / 2, my = (pa[1] + pb[1]) / 2;
+    [1, -1].forEach(function (sg) { var v = toLL(mx + nx * off * sg, my + ny * off * sg); if (inBox(v[0], v[1])) jobs.push(getRoute(a, b, 0, v)); });
+  }
+  return Promise.all(jobs.map(function (p) { return p.catch(function (e) { return e; }); })).then(function (list) {
+    var oks = list.filter(function (x) { return !(x instanceof Error); });
+    if (!oks.length) throw list[0];
+    var seen = {}, cands = [];
+    oks.forEach(function (j) { var key = j.path.map(function (p) { return p[0].toFixed(5) + "," + p[1].toFixed(5); }).join(";"); if (seen[key]) return; seen[key] = 1; cands.push(stat(j)); });
+    var fast = cands.reduce(function (m, r) { return !m || r.sec < m.sec ? r : m; }, null);
+    var pool = cands.filter(function (r) { return r.min - fast.min <= MAX_EXTRA; });
+    // v4.5: 시설이 "가장 많은" 길이 아니라 "충분히 많은" 길(가장 많은 길의 80% 이상) 중 가장 짧은 길
+    function best(type) {
+      var top = 0; pool.forEach(function (r) { if (r.per[type] > top) top = r.per[type]; });
+      if (top <= 0) return fast;
+      var bb = null; pool.forEach(function (r) { if (r.per[type] >= top * ENOUGH - 1e-9 && (!bb || r.len < bb.len)) bb = r; });
+      return bb || fast;
+    }
+    var big = null; // 큰길: 10분 안에서 큰길 비율이 빠른 길보다 높은 길 중 가장 높은 길
+    pool.forEach(function (r) { if (r.bigPct > fast.bigPct && (!big || r.bigPct > big.bigPct || (r.bigPct === big.bigPct && r.len < big.len))) big = r; });
+    return { fast: fast, big: big || fast, cctv: best("cctv"), light: best("light"), n: cands.length };
+  });
+}
+
+/* ---------- 상태 ---------- */
+var ROUTE = null, O = null, D = null, ME = null, SEL = -1, SHOW = null, NAV = null, FOLLOW = false, LOADING = false, ERR = "";
+var SEL_O = null, SEL_D = null; // 고른 출발 · 도착 { kind: gps|fav|place, name, lat, lng, id }
+
+/* ---------- 카카오 지도 ---------- */
+var map = null, MASK = null, LINES = [], ENDS = [], FAVOV = [], FACOV = [], MEOV = null;
+var LINEK = {}, FACEL = [], RA = null; // RA: 길 그리기 애니메이션 { k, s(그린 거리 m), t0, dur, raf }
+function LL(lat, lng) { return new kakao.maps.LatLng(lat, lng); }
+function overlay(lat, lng, el, yA, z) { return new kakao.maps.CustomOverlay({ map: map, position: LL(lat, lng), content: el, yAnchor: yA == null ? 1 : yA, zIndex: z || 1, clickable: true }); }
+function loadKakao() {
+  return fetch("/api/kakao-key").then(function (r) { if (!r.ok) throw new Error("지도 키를 받지 못했어요 (" + r.status + ")"); return r.json(); }).then(function (j) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement("script"), t = setTimeout(function () { rej(new Error("카카오 지도 응답이 없어요")); }, 12000);
+      s.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services&appkey=" + encodeURIComponent(j.key);
+      s.onload = function () { if (!window.kakao || !kakao.maps) { clearTimeout(t); rej(new Error("카카오 지도를 쓸 수 없어요")); return; } kakao.maps.load(function () { clearTimeout(t); res(); }); };
+      s.onerror = function () { clearTimeout(t); rej(new Error("카카오 지도를 불러오지 못했어요")); };
+      document.head.appendChild(s);
+    });
+  });
+}
+function gjBounds() { var b = new kakao.maps.LatLngBounds(); b.extend(LL(BOX.s, BOX.w)); b.extend(LL(BOX.n, BOX.e)); return b; }
+function initMap() {
+  // 첫 화면: 광주 전체 대신 시내(상무지구 ~ 충장로)를 동네가 보이는 정도로 확대해서 보여 준다 (v5.2: 축척 100 m = 카카오 level 4)
+  map = new kakao.maps.Map($("kmap"), { center: LL(35.1530, 126.8800), level: 4 });
+  map.setMaxLevel(10);
+  $("mapmsg").hidden = true;
+  // 광주 밖은 어둡게 (바깥 큰 사각형에 광주 경계선 구멍)
+  var outer = [LL(33.0, 124.0), LL(33.0, 130.0), LL(38.7, 130.0), LL(38.7, 124.0)];
+  var holes = (DATA.area || []).map(function (r) { var o = []; for (var i = 0; i < r.length; i += 2) o.push(LL(r[i + 1], r[i])); return o; });
+  MASK = new kakao.maps.Polygon({ map: map, path: [outer].concat(holes), strokeWeight: 2, strokeColor: C.acc, strokeOpacity: 0.8, fillColor: "#1d2724", fillOpacity: 0.28, zIndex: 0 });
+  kakao.maps.event.addListener(map, "idle", function () {
+    var c = map.getCenter(), la = clamp(c.getLat(), BOX.s, BOX.n), ln = clamp(c.getLng(), BOX.w, BOX.e);
+    if (la !== c.getLat() || ln !== c.getLng()) map.panTo(LL(la, ln)); // 광주 밖으로 멀리 끌고 가면 되돌린다
+    drawFacs();
+  });
+  kakao.maps.event.addListener(map, "dragstart", function () { FOLLOW = false; hidePop(); if (O && D) setOne(true); });
+  kakao.maps.event.addListener(map, "zoom_start", hidePop);
+  kakao.maps.event.addListener(map, "click", function (e) {
+    var wasOpen = $("pop").classList.contains("on");
+    hidePop(); if (O && D) setOne(true);
+    // 말풍선이 떠 있으면 닫기만 한다. 안내 중 · 즐겨찾기 창(길게 누르기)이 열려 있으면 고르지 않는다
+    if (wasOpen || NAV || !$("favbox").hidden) return;
+    pickAt(e.latLng.getLat(), e.latLng.getLng());
+  });
+  kakao.maps.event.addListener(map, "rightclick", function (e) { if (!NAV) askFavAt(e.latLng.getLat(), e.latLng.getLng()); });
+  longPress();
+  drawAll(); if (ROUTE) fitRoute();
+}
+function relayout() { if (!map) return; var c = map.getCenter(); rotLayout(); map.relayout(); map.setCenter(c); }
+function drawAll() { drawRoutes(); drawEnds(); drawFavs(); drawFacs(); drawMe(); }
+function shownKinds() { return NAV ? [NAV] : KINDS; }
+function drawRoutes() {
+  LINES.forEach(function (l) { l.setMap(null); }); LINES = []; LINEK = {};
+  if (!map || !ROUTE) return;
+  var ks = shownKinds().slice().sort(function (a, b) { return (a === SHOW) - (b === SHOW); });
+  ks.forEach(function (k) {
+    var r = ROUTE[k], on = !SHOW || SHOW === k, path = RA && RA.k === k ? partPath(r, RA.s) : r.ll.map(function (p) { return LL(p[0], p[1]); });
+    LINES.push(new kakao.maps.Polyline({ map: map, path: path, strokeWeight: on ? 10 : 7, strokeColor: C.bg, strokeOpacity: on ? 0.9 : 0.35, zIndex: on ? 3 : 1 }));
+    LINES.push(new kakao.maps.Polyline({ map: map, path: path, strokeWeight: on ? (SHOW === k ? 7 : 5) : 4, strokeColor: C[k], strokeOpacity: on ? 1 : 0.4, zIndex: on ? 4 : 2 }));
+    LINEK[k] = LINES.slice(-2);
+  });
+}
+/* ---------- v5.2 경로를 고르면: 출발점부터 길이 그려지고, 그 길의 시설은 선이 닿을 때 나타난다 ---------- */
+function partPath(r, s) { // 출발점에서 s m 까지의 길
+  var c = r.cum, ll = r.ll, out = [LL(ll[0][0], ll[0][1])];
+  for (var i = 1; i < ll.length; i++) {
+    if (c[i] <= s) { out.push(LL(ll[i][0], ll[i][1])); continue; }
+    var seg = c[i] - c[i - 1], t = seg ? (s - c[i - 1]) / seg : 0;
+    out.push(LL(ll[i - 1][0] + (ll[i][0] - ll[i - 1][0]) * t, ll[i - 1][1] + (ll[i][1] - ll[i - 1][1]) * t));
+    break;
+  }
+  if (out.length < 2) out.push(out[0]);
+  return out;
+}
+function facAlong(r) { // 시설마다 출발점에서 몇 m 지점 옆에 있는지 (한 번만 계산)
+  if (r.fd) return r.fd;
+  r.fd = {}; for (var i in r.ids) { var p = FXY[i]; r.fd[i] = r.geo - along(r, p[0], p[1]).rem; }
+  return r.fd;
+}
+function revealFacs() { FACEL.forEach(function (el) { if (!RA || el._d <= RA.s) el.classList.remove("k-wait"); }); }
+function stopAnim() { if (RA) { cancelAnimationFrame(RA.raf); RA = null; revealFacs(); } }
+function animRoute(k) {
+  stopAnim();
+  if (RM || !map || !ROUTE || !ROUTE[k] || !window.requestAnimationFrame) return false;
+  var r = ROUTE[k]; facAlong(r);
+  RA = { k: k, s: 0, t0: performance.now(), dur: clamp(r.geo * 0.6, 700, 1600) }; // 길이에 맞춰 0.7 ~ 1.6초
+  drawRoutes(); drawFacs();
+  var me = RA;
+  (function step(now) {
+    if (RA !== me) return;
+    var t = clamp((now - me.t0) / me.dur, 0, 1), e = 1 - Math.pow(1 - t, 3); // 처음엔 빠르게, 끝에서 천천히
+    me.s = r.geo * e;
+    var ls = LINEK[k]; if (ls) { var p = partPath(r, me.s); ls.forEach(function (l) { l.setPath(p); }); }
+    revealFacs();
+    if (t < 1) me.raf = requestAnimationFrame(step); else { RA = null; revealFacs(); }
+  })(performance.now());
+  return true;
+}
+function drawEnds() {
+  ENDS.forEach(function (o) { o.setMap(null); }); ENDS = [];
+  if (!map) return;
+  function end(p, text, cls) { var el = document.createElement("div"); el.className = "k-end " + cls; el.textContent = text; ENDS.push(overlay(p[0], p[1], el, 1, 6)); }
+  if (O && !(SEL_O && SEL_O.kind === "gps" && ME)) end(O, "출발", "o");
+  if (D) end(D, "도착", "d");
+}
+function drawFavs() {
+  FAVOV.forEach(function (o) { o.setMap(null); }); FAVOV = [];
+  if (!map) return;
+  FAVS.forEach(function (f) {
+    var el = document.createElement("div"); el.className = "k-fav"; el.textContent = String(f.name).charAt(0); el.title = f.name;
+    el.addEventListener("click", function (e) { e.stopPropagation(); showPop(f.lat, f.lng, "<strong>" + esc(f.name) + "</strong><span>즐겨찾기 · 즐겨찾기 버튼에서 지울 수 있어요</span>", el); });
+    FAVOV.push(overlay(f.lat, f.lng, el, 1, 5));
+  });
+}
+function glyphSvg(t) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="bgc" cx="12" cy="12" r="10.5"/><g transform="translate(4.5 4.5)"><path class="gl" d="' + DATA.glyph[t] + '"/></g></svg>'; }
+function facInfo(i) {
+  var f = FAC[i], title = f[2] === "police" ? f[3] : (f[5] && f[5].indexOf(NAME[f[2]]) === 0 ? f[5] : NAME[f[2]]);
+  var line2 = f[2] === "police" ? "" : (f[3] && f[3] !== f[4] ? f[3] : "");
+  return "<strong>" + esc(title) + "</strong>" + (line2 ? "<span>" + esc(line2) + "</span>" : "") + "<span>" + esc(f[4] || "주소 없음") + "</span>";
+}
+function drawFacs() {
+  FACOV.forEach(function (o) { o.setMap(null); }); FACOV = []; FACEL = [];
+  if (!map) return;
+  // v5.2: "시설 표시"가 꺼져 있어도 고른 경로(또는 안내 중인 경로) 위 시설은 보여 준다
+  var sel = NAV || SHOW;
+  if (!SHOW_FACILITIES && !(ROUTE && sel)) return;
+  var ids = {}, fd = RA && ROUTE && ROUTE[RA.k] ? facAlong(ROUTE[RA.k]) : null;
+  if (ROUTE) (SHOW_FACILITIES ? (NAV ? [NAV] : SHOW ? [SHOW] : KINDS) : [sel]).forEach(function (k) { for (var i in ROUTE[k].ids) ids[i] = 1; });
+  var b = map.getBounds(), sw = b.getSouthWest(), ne = b.getNorthEast(), lv = map.getLevel(), dots = 0;
+  for (var i = 0; i < FAC.length; i++) {
+    var f = FAC[i]; if (f[0] < sw.getLat() || f[0] > ne.getLat() || f[1] < sw.getLng() || f[1] > ne.getLng()) continue;
+    var on = ids[i], el;
+    if (!SHOW_FACILITIES && !on) continue;
+    if (on || (f[2] === "police" && lv <= 7)) {
+      el = document.createElement("button"); el.type = "button"; el.className = "k-pin " + f[2]; el.innerHTML = glyphSvg(f[2]); el.setAttribute("aria-label", NAME[f[2]]);
+      if (fd && fd[i] != null) { el._d = fd[i]; if (fd[i] > RA.s) el.classList.add("k-wait"); FACEL.push(el); } // 선이 아직 안 닿았으면 숨겨 둔다
+    }
+    else if (f[2] !== "light" && lv <= 3 && dots < 600) { el = document.createElement("div"); el.className = "k-dot"; dots++; } // 고른 길 밖 CCTV · 비상벨: 작은 회색 점
+    else continue;
+    (function (i, f) { el.addEventListener("click", function (e) {
+      e.stopPropagation(); hidePop(); SEL = i;
+      // 아이콘을 누르면 그 주소를 출발지 · 도착지로 고를 수 있다 (안내 중에는 정보만)
+      if (!NAV) PICK = { lat: f[0], lng: f[1], name: f[2] === "police" ? f[3] : (f[4] || NAME[f[2]]) };
+      showPop(f[0], f[1], facInfo(i) + (NAV ? "" : PICK_ROW), el);
+    }); })(i, f);
+    FACOV.push(overlay(f[0], f[1], el, el.className === "k-dot" ? 0.5 : 0.5, on ? 4 : 2));
+  }
+}
+function drawMe() {
+  if (MEOV) { MEOV.setMap(null); MEOV = null; }
+  if (!map || !ME || !ME.inside) return;
+  var el = document.createElement("div"); el.className = "k-me";
+  el.innerHTML = '<i class="ring"></i><i class="disc"></i><img src="' + CAT_SRC + '" alt="">';
+  MEOV = overlay(ME.lat, ME.lng, el, 0.5, 8);
+}
+function showPop(lat, lng, html, el) {
+  if (!map) return;
+  var pop = $("pop"), W = $("map").clientWidth, pt;
+  if (el) { var r = el.getBoundingClientRect(), m = $("map").getBoundingClientRect(); pt = { x: r.left + r.width / 2 - m.left, y: r.top - m.top + 20 }; } // v5.1: 지도가 돌아가 있어도 누른 표시 바로 위에
+  else pt = map.getProjection().containerPointFromCoords(LL(lat, lng));
+  pop.innerHTML = html; pop.classList.add("on");
+  var pw = pop.offsetWidth, ph = pop.offsetHeight;
+  pop.style.left = Math.max(8, Math.min(W - pw - 8, pt.x - pw / 2)) + "px";
+  pop.style.top = Math.max(8, pt.y - ph - 26) + "px";
+}
+function hidePop() { SEL = -1; $("pop").classList.remove("on"); PICK = null; if (PICKOV) { PICKOV.setMap(null); PICKOV = null; } }
+/* ---------- v5.2 지도를 눌러 출발지 · 도착지 고르기 ---------- */
+var PICK = null, PICKOV = null, GEO = null; // PICK: 고를 곳 { lat, lng, name }
+var PICK_ROW = '<span class="pick"><button type="button" class="ghost" data-pick="from">출발지로</button><button type="button" class="pill" data-pick="to">도착지로</button></span>';
+function pickAt(lat, lng) {
+  if (!inBox(lat, lng)) { toast("광주 안을 눌러 주세요"); return; }
+  var my = { lat: lat, lng: lng, name: "지도에서 고른 곳" };
+  PICK = my;
+  var el = document.createElement("div"); el.className = "k-pick"; PICKOV = overlay(lat, lng, el, 0.5, 7);
+  showPop(lat, lng, "<strong>지도에서 고른 곳</strong><span>주소 찾는 중…</span>" + PICK_ROW);
+  function done(a) { if (PICK !== my) return; if (a) my.name = a; showPop(lat, lng, "<strong>" + esc(a || "지도에서 고른 곳") + "</strong>" + (a ? "" : "<span>주소를 찾지 못했어요</span>") + PICK_ROW); }
+  if (!(window.kakao && kakao.maps.services)) { done(""); return; }
+  GEO = GEO || new kakao.maps.services.Geocoder();
+  GEO.coord2Address(lng, lat, function (res, st) {
+    var r = st === kakao.maps.services.Status.OK && res && res[0];
+    done(r ? (r.road_address ? r.road_address.address_name : r.address ? r.address.address_name : "") : "");
+  });
+}
+$("pop").addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("[data-pick]"); if (!b || !PICK) return;
+  var id = b.getAttribute("data-pick"), p = PICK;
+  hidePop();
+  choose(id, { kind: "place", name: p.name, lat: p.lat, lng: p.lng });
+});
+function fitRoute() {
+  if (!map) return;
+  var b = new kakao.maps.LatLngBounds(), n = 0;
+  if (ROUTE) shownKinds().forEach(function (k) { ROUTE[k].ll.forEach(function (p, i) { if (i % 4 === 0) { b.extend(LL(p[0], p[1])); n++; } }); });
+  [O, D].forEach(function (p) { if (p) { b.extend(LL(p[0], p[1])); n++; } });
+  if (n < 2) { if (n === 1) { var p = O || D; map.setLevel(4); map.setCenter(LL(p[0], p[1])); } return; } // 아무것도 안 골랐으면 지금 보던 곳 그대로
+  map.setBounds(b, NAV ? 170 : 70, 70, NAV ? 160 : 60, 50);
+}
+// 길게 누르기 (휴대폰) → 즐겨찾기 저장. 오른쪽 클릭은 카카오 rightclick 으로
+function longPress() {
+  var el = $("kmap"), T = 0, P0 = null, N = 0;
+  function cancel() { clearTimeout(T); P0 = null; }
+  el.addEventListener("pointerdown", function (e) {
+    N++; if (N > 1 || NAV || e.button !== 0 || e.pointerType === "mouse") { cancel(); return; }
+    P0 = [e.clientX, e.clientY];
+    T = setTimeout(function () {
+      if (!P0) return; var r = el.getBoundingClientRect(), ll = map.getProjection().coordsFromContainerPoint(new kakao.maps.Point(P0[0] - r.left, P0[1] - r.top));
+      P0 = null; askFavAt(ll.getLat(), ll.getLng());
+    }, 600);
+  }, true);
+  el.addEventListener("pointermove", function (e) { if (P0 && Math.hypot(e.clientX - P0[0], e.clientY - P0[1]) > 8) cancel(); }, true);
+  ["pointerup", "pointercancel"].forEach(function (t) { el.addEventListener(t, function () { N = Math.max(0, N - 1); cancel(); }, true); });
+  el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+}
+
+/* ---------- GPS ---------- */
+var WATCH = null, WANT_FOLLOW = false, OUT_TOLD = false, PENDING = { from: false, to: false }, PREV = { from: null, to: null }, HERE = null, ARRIVED = false;
+function gpsUi() { $("gpsbtn").textContent = WATCH === null ? "GPS 켜기" : "GPS 끄기"; $("me").classList.toggle("on", !!(FOLLOW && ME && ME.inside)); updateNav(); }
+function follow() { if (map && ME && ME.inside) { if (map.getLevel() > 3) map.setLevel(3); map.panTo(LL(ME.lat, ME.lng)); } }
+function onPos(pos) {
+  var lat = pos.coords.latitude, lng = pos.coords.longitude, xy = toXY(lat, lng), inside = inBox(lat, lng);
+  ME = { lat: lat, lng: lng, x: xy[0], y: xy[1], inside: inside, out: inside ? 0 : outDist(xy[0], xy[1]) };
+  if (WANT_FOLLOW && inside) FOLLOW = true;
+  WANT_FOLLOW = false;
+  if (!inside && !OUT_TOLD) { OUT_TOLD = true; toast("지금은 광주에서만 길 안내를 할 수 있어요.", 4000); }
+  if (inside) OUT_TOLD = false;
+  drawMe(); if (FOLLOW) follow();
+  ["from", "to"].forEach(function (id) {
+    if (!PENDING[id]) return; PENDING[id] = false;
+    if (inside) { HERE = [lat, lng]; compute(); toast(id === "from" ? "현재 위치에서 출발해요 · 사이트에 저장되지 않아요" : "현재 위치를 도착지로 해요 · 사이트에 저장되지 않아요"); }
+    else { setSel(id, PREV[id]); compute(); toast("지금은 광주에서만 길 안내를 할 수 있어요.", 4000); }
+  });
+  if (HERE && inside && ((SEL_O && SEL_O.kind === "gps") || (SEL_D && SEL_D.kind === "gps"))) HERE = [lat, lng];
+  gpsUi();
+}
+function onPosErr(err) {
+  var code = err && err.code;
+  toast(code === 1 ? "위치 권한이 꺼져 있어요 · 브라우저 설정에서 위치를 허용해 주세요"
+    : code === 3 ? "위치를 찾는 데 시간이 걸려요 · 계속 찾고 있어요"
+    : "위치를 찾지 못했어요 · 밖이나 창가에서 다시 해 보세요");
+  if (code === 1) stopGps();
+  ["from", "to"].forEach(function (id) { if (PENDING[id] && code !== 3) { PENDING[id] = false; setSel(id, PREV[id]); compute(); } });
+}
+function startGps(fol) {
+  if (!navigator.geolocation) { toast("이 브라우저에서는 위치를 볼 수 없어요"); return; }
+  if (WATCH !== null) return;
+  WANT_FOLLOW = !!fol; OUT_TOLD = false;
+  toast("위치를 찾는 중이에요 · 사이트에 저장되지 않아요");
+  WATCH = navigator.geolocation.watchPosition(onPos, onPosErr, { enableHighAccuracy: true, maximumAge: 3000, timeout: 20000 });
+  gpsUi();
+}
+function stopGps() {
+  if (WATCH !== null && navigator.geolocation) navigator.geolocation.clearWatch(WATCH);
+  WATCH = null; ME = null; FOLLOW = false; PENDING = { from: false, to: false };
+  drawMe(); drawEnds(); gpsUi();
+}
+
+/* ---------- 길 안내 화면 ---------- */
+function along(r, x, y) {
+  var pts = r.pts, bd = Infinity, bi = 1, bt = 0;
+  for (var i = 1; i < pts.length; i++) {
+    var a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? clamp(((x - a[0]) * dx + (y - a[1]) * dy) / L, 0, 1) : 0;
+    var d = Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); if (d < bd) { bd = d; bi = i; bt = t; }
+  }
+  var done = r.cum[bi - 1] + (r.cum[bi] - r.cum[bi - 1]) * bt;
+  return { rem: Math.max(0, r.geo - done), off: bd };
+}
+/* ---------- v5.1 길 안내 화면: 가는 방향이 위로 (지도 돌리기) ----------
+   카카오 웹 지도에는 회전 기능이 없어서, 지도 상자를 화면보다 크게(대각선 길이) 만든 뒤 통째로 돌린다.
+   핀 · 글자 표시는 반대로 돌려 똑바로 세운다. 돌아가 있는 동안 손으로 끌기는 끈다 (방향이 어긋나서). 확대 · 축소는 된다 */
+var HU = true, ROT = 0, HD = null; // HU: 가는 방향 위로 켜짐, ROT: 지금 돌린 각도(도), HD: 마지막 방향
+function rotOn() { return !!(NAV && HU); }
+function rotLayout() {
+  var wrap = $("map"), km = $("kmap");
+  if (!rotOn()) { wrap.classList.remove("rot"); km.style.left = km.style.top = km.style.width = km.style.height = ""; return; }
+  var w = wrap.clientWidth, h = wrap.clientHeight, d = Math.ceil(Math.hypot(w, h)) + 2;
+  wrap.classList.add("rot");
+  km.style.width = d + "px"; km.style.height = d + "px"; km.style.left = Math.round((w - d) / 2) + "px"; km.style.top = Math.round((h - d) / 2) + "px";
+}
+function applyRot() { $("map").style.setProperty("--mr", ROT + "deg"); if (map) map.setDraggable(!rotOn()); }
+function bearingXY(a, b) { return (Math.atan2(b[0] - a[0], b[1] - a[1]) * 180 / Math.PI + 360) % 360; } // 북쪽 0°, 동쪽 90°
+function pointAt(r, s) {
+  s = clamp(s, 0, r.geo); var c = r.cum, p = r.pts, i = 1;
+  while (i < c.length - 1 && c[i] < s) i++;
+  var seg = c[i] - c[i - 1], t = seg ? (s - c[i - 1]) / seg : 0;
+  return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t];
+}
+// 가는 방향: 길 위 내 자리에서 30 m 앞 지점을 향한 방향 (GPS 가 없으면 출발점에서)
+function navHeading() {
+  var r = ROUTE[NAV], s = 0, from;
+  if (ME && ME.inside) { var a = along(r, ME.x, ME.y); s = r.geo - a.rem; from = a.off > 40 ? [ME.x, ME.y] : pointAt(r, s); }
+  else from = pointAt(r, 0);
+  var to = pointAt(r, Math.min(r.geo, s + 30));
+  if (Math.hypot(to[0] - from[0], to[1] - from[1]) < 3) { from = pointAt(r, Math.max(0, r.geo - 30)); to = pointAt(r, r.geo); }
+  return bearingXY(from, to);
+}
+function updateRot(force) {
+  if (!rotOn()) { if (ROT !== 0) { ROT = 0; applyRot(); } HD = null; return; }
+  var hd = navHeading();
+  if (!force && HD !== null && Math.abs(((hd - HD + 540) % 360) - 180) < 8) return; // 8° 안 흔들림은 무시
+  HD = hd;
+  var target = -hd, delta = ((target - ROT) % 360 + 540) % 360 - 180; // 가까운 쪽으로 돈다
+  ROT += delta; applyRot();
+}
+function setHeadingUp(on) {
+  HU = on; if (!on) { ROT = 0; HD = null; }
+  relayout(); applyRot(); updateRot(true);
+  var b = $("north"); b.setAttribute("aria-pressed", String(on)); b.title = on ? "북쪽이 위로 보기" : "가는 방향이 위로 보기"; b.setAttribute("aria-label", b.title);
+  if (FOLLOW) follow();
+}
+function fmtKm(m) { return m >= 1000 ? (m / 1000).toFixed(1) + " km" : Math.max(10, Math.round(m / 10) * 10) + " m"; }
+function fmtDist(m) { return m >= 1000 ? (m / 1000).toFixed(1) + " km" : Math.max(0, Math.round(m / 10) * 10) + " m"; }
+function updateNav() {
+  if (!NAV || !ROUTE) return;
+  var r = ROUTE[NAV], live = ME && ME.inside, rem = r.geo, a = null;
+  if (live) { a = along(r, ME.x, ME.y); rem = a.rem; }
+  var mins = Math.max(0, Math.round(r.min * rem / Math.max(1, r.geo)));
+  var tag = WATCH === null ? '<span class="tag off">GPS 꺼짐</span>'
+    : !ME ? '<span class="tag off">위치 찾는 중</span>'
+    : ME.inside ? '<span class="tag">GPS 켜짐</span>'
+    : '<span class="tag off">광주 밖 · 약 ' + fmtKm(ME.out) + "</span>";
+  $("navtop").innerHTML =
+    '<div class="row nav-route"><i class="sw" style="--c:var(--r-' + NAV + ')"></i><b>' + RNAME[NAV] + "</b>" + tag + "</div>" +
+    '<div class="row"><span class="big">' + (live ? "남은 거리 " : "전체 ") + fmtDist(live ? rem : r.len) + '</span><span class="s dim">약 ' + mins + "분</span></div>" +
+    (live && a.off > 60 ? '<div class="row s">길에서 약 ' + fmtKm(a.off) + " 떨어져 있어요</div>" : "") +
+    '<div class="row s dim">CCTV ' + r.near.cctv + "대 · 보안등 " + r.near.light + "개 · 비상벨 " + r.near.bell + "개 · 큰길 " + r.bigPct + "%</div>";
+  var endp = r.pts[r.pts.length - 1];
+  if (live && Math.hypot(ME.x - endp[0], ME.y - endp[1]) < 10 && !ARRIVED) { ARRIVED = true; toast("도착했어요"); } // 도착점 10 m 안
+  updateRot(false);
+}
+function enterNav(k) {
+  if (!ROUTE || !ROUTE[k]) return;
+  NAV = k; SHOW = k; ARRIVED = false; FOLLOW = false; hidePop(); $("toast").classList.remove("on"); closeSug();
+  document.body.classList.add("nav");
+  try { history.pushState({ nav: k }, ""); } catch (e) {}
+  HD = null; relayout(); applyRot(); drawAll();
+  if (WATCH === null) { startGps(true); fitRoute(); }
+  else if (ME && ME.inside) { FOLLOW = true; follow(); } else fitRoute();
+  updateNav(); updateRot(true); gpsUi();
+  $("north").setAttribute("aria-pressed", String(HU));
+}
+function exitNav(fromHistory) {
+  if (!NAV) return;
+  NAV = null; FOLLOW = false; ROT = 0; HD = null; applyRot();
+  document.body.classList.remove("nav");
+  if (!fromHistory) { try { if (history.state && history.state.nav) history.back(); } catch (e) {} }
+  relayout(); drawAll(); fitRoute(); drawCards(); gpsUi();
+}
+
+/* ---------- 출발 · 도착 검색 ---------- */
+function selOf(id) { return id === "from" ? SEL_O : SEL_D; }
+function setSel(id, s) { if (id === "from") SEL_O = s; else SEL_D = s; $(id).value = s ? s.name : ""; }
+function ptOf(s) { if (!s) return null; if (s.kind === "gps") return HERE ? HERE.slice() : null; return [s.lat, s.lng]; }
+var ACT = null, SUG = [], SUG_I = -1, SQ = 0, ST = 0;
+function openSug(id) { ACT = id; buildSug(); }
+function closeSug() { ACT = null; SUG = []; SUG_I = -1; clearTimeout(ST); SQ++; $("sugg").hidden = true; ["from", "to"].forEach(function (id) { $(id).setAttribute("aria-expanded", "false"); }); }
+function buildSug() {
+  if (!ACT) return;
+  var q = $(ACT).value.trim(), cur = selOf(ACT), base = [];
+  if (cur && q === cur.name) q = ""; // 이미 고른 이름이면 처음 목록
+  if (!q || "현재 위치".indexOf(q) >= 0) base.push({ kind: "gps", name: "현재 위치", sub: "GPS로 내 위치 찾기" });
+  FAVS.forEach(function (f) { if (!q || f.name.indexOf(q) >= 0) base.push({ kind: "fav", id: f.id, name: f.name, lat: f.lat, lng: f.lng, sub: "즐겨찾기" }); });
+  SUG = base; SUG_I = -1;
+  clearTimeout(ST);
+  if (!q) { renderSug(""); return; }
+  renderSug("광주에서 찾는 중…");
+  var my = ++SQ, id = ACT;
+  ST = setTimeout(function () {
+    fetch("/api/search?q=" + encodeURIComponent(q)).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (x) {
+      if (my !== SQ || ACT !== id) return;
+      if (!x.ok) { renderSug("검색이 잠시 안 돼요 · 잠시 뒤 다시 해 주세요"); return; }
+      var items = (x.j.items || []).filter(function (it) { return inBox(it.lat, it.lng); }); // 광주 경계선 안만
+      SUG = base.concat(items.map(function (it) { return { kind: "place", name: it.name, sub: it.addr + (it.cat ? " · " + it.cat : ""), lat: it.lat, lng: it.lng }; }));
+      SUG_I = items.length ? base.length : (SUG.length ? 0 : -1);
+      renderSug(items.length ? "" : "광주 안에서 찾지 못했어요 · 다른 이름이나 주소로 찾아 보세요");
+    }).catch(function () { if (my === SQ) renderSug("검색이 잠시 안 돼요 · 인터넷 연결을 확인해 주세요"); });
+  }, 250);
+}
+function renderSug(msg) {
+  var ul = $("sugg");
+  ul.innerHTML = SUG.map(function (s, i) { return '<li role="option" class="' + s.kind + '" id="sg' + i + '" data-i="' + i + '" aria-selected="' + (i === SUG_I) + '"><b>' + esc(s.name) + "</b>" + (s.sub ? "<span>" + esc(s.sub) + "</span>" : "") + "</li>"; }).join("") + (msg ? '<li class="msg" role="status">' + esc(msg) + "</li>" : "");
+  ul.hidden = !ACT || (!SUG.length && !msg);
+  // 고르는 칸 바로 아래에 붙인다
+  if (ACT) { var f = $(ACT).closest(".field"), top = f.getBoundingClientRect(), hb = document.querySelector(".top").getBoundingClientRect(); ul.style.top = (top.bottom - hb.top + 4) + "px"; $(ACT).setAttribute("aria-expanded", String(!ul.hidden)); }
+  if (SUG_I >= 0) { var li = $("sg" + SUG_I); if (li && li.scrollIntoView) li.scrollIntoView({ block: "nearest" }); if (ACT) $(ACT).setAttribute("aria-activedescendant", "sg" + SUG_I); }
+}
+function pickSug(i) { var s = SUG[i], id = ACT; if (!s || !id) return; closeSug(); choose(id, s); $(id).blur(); }
+function choose(id, s) {
+  var prev = selOf(id);
+  if (s.kind === "gps") {
+    if (ME && ME.inside) { HERE = [ME.lat, ME.lng]; setSel(id, { kind: "gps", name: "현재 위치" }); compute(); toast(id === "from" ? "현재 위치에서 출발해요 · 사이트에 저장되지 않아요" : "현재 위치를 도착지로 해요 · 사이트에 저장되지 않아요"); return; }
+    if (ME && !ME.inside) { setSel(id, prev); toast("지금은 광주에서만 길 안내를 할 수 있어요.", 4000); return; }
+    PREV[id] = prev && prev.kind !== "gps" ? prev : null; setSel(id, { kind: "gps", name: "현재 위치" }); PENDING[id] = true;
+    if (WATCH === null) startGps(false); else toast("위치를 찾는 중이에요");
+    return;
+  }
+  if (!inBox(s.lat, s.lng)) { setSel(id, prev); toast("광주 안 장소만 고를 수 있어요", 4000); return; }
+  setSel(id, { kind: s.kind, id: s.id, name: s.name, lat: s.lat, lng: s.lng }); compute();
+}
+["from", "to"].forEach(function (id) {
+  var el = $(id);
+  el.addEventListener("focus", function () { openSug(id); try { el.select(); } catch (e) {} });
+  el.addEventListener("input", function () { ACT = id; buildSug(); });
+  el.addEventListener("blur", function () { setTimeout(function () { if (document.activeElement === el) return; if (ACT === id) closeSug(); var s = selOf(id); el.value = s ? s.name : ""; }, 150); });
+  el.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!SUG.length) return; SUG_I = (SUG_I + (e.key === "ArrowDown" ? 1 : -1) + SUG.length) % SUG.length; renderSug(""); }
+    else if (e.key === "Enter") { e.preventDefault(); if (SUG_I >= 0) pickSug(SUG_I); }
+    else if (e.key === "Escape") { closeSug(); var s = selOf(id); el.value = s ? s.name : ""; el.blur(); }
+  });
+});
+$("sugg").addEventListener("mousedown", function (e) { e.preventDefault(); }); // 누르는 동안 입력칸 포커스 유지
+$("sugg").addEventListener("click", function (e) { var li = e.target.closest && e.target.closest("li[data-i]"); if (li) pickSug(+li.getAttribute("data-i")); });
+
+function markOD() {
+  var ta = SEL_O ? SEL_O.name : "", tb = SEL_D ? SEL_D.name : "";
+  $("odfrom").textContent = ta; $("odto").textContent = tb;
+  $("odline").setAttribute("aria-label", "출발 " + ta + ", 도착 " + tb + " · 눌러서 바꾸기");
+}
+var OD_ANIM = null;
+function odAuto() { if (!O || !D) setOne(false); }
+function setOne(on) {
+  var r = document.querySelector(".route"); if (r.classList.contains("one") === on) return;
+  if (on && ACT) return;
+  if (OD_ANIM) { OD_ANIM.cancel(); OD_ANIM = null; }
+  var h0 = r.offsetHeight; r.classList.toggle("one", on);
+  if (RM || !r.animate) { relayout(); return; }
+  var h1 = r.offsetHeight, ease = "cubic-bezier(.22, 1, .36, 1)";
+  r.style.overflow = "hidden";
+  OD_ANIM = r.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 360, easing: ease });
+  OD_ANIM.onfinish = function () { OD_ANIM = null; r.style.overflow = ""; relayout(); };
+  Array.prototype.forEach.call(r.querySelectorAll(on ? ".od-line, .od-x" : ".route-fields, .swap"), function (el, i) {
+    el.animate([{ opacity: 0, transform: "translateY(" + (on ? 6 : -6) + "px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 60 + i * 40, easing: ease, fill: "backwards" });
+  });
+}
+var CQ = 0;
+function compute() {
+  O = ptOf(SEL_O); D = ptOf(SEL_D);
+  stopAnim(); SHOW = null; FOLLOW = false; ROUTE = null; ERR = ""; LOADING = false; hidePop();
+  markOD(); odAuto();
+  var my = ++CQ;
+  if (O && D && Math.hypot.apply(null, (function () { var a = toXY(O[0], O[1]), b = toXY(D[0], D[1]); return [a[0] - b[0], a[1] - b[1]]; })()) < 15) { ERR = "출발지와 도착지를 다르게 골라 주세요."; }
+  else if (O && D) {
+    LOADING = true;
+    planRoutes(O, D).then(function (r) { if (my !== CQ) return; LOADING = false; ROUTE = r; drawCards(); drawAll(); fitRoute(); })
+      .catch(function (e) { if (my !== CQ) return; LOADING = false; ERR = (e && e.message) || "도보 경로를 찾지 못했어요."; drawCards(); });
+  }
+  drawCards(); drawAll(); fitRoute();
+}
+function drawCards() {
+  var st = $("start");
+  st.disabled = !SHOW || !ROUTE;
+  st.textContent = st.disabled ? "안내할 경로 선택" : SHORT_ROUTE[SHOW] + " 경로 안내 시작";
+  if (!ROUTE) {
+    var msg = LOADING ? "TMAP에서 걷는 길을 찾는 중이에요…" : ERR ? ERR : !O && !D ? "출발지와 도착지를 검색해 골라 주세요." : !O ? "출발지를 검색해 골라 주세요." : "도착지를 검색해 골라 주세요.";
+    $("cards").innerHTML = '<p class="card empty" role="status">' + esc(msg) + "</p>";
+    $("routes-summary").textContent = msg;
+    return;
+  }
+  var html = "";
+  KINDS.forEach(function (k) {
+    var r = ROUTE[k], picked = SHOW === k;
+    var distance = (r.len / 1000).toFixed(2) + " km";
+    var condition = k === "big" ? "큰길 " + r.bigPct + "%" : k === "cctv" ? "CCTV " + r.near.cctv + "대" : "보안등 " + r.near.light + "개";
+    html += '<button type="button" class="card' + (picked ? " picked" : "") + '" data-show="' + k + '" aria-pressed="' + picked + '" style="--c:var(--r-' + k + ')">' +
+      '<span class="route-heading"><span class="route-key" aria-hidden="true"></span><span class="route-title">' + SHORT_ROUTE[k] + "</span>" +
+      (picked ? '<span class="route-check" aria-hidden="true">✓</span>' : "") + "</span>" +
+      '<span class="route-time">약 ' + r.min + "분</span>" +
+      '<span class="route-details">' + distance + '</span><span class="route-details">' + condition + "</span>" +
+      "</button>";
+  });
+  $("cards").innerHTML = html;
+  $("routes-summary").textContent = SHOW ? SHORT_ROUTE[SHOW] + " · 약 " + ROUTE[SHOW].min + "분 · " + (ROUTE[SHOW].len / 1000).toFixed(2) + " km" : "경로 " + KINDS.length + "개 · 비교하려면 펼치기";
+}
+function pickCard(k) {
+  SHOW = SHOW === k ? null : k;
+  drawCards();
+  if (!(SHOW && animRoute(SHOW))) { stopAnim(); drawRoutes(); drawFacs(); }
+  var el = document.querySelector('.card[data-show="' + k + '"]'); if (el) el.focus({ preventScroll: true });
+}
+$("start").addEventListener("click", function () { if (SHOW) { var k = SHOW; vt(function () { enterNav(k); }); } });
+$("cards").addEventListener("click", function (e) { var c = e.target.closest && e.target.closest(".card[data-show]"); if (c) pickCard(c.getAttribute("data-show")); });
+$("swap").addEventListener("click", function () { var a = SEL_O; setSel("from", SEL_D); setSel("to", a); compute(); });
+$("routes-toggle").addEventListener("click", function () { toggleRoutes(this); });
+var RT_ANIM = null;
+function toggleRoutes(btn) {
+  var body = $("routes-body"), sum = $("routes-summary"), collapse = btn.getAttribute("aria-expanded") === "true";
+  if (RT_ANIM) { RT_ANIM.cancel(); RT_ANIM = null; }
+  var ease = "cubic-bezier(.22, 1, .36, 1)", can = !RM && body.animate;
+  function done() { RT_ANIM = null; body.style.overflow = ""; relayout(); }
+  if (collapse) {
+    if (can) { var h = body.offsetHeight; body.style.overflow = "hidden"; RT_ANIM = body.animate([{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 300, easing: ease }); RT_ANIM.onfinish = function () { body.hidden = true; sum.hidden = false; done(); }; }
+    else { body.hidden = true; sum.hidden = false; relayout(); }
+  } else {
+    sum.hidden = true; body.hidden = false;
+    if (can) { var h2 = body.offsetHeight; body.style.overflow = "hidden"; RT_ANIM = body.animate([{ height: "0px", opacity: 0 }, { height: h2 + "px", opacity: 1 }], { duration: 340, easing: ease }); RT_ANIM.onfinish = done; }
+    else relayout();
+  }
+  btn.setAttribute("aria-expanded", String(!collapse));
+  btn.querySelector("span").textContent = collapse ? "펼치기" : "접기";
+}
+$("layers").addEventListener("click", function () {
+  SHOW_FACILITIES = !SHOW_FACILITIES;
+  this.setAttribute("aria-pressed", String(SHOW_FACILITIES));
+  if (!SHOW_FACILITIES) hidePop();
+  drawFacs();
+  if (SHOW_FACILITIES && !ROUTE && map && map.getLevel() > 3) toast("지도를 더 확대하면 CCTV · 비상벨이 보여요");
+});
+
+/* ---------- 다크 · 라이트 ---------- */
+var ICO_DARK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity=".16"/><path d="M12 3.5A8.5 8.5 0 0 1 12 20.5A3.8 8.5 0 0 1 12 3.5z" fill="currentColor" stroke="none"/><path d="M6.6 9.2a6 6 0 0 1 2.8-3.4" stroke-width="1.5" stroke-opacity=".6"/></svg>';
+var ICO_LIGHT = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity=".16"/><path d="M12 3.5A8.5 8.5 0 0 0 12 20.5A3.8 8.5 0 0 0 12 3.5z" fill="currentColor" stroke="none"/><path d="M17.8 9.6a6.2 6.2 0 0 0-2.2-3.4" stroke-width="1.5" stroke-opacity=".6"/></svg>';
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", THEME);
+  C = THEMES[THEME];
+  var b = $("theme"); b.innerHTML = THEME === "dark" ? ICO_LIGHT : ICO_DARK;
+  b.title = THEME === "dark" ? "밝게" : "어둡게";
+  b.setAttribute("aria-label", THEME === "dark" ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기");
+  if (MASK) MASK.setOptions({ strokeColor: C.acc });
+  drawRoutes();
+}
+$("theme").addEventListener("click", function () {
+  THEME = THEME === "dark" ? "light" : "dark"; try { localStorage.setItem(THEME_KEY, THEME); } catch (e) {}
+  var root = document.documentElement; if (!RM) root.classList.add("theming"); applyTheme();
+  clearTimeout(applyTheme._h); applyTheme._h = setTimeout(function () { root.classList.remove("theming"); }, 380);
+  this.classList.remove("spin"); void this.offsetWidth; this.classList.add("spin");
+});
+
+/* ---------- 지도 표시 설명 ---------- */
+function buildLegend() {
+  var h = "";
+  KINDS.forEach(function (k) { h += '<span><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" style="stroke:var(--r-' + k + ')" stroke-width="4"/></svg>' + RNAME[k] + "</span>"; });
+  [["light", "--accent"], ["cctv", "--ink"], ["bell", "--accent"], ["police", "--ink"]].forEach(function (t) {
+    if (!DATA.glyph[t[0]]) return;
+    h += '<span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" style="fill:var(' + t[1] + ')"/><g transform="translate(4.5 4.5)"><path d="' + DATA.glyph[t[0]] + '" style="fill:var(--bg)"/></g></svg>' + NAME[t[0]] + "</span>";
+  });
+  h += '<span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" style="fill:var(--panel);stroke:var(--accent)" stroke-width="2"/></svg>즐겨찾기</span>';
+  h += '<span><svg width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="5" style="fill:#6b7672"/></svg>고른 길에서 먼 시설 (회색)</span>';
+  h += '<span><img src="' + CAT_SRC + '" alt="">내 위치 (내로)</span>';
+  $("legend").innerHTML = h;
+}
+
+/* ---------- 이벤트 ---------- */
+$("odline").addEventListener("click", function () { setOne(false); setTimeout(function () { $("to").focus({ preventScroll: true }); }, 0); });
+$("odx").addEventListener("click", function () { setSel("from", null); setSel("to", null); compute(); setTimeout(function () { $("from").focus({ preventScroll: true }); }, 0); });
+function flash(b) { b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); }
+["zin", "zout"].forEach(function (id) { $(id).addEventListener("animationend", function () { this.classList.remove("flash"); }); });
+$("zin").addEventListener("click", function () { flash(this); if (map) map.setLevel(map.getLevel() - 1, { animate: true }); });
+$("zout").addEventListener("click", function () { flash(this); if (map) map.setLevel(map.getLevel() + 1, { animate: true }); });
+$("north").addEventListener("click", function () {
+  if (!NAV) return;
+  setHeadingUp(!HU);
+  toast(HU ? "가는 방향이 위로 오게 지도를 돌려요" : "북쪽이 위로 · 손으로 지도를 옮길 수 있어요");
+});
+$("zfit").addEventListener("click", function () { FOLLOW = false; if (!map) return; if (ROUTE || O || D) fitRoute(); else map.setBounds(gjBounds()); });
+$("me").addEventListener("click", function () {
+  if (WATCH === null) { startGps(true); return; }
+  if (!ME) { toast("위치를 찾는 중이에요"); return; }
+  if (!ME.inside) { toast("지금은 광주에서만 길 안내를 할 수 있어요.", 4000); return; }
+  FOLLOW = true; follow(); gpsUi();
+});
+$("gpsbtn").addEventListener("click", function () { if (WATCH === null) startGps(true); else stopGps(); });
+$("back").addEventListener("click", function () { vt(function () { exitNav(false); }); });
+window.addEventListener("popstate", function () { if (NAV) exitNav(true); });
+function showBox(el) { clearTimeout(el._h); el.classList.remove("closing"); el.hidden = false; }
+function hideBox(el) { if (el.hidden) return; if (RM) { el.hidden = true; return; } el.classList.add("closing"); clearTimeout(el._h); el._h = setTimeout(function () { el.hidden = true; el.classList.remove("closing"); }, 160); }
+function openHelp() { showBox($("helpbox")); $("helpx").focus(); }
+function closeHelp() { hideBox($("helpbox")); $("help").focus(); }
+$("help").addEventListener("click", openHelp);
+$("helpx").addEventListener("click", closeHelp);
+$("helpbox").addEventListener("click", function (e) { if (e.target === this) closeHelp(); });
+document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; if (!$("favbox").hidden && !$("favbox").classList.contains("closing")) closeFav(); else if (!$("helpbox").hidden && !$("helpbox").classList.contains("closing")) closeHelp(); else if (NAV) exitNav(false); });
+
+/* ---------- 즐겨찾기 창 ---------- */
+var FAV_PEND = null, FAV_ICO = "집", FAV_BACK = null;
+function askFavAt(lat, lng) {
+  if (!$("favbox").hidden || !$("helpbox").hidden) return;
+  if (!inBox(lat, lng)) { toast("광주 안을 길게 눌러 주세요"); return; }
+  openFavAdd([lat, lng], $("map"));
+}
+function drawIcons() { $("favicons").innerHTML = FAV_ICONS.map(function (ic) { return '<button type="button" data-ico="' + ic[0] + '" aria-pressed="' + (ic[0] === FAV_ICO) + '">' + ic[1] + "</button>"; }).join(""); }
+function openFavAdd(g, back) {
+  if (FAVS.length >= FAV_MAX) { toast("즐겨찾기는 " + FAV_MAX + "개까지 저장할 수 있어요"); return; }
+  FAV_PEND = g; FAV_ICO = "집"; FAV_BACK = back || null;
+  $("favttl").textContent = "즐겨찾기 추가"; $("favadd").hidden = false; $("favmanage").hidden = true;
+  $("favname").value = ""; drawIcons();
+  showBox($("favbox")); $("favname").focus();
+}
+function openFavList() {
+  FAV_PEND = null; FAV_BACK = $("fav");
+  $("favttl").textContent = "즐겨찾기"; $("favadd").hidden = true; $("favmanage").hidden = false;
+  var h = FAVS.length ? FAVS.map(function (f) { return '<div class="favrow"><span>' + esc(f.name) + '</span><button class="ghost" type="button" data-del="' + esc(f.id) + '" aria-label="' + esc(f.name) + ' 지우기">지우기</button></div>'; }).join("")
+    : '<p class="s dim">아직 즐겨찾기가 없어요.</p>';
+  if (ME && ME.inside) h += '<button class="ghost addhere" id="favhere" type="button" style="margin-top:12px">지금 위치를 즐겨찾기로 저장</button>';
+  $("favlist").innerHTML = h;
+  showBox($("favbox")); $("favx").focus();
+}
+function closeFav() { hideBox($("favbox")); FAV_PEND = null; var b = FAV_BACK; FAV_BACK = null; if (b && b.focus) b.focus(); }
+function saveFav() {
+  if (!FAV_PEND) return;
+  var nm = $("favname").value.trim();
+  if (!nm) nm = (FAV_ICONS.filter(function (ic) { return ic[0] === FAV_ICO; })[0] || ["", "즐겨찾기"])[1];
+  FAVS.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: nm.slice(0, 20), ico: FAV_ICO, lat: Math.round(FAV_PEND[0] * 1e6) / 1e6, lng: Math.round(FAV_PEND[1] * 1e6) / 1e6 });
+  var ok = saveFavs();
+  closeFav(); drawFavs();
+  toast(ok ? "즐겨찾기에 저장했어요 · 출발·도착 검색 칸에서 고를 수 있어요" : "이 브라우저에서는 저장되지 않아요 · 이 화면을 닫으면 사라져요");
+}
+$("fav").addEventListener("click", openFavList);
+$("favx").addEventListener("click", closeFav);
+$("favcancel").addEventListener("click", closeFav);
+$("favsave").addEventListener("click", saveFav);
+$("favname").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); saveFav(); } });
+$("favbox").addEventListener("click", function (e) { if (e.target === this) closeFav(); });
+$("favicons").addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-ico]"); if (!b) return; FAV_ICO = b.getAttribute("data-ico"); drawIcons(); var nb = $("favicons").querySelector('[data-ico="' + FAV_ICO + '"]'); if (nb) nb.focus(); });
+$("favlist").addEventListener("click", function (e) {
+  var t = e.target.closest && e.target.closest("button"); if (!t) return;
+  if (t.id === "favhere") { if (ME && ME.inside) openFavAdd([ME.lat, ME.lng], $("fav")); return; }
+  var id = t.getAttribute("data-del"); if (!id) return;
+  var f = favById(id); FAVS = FAVS.filter(function (x) { return x.id !== id; }); saveFavs();
+  var hit = (SEL_O && SEL_O.kind === "fav" && SEL_O.id === id) || (SEL_D && SEL_D.kind === "fav" && SEL_D.id === id);
+  if (hit) { if (SEL_O && SEL_O.id === id) setSel("from", null); if (SEL_D && SEL_D.id === id) setSel("to", null); compute(); } else drawFavs();
+  hidePop(); openFavList(); toast("즐겨찾기에서 지웠어요" + (f ? " · " + f.name : ""));
+});
+if (window.ResizeObserver) new ResizeObserver(function () { relayout(); }).observe($("map"));
+buildLegend(); applyTheme(); compute(); gpsUi();
+loadKakao().then(initMap).catch(function (e) {
+  $("mapmsg").textContent = "지도를 불러오지 못했어요 · " + (e && e.message ? e.message : "") + "\n검색과 경로 비교는 그대로 쓸 수 있어요";
+});
+// 테스트용 (화면 동작 확인)
+window.__annaero = { state: function () { return { O: O, D: D, from: SEL_O, to: SEL_D, me: ME, route: ROUTE && KINDS.map(function (k) { return { k: k, min: ROUTE[k].min, len: ROUTE[k].len, near: ROUTE[k].near, bigPct: ROUTE[k].bigPct }; }), n: ROUTE && ROUTE.n, err: ERR, map: !!map, nav: NAV, hu: HU, rot: ROT, hd: HD, drag: map ? map.getDraggable() : null }; } };
+})();
+
+</script>
+</body>
+</html>

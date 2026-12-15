@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안심 귀갓길</title>
+<style>
+  :root {
+    --bg: #ffffff;      /* 바탕 */
+    --text: #1b2a4a;    /* 글자 */
+    --accent: #f5c400;  /* 강조 */
+    --muted: rgba(27, 42, 74, 0.72);
+    --line: rgba(27, 42, 74, 0.2);
+    --fs-l: 20px; --fs-m: 16px; --fs-s: 13px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-size: var(--fs-m); line-height: 1.5; }
+  .app { max-width: 480px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: var(--fs-l); margin: 0 0 8px; }
+  h2 { font-size: var(--fs-m); margin: 0 0 8px; }
+  p { margin: 0 0 8px; }
+  .small { font-size: var(--fs-s); color: var(--muted); }
+  .map { position: relative; width: 100%; height: 320px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); touch-action: none; }
+  .zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 8px; z-index: 2; }
+  .zoom button { width: 40px; height: 40px; padding: 0; font-size: var(--fs-l); font-weight: 700; background: var(--bg); color: var(--text); border: 1px solid var(--line); }
+  .map-note { height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; font-size: var(--fs-s); color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0 16px; font-size: var(--fs-s); color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend img { width: 16px; height: 16px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: var(--fs-s); color: var(--muted); margin-bottom: 8px; }
+  .row { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; min-width: 0; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  input::placeholder { color: var(--muted); }
+  select { width: 100%; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  .map svg { display: block; width: 100%; height: 100%; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 0; padding: 8px 16px; }
+  .btn-main { width: 100%; background: var(--accent); color: var(--text); font-weight: 700; padding: 16px; }
+  .btn-main:disabled { opacity: 0.4; cursor: default; }
+  .btn-sub { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .picked { font-size: var(--fs-s); color: var(--text); font-weight: 700; margin-top: 8px; }
+  .results { list-style: none; margin: 8px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 8px; }
+  .results li { padding: 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .results li:last-child { border-bottom: 0; }
+  .results .addr { display: block; font-size: var(--fs-s); color: var(--muted); }
+  .notice { font-size: var(--fs-s); color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; margin-top: 16px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
+  .cards.one { grid-template-columns: 1fr; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 16px 8px; display: flex; flex-direction: column; gap: 8px; }
+  .card.safe { border: 2px solid var(--accent); }
+  .card .tag { font-size: var(--fs-s); color: var(--muted); }
+  .card .min { font-size: var(--fs-l); font-weight: 700; }
+  .card .extra { font-size: var(--fs-s); font-weight: 700; min-height: 24px; }
+  .card .extra:not(:empty) { align-self: flex-start; background: var(--accent); color: var(--text); border-radius: 8px; padding: 0 8px; }
+  .card dl { margin: 0; display: grid; grid-template-columns: auto auto; gap: 0 8px; font-size: var(--fs-s); }
+  .card dt { color: var(--muted); }
+  .card dd { margin: 0; text-align: right; }
+  .card button { margin-top: auto; background: var(--accent); color: var(--text); font-weight: 700; }
+  .status { font-size: var(--fs-s); color: var(--muted); margin-top: 8px; min-height: 24px; }
+  .hidden { display: none !important; }
+  .items { margin: 16px 0; }
+  .items-box { max-height: 264px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .items table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); }
+  .items th, .items td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
+  .items th { position: sticky; top: 0; background: var(--bg); color: var(--muted); }
+  .items .row { align-items: center; margin-top: 8px; }
+  .items button:disabled { opacity: 0.4; cursor: default; }
+  .items details { margin-top: 8px; font-size: var(--fs-s); color: var(--muted); }
+  .items ol { margin: 8px 0 0; padding-left: 24px; }
+  .iw { padding: 8px; font-size: 13px; line-height: 1.4; color: #1b2a4a; max-width: 220px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>안심 귀갓길</h1>
+  <p class="small">광주 서구 · CCTV · 비상벨 · 보안등이 많은 길을 알려 드려요</p>
+
+  <!-- 시설 목록: 목록 파일이 아니라 Supabase items 표에서 불러온다 -->
+  <section class="items" id="itemsBox">
+    <h2>시설 목록 <span class="small" id="itemsCount"></span></h2>
+    <div class="status" id="itemsMsg" role="status">목록을 불러오는 중이에요</div>
+    <button class="btn-sub hidden" id="itemsRetry">다시 불러오기</button>
+    <div class="hidden" id="itemsKeyBox">
+      <div class="row">
+        <input type="text" id="itemsKey" aria-label="Supabase 공개용 키" placeholder="sb_publishable_…" autocomplete="off" spellcheck="false">
+        <button class="btn-sub" id="itemsKeySave">저장</button>
+      </div>
+    </div>
+    <div class="hidden" id="itemsList">
+      <div class="items-box" tabindex="0" role="region" aria-label="시설 목록 표"><table><thead><tr><th>시설</th><th>이름</th><th>주소</th></tr></thead><tbody id="itemsRows"></tbody></table></div>
+      <div class="row"><button class="btn-sub" id="itemsPrev">이전</button><button class="btn-sub" id="itemsNext">다음</button><span class="small" id="itemsPage"></span></div>
+    </div>
+    <details>
+      <summary>DB를 고치면 바뀌는지 확인하는 순서</summary>
+      <ol>
+        <li>내 화면을 연다 → 시설 41,145개</li>
+        <li>Supabase items 표에서 1번 주소 "광산구 고봉로 905" → "광산구 고봉로 905 시험"</li>
+        <li>화면 새로고침 → 첫 줄이 "광산구 고봉로 905 시험"</li>
+        <li>주소를 원래대로 되돌린다</li>
+      </ol>
+    </details>
+  </section>
+
+  <div id="map" class="map"><div class="map-note" id="mapNote">지도를 불러오는 중이에요</div></div>
+  <div class="legend" id="legend"></div>
+
+  <!-- ① 홈 -->
+  <section id="screenHome">
+    <div id="practiceBox" class="hidden">
+      <p class="small">연습 모드예요. 지도 · 길 찾기 키가 없어서, 출발 · 도착은 서구 시설 자료의 이름 · 주소에서 찾고 연습용 길로 보여 드려요. 도로 이름이나 시설 이름을 입력해 보세요.</p>
+    </div>
+    <div id="liveBox">
+    <div class="field">
+      <label for="startInput">출발</label>
+      <div class="row">
+        <input type="text" id="startInput" placeholder="출발지를 입력하세요">
+        <button class="btn-sub" id="startSearch">검색</button>
+      </div>
+      <ul class="results hidden" id="startResults"></ul>
+      <div class="picked" id="startPicked"></div>
+    </div>
+    <div class="field">
+      <label for="endInput">도착</label>
+      <div class="row">
+        <input type="text" id="endInput" placeholder="도착지를 입력하세요">
+        <button class="btn-sub" id="endSearch">검색</button>
+      </div>
+      <ul class="results hidden" id="endResults"></ul>
+      <div class="picked" id="endPicked"></div>
+    </div>
+    </div>
+    <button class="btn-main" id="findBtn" disabled>안전한 길 찾기</button>
+    <div class="status" id="homeStatus"></div>
+    <p class="small">시설 아이콘을 누르면 이름과 주소가 보여요</p>
+  </section>
+
+  <!-- ② 길 비교 -->
+  <section id="screenCompare" class="hidden">
+    <h2>어느 길로 갈까요?</h2>
+    <div class="cards" id="cards"></div>
+    <p class="small hidden" id="practiceNote">연습용 길이에요. 실제 걷는 길이 아니에요. 걷는 시간은 분당 67 m로 어림했어요 (가정). 시설 개수는 실제 자료로 셌어요.</p>
+    <button class="btn-sub" id="backBtn">출발 · 도착 다시 고르기</button>
+  </section>
+
+  <!-- ③ 고른 길 -->
+  <section id="screenDone" class="hidden">
+    <h2 id="doneTitle"></h2>
+    <p id="doneText"></p>
+    <div class="status" id="saveStatus"></div>
+  </section>
+
+  <p class="notice">참고용이며 안전을 보장하지 않아요<br>고른 길을 기록해요 (출발지 · 도착지 · 위치는 저장하지 않아요)</p>
+  <p class="small">시설 자료: 공공데이터포털 (행정안전부 · 전남광주통합특별시 · 경찰청) · 위치: OpenStreetMap contributors</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- 설정 ----------
+  var NEAR_M = 30;                       // 길에서 이만큼(m) 안에 있는 시설을 센다 (mvp.md C-1, 제안)
+  var SEARCH_OPTIONS = [0, 4, 10, 30];   // TMAP 걷는 길 옵션: 추천 · 추천+대로우선 · 최단 · 최단+계단제외
+  var CENTER = { lat: 35.152, lng: 126.890 }; // 광주 서구 가운데쯤
+  var DATA = {
+    // 색은 세 가지(바탕 흰색 · 글자 남색 · 강조 노랑)만 쓰고, 시설 종류는 모양으로 나눈다
+    cctv:   { file: "../../api/GJ-SG-cctv.csv",   label: "CCTV",   color: "#ffffff", shape: "square" },
+    bell:   { file: "../../api/GJ-SG-bells.csv",  label: "비상벨", color: "#f5c400", shape: "triangle" },
+    light:  { file: "../../api/GJ-SG-lights.csv", label: "보안등", color: "#f5c400", shape: "circle" },
+    police: { file: "../../../이현지/design/my-sample-places.csv", label: "지구대 · 파출소", color: "#ffffff", shape: "diamond" }
+  };
+  var C_BG = "#ffffff", C_TEXT = "#1b2a4a", C_ACCENT = "#f5c400";
+  var WALK_M_PER_MIN = 67;   // 연습 모드에서만: 걷는 속도 분당 67 m (시속 약 4 km, 가정)
+  var practice = false;      // 키가 없거나 더블클릭(file://)으로 열면 연습 모드
+  var tester = (function () { try { return new URLSearchParams(location.search).get("t"); } catch (e) { return null; } })();
+
+  var cfg = {};
+  var facilities = { cctv: [], bell: [], light: [], police: [] };
+  var map = null, clusterer = null, infoWindow = null, places = null;
+  var routeLines = [], pointMarkers = [];
+  var start = null, end = null, routes = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function show(id) { ["screenHome", "screenCompare", "screenDone"].forEach(function (s) { $(s).classList.toggle("hidden", s !== id); }); }
+
+  // ---------- CSV ----------
+  function parseCSV(text) {
+    if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+    var rows = [], row = [], field = "", q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+        else field += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field); rows.push(row); row = []; field = "";
+      } else field += c;
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    var head = rows.shift() || [];
+    return rows.filter(function (r) { return r.length > 1; }).map(function (r) {
+      var o = {}; head.forEach(function (h, k) { o[h.trim()] = (r[k] || "").trim(); }); return o;
+    });
+  }
+
+  function loadFacilities() {
+    // data.js (CSV에서 만든 파일)가 있으면 그걸 쓴다 → 더블클릭으로 열어도 시설 자료가 읽힌다
+    var pre = window.FACILITY_DATA;
+    if (pre) {
+      Object.keys(DATA).forEach(function (key) {
+        facilities[key] = (pre[key] || []).map(function (a) { return { lat: a[0], lng: a[1], name: a[2] || DATA[key].label, address: a[3] || "" }; });
+      });
+      console.log("시설 개수", { cctv: facilities.cctv.length, bell: facilities.bell.length, light: facilities.light.length, police: facilities.police.length });
+      renderLegend();
+      return Promise.resolve();
+    }
+    return Promise.all(Object.keys(DATA).map(function (key) {
+      return fetch(DATA[key].file).then(function (r) {
+        if (!r.ok) throw new Error(DATA[key].file + " " + r.status);
+        return r.text();
+      }).then(function (text) {
+        facilities[key] = parseCSV(text).filter(function (o) {
+          if (!o.lat || !o.lng) return false;
+          if (key === "police") return o.gu === "서구";
+          return o.coordinate_status === "원본 좌표";
+        }).map(function (o) {
+          return { lat: +o.lat, lng: +o.lng, name: o.name || DATA[key].label, address: o.address || o.address_jibun || "" };
+        });
+      }).catch(function (e) { console.warn("시설 자료를 못 읽었어요:", e.message); facilities[key] = []; });
+    })).then(function () {
+      console.log("시설 개수", { cctv: facilities.cctv.length, bell: facilities.bell.length, light: facilities.light.length, police: facilities.police.length });
+      renderLegend();
+    });
+  }
+
+  // ---------- 아이콘 ----------
+  function iconSvg(key) {
+    var d = DATA[key], s;
+    var st = '" stroke="' + C_TEXT + '" stroke-width="2"/>';
+    if (d.shape === "square") s = '<rect x="3" y="3" width="14" height="14" fill="' + d.color + st;
+    else if (d.shape === "triangle") s = '<polygon points="10,2 18,17 2,17" fill="' + d.color + st;
+    else if (d.shape === "circle") s = '<circle cx="10" cy="10" r="7" fill="' + d.color + st;
+    else s = '<polygon points="10,1 19,10 10,19 1,10" fill="' + d.color + st;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">' + s + "</svg>");
+  }
+  function renderLegend() {
+    $("legend").innerHTML = Object.keys(DATA).map(function (k) {
+      return '<span><img alt="" src="' + iconSvg(k) + '">' + esc(DATA[k].label) + " " + facilities[k].length.toLocaleString() + "</span>";
+    }).join("");
+  }
+
+  // ---------- 거리 계산 ----------
+  // 위도 · 경도를 기준점 주변의 평면(m)으로 바꿔 점과 선분 사이 거리를 잰다 (서구 정도 넓이에서는 오차가 작다)
+  function toXY(lat, lng, lat0, lng0) {
+    return { x: (lng - lng0) * 111320 * Math.cos(lat0 * Math.PI / 180), y: (lat - lat0) * 110540 };
+  }
+  function segDist(p, a, b) {
+    var dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+    var t = len2 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2)) : 0;
+    var x = a.x + t * dx - p.x, y = a.y + t * dy - p.y;
+    return Math.sqrt(x * x + y * y);
+  }
+  function pathLength(path) {
+    var sum = 0, lat0 = path[0].lat, lng0 = path[0].lng;
+    for (var i = 1; i < path.length; i++) {
+      var a = toXY(path[i - 1].lat, path[i - 1].lng, lat0, lng0), b = toXY(path[i].lat, path[i].lng, lat0, lng0);
+      sum += Math.hypot(b.x - a.x, b.y - a.y);
+    }
+    return sum;
+  }
+  // path: [{lat,lng}, ...] → 길에서 NEAR_M 안에 있는 시설 개수
+  function countNear(path, list, nearM) {
+    nearM = nearM || NEAR_M;
+    if (!path || path.length < 2) return 0;
+    var minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+    path.forEach(function (p) { minLat = Math.min(minLat, p.lat); maxLat = Math.max(maxLat, p.lat); minLng = Math.min(minLng, p.lng); maxLng = Math.max(maxLng, p.lng); });
+    var padLat = nearM / 110540, padLng = nearM / (111320 * Math.cos(minLat * Math.PI / 180));
+    var lat0 = path[0].lat, lng0 = path[0].lng;
+    var pts = path.map(function (p) { return toXY(p.lat, p.lng, lat0, lng0); });
+    var n = 0;
+    list.forEach(function (f) {
+      if (f.lat < minLat - padLat || f.lat > maxLat + padLat || f.lng < minLng - padLng || f.lng > maxLng + padLng) return;
+      var q = toXY(f.lat, f.lng, lat0, lng0);
+      for (var i = 1; i < pts.length; i++) { if (segDist(q, pts[i - 1], pts[i]) <= nearM) { n++; return; } }
+    });
+    return n;
+  }
+  function scoreRoute(r) {
+    r.cctv = countNear(r.path, facilities.cctv);
+    r.bell = countNear(r.path, facilities.bell);
+    r.light = countNear(r.path, facilities.light);
+    var per100 = Math.max(r.meters, 1) / 100;
+    r.score = (r.cctv + r.bell + r.light) / per100;   // 100 m당 시설 개수
+    return r;
+  }
+
+  // ---------- 스크립트 불러오기 ----------
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src; s.onload = resolve; s.onerror = function () { reject(new Error(src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  // ---------- 지도 ----------
+  function initMap() {
+    if (!cfg.KAKAO_JS_KEY) {
+      $("mapNote").textContent = "config.js에 카카오 지도 키(KAKAO_JS_KEY)를 넣어 주세요";
+      return Promise.resolve(false);
+    }
+    var url = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services,clusterer&appkey=" + encodeURIComponent(cfg.KAKAO_JS_KEY);
+    return loadScript(url).then(function () {
+      return new Promise(function (resolve) { kakao.maps.load(function () { resolve(true); }); });
+    }).then(function () {
+      $("map").innerHTML = "";
+      map = new kakao.maps.Map($("map"), { center: new kakao.maps.LatLng(CENTER.lat, CENTER.lng), level: 6 });
+      map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT); // 확대 · 축소 버튼 (휠 · 두 손가락도 됨)
+      places = new kakao.maps.services.Places();
+      infoWindow = new kakao.maps.InfoWindow({ removable: true });
+      clusterer = new kakao.maps.MarkerClusterer({ map: map, averageCenter: true, minLevel: 5, disableClickZoom: false });
+      return true;
+    }).catch(function () {
+      $("mapNote").textContent = "카카오 지도를 불러오지 못했어요. 키와 등록한 사이트 주소(http://localhost:8765)를 확인해 주세요";
+      return false;
+    });
+  }
+  function drawFacilities() {
+    if (!map) return;
+    var markers = [];
+    Object.keys(DATA).forEach(function (key) {
+      var img = new kakao.maps.MarkerImage(iconSvg(key), new kakao.maps.Size(16, 16), { offset: new kakao.maps.Point(8, 8) });
+      facilities[key].forEach(function (f) {
+        var m = new kakao.maps.Marker({ position: new kakao.maps.LatLng(f.lat, f.lng), image: img, title: f.name });
+        kakao.maps.event.addListener(m, "click", function () {
+          infoWindow.setContent('<div class="iw"><b>' + esc(DATA[key].label) + "</b><br>" + esc(f.name) + "<br>" + esc(f.address) + "</div>");
+          infoWindow.open(map, m);
+        });
+        markers.push(m);
+      });
+    });
+    clusterer.addMarkers(markers);
+  }
+
+  // ---------- 출발 · 도착 고르기 ----------
+  function setPoint(which, p) {
+    if (which === "start") start = p; else end = p;
+    $(which + "Picked").textContent = p ? "고른 곳: " + p.name : "";
+    $(which + "Results").classList.add("hidden");
+    $("findBtn").disabled = !(start && end);
+  }
+  function searchPlace(which) {
+    var q = $(which + "Input").value.trim();
+    var list = $(which + "Results");
+    if (!q) return;
+    if (practice || !places) {
+      var found = offlineSearch(q);
+      list.innerHTML = "";
+      if (!found.length) {
+        list.innerHTML = "<li>서구 시설 자료에서 찾지 못했어요. 도로 이름으로 입력해 보세요</li>";
+      } else {
+        found.forEach(function (d) {
+          var li = document.createElement("li");
+          li.innerHTML = esc(d.name) + '<span class="addr">' + esc(d.address) + "</span>";
+          li.addEventListener("click", function () { setPoint(which, { lat: d.lat, lng: d.lng, name: d.name }); drawSvg([]); });
+          list.appendChild(li);
+        });
+      }
+      list.classList.remove("hidden");
+      return;
+    }
+    places.keywordSearch(q, function (data, status) {
+      list.innerHTML = "";
+      if (status !== kakao.maps.services.Status.OK || !data.length) {
+        list.innerHTML = "<li>찾는 곳이 없어요. 다르게 입력해 보세요</li>";
+        list.classList.remove("hidden");
+        return;
+      }
+      data.slice(0, 5).forEach(function (d) {
+        var li = document.createElement("li");
+        li.innerHTML = esc(d.place_name) + '<span class="addr">' + esc(d.road_address_name || d.address_name) + "</span>";
+        li.addEventListener("click", function () { setPoint(which, { lat: +d.y, lng: +d.x, name: d.place_name }); });
+        list.appendChild(li);
+      });
+      list.classList.remove("hidden");
+    }, { location: new kakao.maps.LatLng(CENTER.lat, CENTER.lng), radius: 20000 });
+  }
+  function tryGPS() {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      // 현재 위치는 화면에서만 쓰고 저장하지 않는다
+      $("startInput").value = "";
+      $("startInput").placeholder = "현재 위치를 쓰고 있어요 (바꾸려면 입력)";
+      setPoint("start", { lat: pos.coords.latitude, lng: pos.coords.longitude, name: "현재 위치" });
+      if (practice) drawSvg([]);
+    }, function () {
+      $("startInput").placeholder = "위치 권한이 없어요. 출발지를 입력하세요";
+    }, { enableHighAccuracy: true, timeout: 10000 });
+  }
+
+  // ---------- 길 찾기 ----------
+  function fetchRoute(opt) {
+    return fetch("https://apis.openapi.sk.com/tmap/routes/pedestrian?version=1&format=json", {
+      method: "POST",
+      headers: { "appKey": cfg.TMAP_APP_KEY, "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        startX: String(start.lng), startY: String(start.lat), endX: String(end.lng), endY: String(end.lat),
+        reqCoordType: "WGS84GEO", resCoordType: "WGS84GEO",
+        startName: encodeURIComponent("출발"), endName: encodeURIComponent("도착"), searchOption: String(opt)
+      })
+    }).then(function (r) { if (!r.ok) throw new Error("TMAP " + r.status); return r.json(); })
+      .then(function (json) {
+        var feats = json.features || [], path = [], seconds = null, meters = null;
+        feats.forEach(function (f) {
+          var p = f.properties || {};
+          if (seconds === null && p.totalTime != null) { seconds = +p.totalTime; meters = +p.totalDistance; }
+          if (f.geometry && f.geometry.type === "LineString") {
+            f.geometry.coordinates.forEach(function (c) {
+              var last = path[path.length - 1];
+              if (!last || last.lng !== c[0] || last.lat !== c[1]) path.push({ lng: c[0], lat: c[1] });
+            });
+          }
+        });
+        if (path.length < 2 || seconds === null) throw new Error("길이 비었어요");
+        return { option: opt, path: path, seconds: seconds, meters: meters || pathLength(path) };
+      });
+  }
+  function findRoutes() {
+    if (!cfg.TMAP_APP_KEY) { $("homeStatus").textContent = "config.js에 TMAP 키(TMAP_APP_KEY)를 넣어 주세요"; return; }
+    $("findBtn").disabled = true;
+    $("homeStatus").textContent = "길을 찾고 있어요";
+    Promise.all(SEARCH_OPTIONS.map(function (o) { return fetchRoute(o).catch(function (e) { console.warn("옵션", o, e.message); return null; }); }))
+      .then(function (list) {
+        // 같은 길은 하나만 남긴다 (TMAP이 준 길은 저장하지 않는다)
+        var seen = {}, cands = [];
+        list.forEach(function (r) {
+          if (!r) return;
+          var key = r.seconds + "|" + Math.round(r.meters) + "|" + r.path.length;
+          if (!seen[key]) { seen[key] = true; cands.push(scoreRoute(r)); }
+        });
+        if (!cands.length) throw new Error("no route");
+        var fast = cands.slice().sort(function (a, b) { return a.seconds - b.seconds; })[0];
+        var safe = cands.slice().sort(function (a, b) { return b.score - a.score || a.seconds - b.seconds; })[0];
+        routes = { fast: fast, safe: safe, same: fast === safe };
+        renderCompare();
+      })
+      .catch(function () { $("homeStatus").textContent = "길을 찾지 못했어요. 키나 출발 · 도착을 확인해 주세요"; })
+      .then(function () { $("findBtn").disabled = !(start && end); });
+  }
+
+  // ---------- 연습 모드 ----------
+  // 지도 · 길 찾기 키가 없을 때: 지구대 두 곳 사이에 연습용 길 3개(곧은 길 · 꺾인 길 두 개)를 만들고
+  // 시설 개수는 실제 자료로 센다. 걷는 시간은 길이 ÷ 분당 67 m (가정).
+  function setupPractice() {
+    $("practiceBox").classList.remove("hidden");
+    $("homeStatus").textContent = "";
+    $("startInput").placeholder = "출발 — 도로 이름이나 시설 이름";
+    $("endInput").placeholder = "도착 — 도로 이름이나 시설 이름";
+    if (!facilities.police.length && !facilities.cctv.length) $("homeStatus").textContent = "시설 자료(data.js)가 없어서 연습할 수 없어요";
+    drawSvg([]);
+  }
+  // 키 없이 찾기: 서구 시설 자료(지구대 · CCTV · 비상벨 · 보안등)의 이름 · 주소에서 찾는다
+  var placeIndex = null;
+  function offlineSearch(q) {
+    if (!placeIndex) {
+      var seen = {};
+      placeIndex = [];
+      ["police", "cctv", "bell", "light"].forEach(function (key) {
+        facilities[key].forEach(function (f) {
+          var addr = (f.address || "").replace(/^(전남광주통합특별시|광주광역시)\s*/, "");
+          var name = key === "police" ? f.name : (addr || f.name);
+          var id = name + "|" + addr;
+          if (seen[id]) return;
+          seen[id] = true;
+          placeIndex.push({ name: name, address: key === "police" ? addr : DATA[key].label + " 근처", lat: f.lat, lng: f.lng, text: (f.name + " " + addr).replace(/\s+/g, "") });
+        });
+      });
+    }
+    var toks = q.split(/\s+/).filter(Boolean).map(function (t) { return t.replace(/\s+/g, ""); });
+    return placeIndex.filter(function (p) { return toks.every(function (t) { return p.text.indexOf(t) >= 0; }); }).slice(0, 5);
+  }
+  function practiceRoutes() {
+    var a = start, b = end;
+    if (a.lat === b.lat && a.lng === b.lng) { $("homeStatus").textContent = "출발과 도착을 다르게 골라 주세요"; return; }
+    $("homeStatus").textContent = "";
+    var shapes = [[a, b], [a, { lat: a.lat, lng: b.lng }, b], [a, { lat: b.lat, lng: a.lng }, b]];
+    var cands = shapes.map(function (path) {
+      var m = pathLength(path);
+      return scoreRoute({ option: "practice", path: path, meters: m, seconds: m / WALK_M_PER_MIN * 60 });
+    });
+    var fast = cands.slice().sort(function (x, y) { return x.seconds - y.seconds; })[0];
+    var safe = cands.slice().sort(function (x, y) { return y.score - x.score || x.seconds - y.seconds; })[0];
+    routes = { fast: fast, safe: safe, same: fast === safe };
+    renderCompare();
+  }
+  // 지도 대신 간단한 그림 (확대 · 축소 · 끌어서 옮기기 가능)
+  // list가 비면 서구 시설 전체를 점으로, 길이 있으면 길과 길 가까이 시설을 그린다
+  function drawSvg(list) {
+    if (map) return;
+    var box = $("map"), W = 400, H = 320, pad = 36;
+    var overview = !list.length;
+    var all = [];
+    if (overview) {
+      ["cctv", "bell", "light", "police"].forEach(function (k) { all = all.concat(facilities[k]); });
+      if (start) all.push(start);
+      if (end) all.push(end);
+      if (!all.length) { box.innerHTML = '<div class="map-note">시설 자료가 없어요</div>'; return; }
+    }
+    list.forEach(function (it) { all = all.concat(it.r.path); });
+    var minLat = Math.min.apply(null, all.map(function (p) { return p.lat; })), maxLat = Math.max.apply(null, all.map(function (p) { return p.lat; }));
+    var minLng = Math.min.apply(null, all.map(function (p) { return p.lng; })), maxLng = Math.max.apply(null, all.map(function (p) { return p.lng; }));
+    var kx = Math.cos(minLat * Math.PI / 180);
+    var spanX = Math.max((maxLng - minLng) * kx, 1e-6), spanY = Math.max(maxLat - minLat, 1e-6);
+    var sc = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
+    var ox = (W - spanX * sc) / 2, oy = (H - spanY * sc) / 2;
+    function P(p) { return [(ox + (p.lng - minLng) * kx * sc).toFixed(1), (H - oy - (p.lat - minLat) * sc).toFixed(1)]; }
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + (overview ? "서구 시설 그림" : "연습용 길 그림") + '">';
+    var NS = ' vector-effect="non-scaling-stroke" stroke-linejoin="round" fill="none"';
+    list.forEach(function (it) {
+      var pts = it.r.path.map(function (p) { return P(p).join(","); }).join(" ");
+      if (it.color === C_ACCENT) svg += '<polyline points="' + pts + '" stroke="' + C_TEXT + '" stroke-width="8"' + NS + '/><polyline points="' + pts + '" stroke="' + C_ACCENT + '" stroke-width="5"' + NS + "/>";
+      else svg += '<polyline points="' + pts + '" stroke="' + C_TEXT + '" stroke-width="3" stroke-dasharray="6 4"' + NS + "/>";
+    });
+    // 시설 아이콘: 확대해도 화면에서 같은 크기로 보이게 data-s(화면 px)를 두고 apply()에서 다시 계산한다
+    function mark(key, p, s) {
+      var q = P(p);
+      svg += '<image class="mk" href="' + iconSvg(key) + '" data-cx="' + q[0] + '" data-cy="' + q[1] + '" data-s="' + s + '"/>';
+    }
+    if (overview) {
+      ["light", "cctv", "bell", "police"].forEach(function (key) {
+        facilities[key].forEach(function (f) { mark(key, f, key === "police" ? 14 : 6); });
+      });
+    } else {
+      ["cctv", "bell", "light"].forEach(function (key) {
+        facilities[key].forEach(function (f) {
+          if (list.some(function (it) { return countNear(it.r.path, [f]) > 0; })) mark(key, f, 12);
+        });
+      });
+    }
+    [[start, C_TEXT, "출발"], [end, C_ACCENT, "도착"]].forEach(function (pc) {
+      if (!pc[0]) return;
+      var q = P(pc[0]);
+      svg += '<circle class="pt" data-cx="' + q[0] + '" data-cy="' + q[1] + '" fill="' + pc[1] + '" stroke="' + C_TEXT + '" stroke-width="2" vector-effect="non-scaling-stroke"/>' +
+        '<text class="lb" data-cx="' + q[0] + '" data-cy="' + q[1] + '" fill="' + C_TEXT + '" font-weight="700" text-anchor="middle">' + pc[2] + "</text>";
+    });
+    box.innerHTML = svg + '</svg><div class="zoom"><button type="button" data-z="in" aria-label="확대">+</button><button type="button" data-z="out" aria-label="축소">−</button></div>';
+    enableZoom(box, W, H);
+  }
+
+  // 그림 확대 · 축소: 버튼, 마우스 휠, 두 손가락, 끌어서 옮기기
+  function enableZoom(box, W, H) {
+    var svgEl = box.querySelector("svg");
+    var vb = { x: 0, y: 0, w: W, h: H };
+    var marks = svgEl.querySelectorAll(".mk"), pts = svgEl.querySelectorAll(".pt"), lbs = svgEl.querySelectorAll(".lb");
+    function apply() {
+      vb.w = Math.max(W / 60, Math.min(W, vb.w)); vb.h = vb.w * H / W;
+      vb.x = Math.max(0, Math.min(W - vb.w, vb.x)); vb.y = Math.max(0, Math.min(H - vb.h, vb.y));
+      svgEl.setAttribute("viewBox", vb.x + " " + vb.y + " " + vb.w + " " + vb.h);
+      var k = vb.w / W;
+      marks.forEach(function (e) {
+        var s = +e.getAttribute("data-s") * k;
+        e.setAttribute("x", +e.getAttribute("data-cx") - s / 2); e.setAttribute("y", +e.getAttribute("data-cy") - s / 2);
+        e.setAttribute("width", s); e.setAttribute("height", s);
+      });
+      pts.forEach(function (e) { e.setAttribute("cx", e.getAttribute("data-cx")); e.setAttribute("cy", e.getAttribute("data-cy")); e.setAttribute("r", 7 * k); });
+      lbs.forEach(function (e) { e.setAttribute("x", e.getAttribute("data-cx")); e.setAttribute("y", +e.getAttribute("data-cy") - 12 * k); e.setAttribute("font-size", 13 * k); });
+    }
+    function toSvg(cx, cy) {
+      var rc = svgEl.getBoundingClientRect();
+      var s = Math.min(rc.width / vb.w, rc.height / vb.h);
+      return { x: vb.x + (cx - rc.left - (rc.width - vb.w * s) / 2) / s, y: vb.y + (cy - rc.top - (rc.height - vb.h * s) / 2) / s, s: s };
+    }
+    function zoomAt(f, x, y) {
+      var nw = Math.max(W / 60, Math.min(W, vb.w * f)), r = nw / vb.w;
+      vb.x = x - (x - vb.x) * r; vb.y = y - (y - vb.y) * r; vb.w = nw;
+      apply();
+    }
+    box.querySelector(".zoom").addEventListener("click", function (e) {
+      var z = e.target.getAttribute("data-z");
+      if (z) zoomAt(z === "in" ? 0.6 : 1 / 0.6, vb.x + vb.w / 2, vb.y + vb.h / 2);
+    });
+    svgEl.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var p = toSvg(e.clientX, e.clientY);
+      zoomAt(e.deltaY < 0 ? 0.8 : 1.25, p.x, p.y);
+    }, { passive: false });
+    var ptrs = {}, lastDist = 0;
+    svgEl.addEventListener("pointerdown", function (e) { svgEl.setPointerCapture(e.pointerId); ptrs[e.pointerId] = { x: e.clientX, y: e.clientY }; lastDist = 0; });
+    svgEl.addEventListener("pointermove", function (e) {
+      var prev = ptrs[e.pointerId];
+      if (!prev) return;
+      var ids = Object.keys(ptrs);
+      if (ids.length === 1) {
+        var s = toSvg(e.clientX, e.clientY).s;
+        vb.x -= (e.clientX - prev.x) / s; vb.y -= (e.clientY - prev.y) / s;
+        ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+        apply();
+      } else if (ids.length === 2) {
+        ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+        var a = ptrs[ids[0]], b = ptrs[ids[1]];
+        var d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (lastDist) { var m = toSvg((a.x + b.x) / 2, (a.y + b.y) / 2); zoomAt(lastDist / d, m.x, m.y); }
+        lastDist = d;
+      }
+    });
+    function up(e) { delete ptrs[e.pointerId]; lastDist = 0; }
+    svgEl.addEventListener("pointerup", up);
+    svgEl.addEventListener("pointercancel", up);
+    apply();
+  }
+
+  function minutes(sec) { return Math.max(1, Math.round(sec / 60)); }
+  function clearLines() {
+    routeLines.forEach(function (l) { l.setMap(null); }); routeLines = [];
+    pointMarkers.forEach(function (m) { m.setMap(null); }); pointMarkers = [];
+  }
+  function drawLine(r, color, weight) {
+    if (!map) return;
+    var line = new kakao.maps.Polyline({
+      map: map, path: r.path.map(function (p) { return new kakao.maps.LatLng(p.lat, p.lng); }),
+      strokeWeight: weight, strokeColor: color, strokeOpacity: 0.9, strokeStyle: "solid"
+    });
+    routeLines.push(line);
+  }
+  function drawEnds() {
+    if (!map) return;
+    [[start, C_TEXT], [end, C_ACCENT]].forEach(function (pc) {
+      var o = new kakao.maps.CustomOverlay({ map: map, position: new kakao.maps.LatLng(pc[0].lat, pc[0].lng),
+        content: '<div style="width:16px;height:16px;border-radius:50%;background:' + pc[1] + ';border:3px solid ' + C_TEXT + '"></div>', yAnchor: 0.5 });
+      pointMarkers.push(o);
+    });
+    var b = new kakao.maps.LatLngBounds();
+    routes.fast.path.concat(routes.safe.path).forEach(function (p) { b.extend(new kakao.maps.LatLng(p.lat, p.lng)); });
+    map.setBounds(b);
+  }
+
+  function cardHtml(kind, r, extraMin) {
+    var title = kind === "fast" ? "빠른 길" : (routes.same ? "빠른 길이 시설도 가장 많아요" : "시설이 많은 길");
+    if (practice) title += " (연습용)";
+    var extra = kind === "safe" && !routes.same ? (extraMin > 0 ? "빠른 길보다 " + extraMin + "분 더" : "빠른 길과 시간이 같아요") : "";
+    return '<div class="card ' + kind + '">' +
+      '<span class="tag">' + esc(title) + "</span>" +
+      '<span class="min">' + minutes(r.seconds) + "분</span>" +
+      '<span class="extra">' + esc(extra) + "</span>" +
+      "<dl><dt>CCTV</dt><dd>" + r.cctv + "개</dd><dt>비상벨</dt><dd>" + r.bell + "개</dd><dt>보안등</dt><dd>" + r.light + "개</dd></dl>" +
+      '<button data-choose="' + kind + '">이 길로 갈게요</button></div>';
+  }
+  function renderCompare() {
+    var f = routes.fast, s = routes.safe;
+    var extraMin = minutes(s.seconds) - minutes(f.seconds);
+    var cards = $("cards");
+    cards.classList.toggle("one", routes.same);
+    cards.innerHTML = routes.same ? cardHtml("safe", s, 0) : cardHtml("fast", f, 0) + cardHtml("safe", s, extraMin);
+    clearLines();
+    // 빠른 길 = 남색 선, 시설이 많은 길 = 노랑 선 (남색 테두리)
+    if (!routes.same) drawLine(f, C_TEXT, 5);
+    drawLine(s, C_TEXT, 9); drawLine(s, C_ACCENT, 5);
+    drawEnds();
+    drawSvg(routes.same ? [{ r: s, color: C_ACCENT }] : [{ r: f, color: C_TEXT }, { r: s, color: C_ACCENT }]);
+    $("practiceNote").classList.toggle("hidden", !practice);
+    show("screenCompare");
+  }
+
+  // ---------- 기록 ----------
+  function buildRecord(chosen) {
+    var f = routes.fast, s = routes.safe;
+    return {
+      tester: tester, chosen: chosen, same_route: routes.same,
+      fast_minutes: minutes(f.seconds), safe_minutes: minutes(s.seconds),
+      extra_minutes: minutes(s.seconds) - minutes(f.seconds),
+      fast_cctv: f.cctv, fast_bell: f.bell, fast_light: f.light,
+      safe_cctv: s.cctv, safe_bell: s.bell, safe_light: s.light
+    }; // 출발지 · 도착지 · 좌표는 넣지 않는다
+  }
+  function saveLocal(row) {
+    try {
+      var all = JSON.parse(localStorage.getItem("route_choices") || "[]");
+      row.created_at = new Date().toISOString();
+      all.push(row);
+      localStorage.setItem("route_choices", JSON.stringify(all));
+      return true;
+    } catch (e) { return false; }
+  }
+  var supa = null;
+  function record(row) {
+    if (!(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY)) return Promise.resolve(saveLocal(row) ? "local" : "fail");
+    var ready = supa ? Promise.resolve() : loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js").then(function () {
+      supa = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+    });
+    return ready.then(function () { return supa.from("route_choices").insert(row); })
+      .then(function (res) { if (res && res.error) throw res.error; return "server"; })
+      .catch(function (e) { console.warn("서버 기록 실패, 브라우저에 남김:", e && e.message); return saveLocal(row) ? "local" : "fail"; });
+  }
+
+  function choose(kind) {
+    var r = routes[kind];
+    clearLines();
+    if (kind === "fast") drawLine(r, C_TEXT, 5); else { drawLine(r, C_TEXT, 9); drawLine(r, C_ACCENT, 5); }
+    drawEnds();
+    drawSvg([{ r: r, color: kind === "fast" ? C_TEXT : C_ACCENT }]);
+    $("doneTitle").textContent = (kind === "fast" ? "빠른 길" : "시설이 많은 길") + "을 골랐어요";
+    $("doneText").textContent = minutes(r.seconds) + "분 · CCTV " + r.cctv + "개 · 비상벨 " + r.bell + "개 · 보안등 " + r.light + "개";
+    $("saveStatus").textContent = "기록하는 중이에요";
+    show("screenDone");
+    record(buildRecord(kind)).then(function (where) {
+      $("saveStatus").textContent = where === "fail" ? "기록하지 못했어요" : "고마워요. 고른 길을 기록했어요";
+    });
+  }
+
+  // ---------- 시작 ----------
+  function bind() {
+    $("startSearch").addEventListener("click", function () { searchPlace("start"); });
+    $("endSearch").addEventListener("click", function () { searchPlace("end"); });
+    $("startInput").addEventListener("keydown", function (e) { if (e.key === "Enter") searchPlace("start"); });
+    $("endInput").addEventListener("keydown", function (e) { if (e.key === "Enter") searchPlace("end"); });
+    $("findBtn").addEventListener("click", function () { if (practice) practiceRoutes(); else findRoutes(); });
+    $("backBtn").addEventListener("click", function () { clearLines(); drawSvg([]); show("screenHome"); });
+    $("cards").addEventListener("click", function (e) {
+      var k = e.target && e.target.getAttribute("data-choose");
+      if (k) choose(k);
+    });
+  }
+
+  function boot() {
+    cfg = window.APP_CONFIG || {};
+    practice = location.protocol === "file:" || !cfg.KAKAO_JS_KEY || !cfg.TMAP_APP_KEY;
+    bind();
+    loadFacilities().then(function () {
+      if (practice) { setupPractice(); tryGPS(); return; }
+      return initMap().then(function (ok) {
+        if (!ok) { practice = true; setupPractice(); tryGPS(); return; }
+        drawFacilities();
+        tryGPS();
+      });
+    });
+  }
+
+  // 테스트용: 콘솔에서 확인할 수 있게 연다
+  window.__app = { countNear: countNear, facilities: facilities, buildRecordFor: function (rt, k) { routes = rt; return buildRecord(k); }, saveLocal: saveLocal };
+
+  // data.js (시설 자료) · config.js (키)는 없을 수 있다
+  loadScript("v1/data.js").catch(function () {})
+    .then(function () { return loadScript("v1/config.js").catch(function () {}); })
+    .then(boot);
+})();
+</script>
+
+<script>
+// ---------- 시설 목록 (Supabase items) ----------
+// 화면을 열 때마다 표에서 새로 읽는다 → DB를 고치면 다시 배포하지 않아도 새로고침만으로 바뀐다
+(function () {
+  "use strict";
+  var SB_URL = "https://kmwftpneukwazicptqlk.supabase.co";
+  // 공개용 키(Publishable key)만 쓴다. 비밀 키(Secret key)는 이 파일에 절대 적지 않는다.
+  // 비워 두면 화면에서 한 번 넣고, 그 브라우저에만 저장한다.
+  var PUBLIC_KEY = "";
+  var SIZE = 50, WAIT_MS = 15000, page = 0, seq = 0;
+
+  function $(id) { return document.getElementById(id); }
+  function show(id, on) { $(id).classList.toggle("hidden", !on); }
+  function savedKey() { try { return JSON.parse(localStorage.getItem("adm_sb_key")) || ""; } catch (e) { return ""; } } // 관리자 화면과 같은 칸
+  function isSecret(k) {
+    if (/^sb_secret_/.test(k)) return true;
+    try { return JSON.parse(atob(k.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).role === "service_role"; } catch (e) { return false; }
+  }
+  var key = PUBLIC_KEY || savedKey();
+
+  function fail(msg, askKey) {
+    $("itemsMsg").textContent = msg;
+    $("itemsCount").textContent = "";
+    show("itemsMsg", true); show("itemsList", false); show("itemsRetry", !askKey); show("itemsKeyBox", askKey);
+  }
+  function loadItems() {
+    var my = ++seq;
+    if (!key) { fail("Supabase 공개용 키를 한 번 넣으면 목록이 보여요", true); return; }
+    show("itemsRetry", false); show("itemsKeyBox", false); show("itemsMsg", true);
+    $("itemsMsg").textContent = "목록을 불러오는 중이에요";
+    $("itemsPrev").disabled = $("itemsNext").disabled = true;
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, WAIT_MS);
+    fetch(SB_URL + "/rest/v1/items?select=type,name,address&order=id.asc&limit=" + SIZE + "&offset=" + page * SIZE, {
+      cache: "no-store", signal: stop.signal, headers: { apikey: key, Prefer: "count=exact" }
+    }).then(function (r) {
+      if (r.status === 401 || r.status === 403) { var e = new Error("key"); e.key = true; throw e; }
+      if (!r.ok) throw new Error("status " + r.status);
+      return r.json().then(function (rows) { return { rows: rows, total: +((r.headers.get("content-range") || "").split("/")[1]) || 0 }; });
+    }).then(function (d) {
+      if (my !== seq) return;
+      var body = $("itemsRows"); body.textContent = "";
+      d.rows.forEach(function (o) {
+        var tr = document.createElement("tr");
+        [o.type, o.name, o.address].forEach(function (v) { var td = document.createElement("td"); td.textContent = v || ""; tr.appendChild(td); });
+        body.appendChild(tr);
+      });
+      var pages = Math.max(1, Math.ceil(d.total / SIZE));
+      $("itemsCount").textContent = d.total.toLocaleString() + "개";
+      $("itemsPage").textContent = (page + 1).toLocaleString() + " / " + pages.toLocaleString() + "쪽";
+      $("itemsPrev").disabled = page < 1; $("itemsNext").disabled = page + 1 >= pages;
+      $("itemsMsg").textContent = d.total ? "" : "아직 시설이 없어요";
+      show("itemsMsg", !d.total); show("itemsList", d.total > 0);
+      document.querySelector(".items-box").scrollTop = 0;
+    }).catch(function (e) {
+      if (my !== seq) return;
+      console.warn("시설 목록:", e.message);
+      if (e.key) fail("목록을 불러오지 못했어요. 공개용 키를 확인해 주세요", true);
+      else fail("목록을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 불러와 주세요", false);
+    }).then(function () { clearTimeout(timer); });
+  }
+  $("itemsRetry").addEventListener("click", loadItems);
+  $("itemsPrev").addEventListener("click", function () { if (page > 0) { page--; loadItems(); } });
+  $("itemsNext").addEventListener("click", function () { page++; loadItems(); });
+  $("itemsKeySave").addEventListener("click", function () {
+    var k = $("itemsKey").value.trim();
+    $("itemsKey").value = "";
+    if (!k) return;
+    if (isSecret(k)) { fail("비밀 키는 넣으면 안 돼요. 공개용 키(Publishable key)를 넣어 주세요", true); return; }
+    key = k; page = 0;
+    try { localStorage.setItem("adm_sb_key", JSON.stringify(k)); } catch (e) {}
+    loadItems();
+  });
+  loadItems();
+})();
+</script>
+</body>
+</html>

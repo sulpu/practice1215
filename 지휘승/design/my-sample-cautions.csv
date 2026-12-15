@@ -1,0 +1,11 @@
+﻿table,row_meaning,status,column,meaning,links_to,ex1,ex2,ex3,ex4,ex5
+cautions,장소 1곳의 조심할 점 1건,있음 (5건),caution_id,조심할 점 번호,,C01,C02,C03,C04,C05
+cautions,장소 1곳의 조심할 점 1건,있음,place_id,어느 장소의 조심할 점인지,places.place_id,P05,P03,P03,P02,P02
+cautions,장소 1곳의 조심할 점 1건,있음,pin_type,지도 범례 (반려견 주의구역 / 위험 요소(시설·환경)),,확인 필요 (나누는 기준 팀 확정 필요),확인 필요,확인 필요,확인 필요,확인 필요
+cautions,장소 1곳의 조심할 점 1건,있음,caution_kind,조심할 점 종류,,야생동물,사고 대응,더위,붐빔·자전거,자전거
+cautions,장소 1곳의 조심할 점 1건,있음,detail,무엇을 조심할지 (말풍선 '조심할 점' 줄),,산책로에 야생 너구리 출몰,물림 사고 대응 공식 매뉴얼 없음,더위를 타는 반려견이 금방 헥헥거렸다는 후기 (그늘막·벤치는 있음),사람이 붐비면 반려견이 긴장할 수 있고 자전거를 무서워하면 한산한 시간대를 고르라는 후기,브레이크 없는 자전거가 자주 다닌다는 후기 (경찰을 부른 적 있음)
+cautions,장소 1곳의 조심할 점 1건,있음,when_note,언제 조심할지 (날씨·시간대),weather_daily.date,확인 필요,확인 필요,더운 날,붐비는 저녁,확인 필요
+cautions,장소 1곳의 조심할 점 1건,있음,source_name,자료를 낸 곳,,남도일보 [현장속으로],광남신문,네이버 블로그,네이버 블로그,카카오맵
+cautions,장소 1곳의 조심할 점 1건,있음,source_date,자료 날짜,,확인 필요,2026-07-06,2026-06-26,2026-08-02,2026-01-26
+cautions,장소 1곳의 조심할 점 1건,있음,url,출처 주소,,확인 필요,확인 필요,확인 필요,확인 필요,https://place.map.kakao.com/12443354#review
+cautions,장소 1곳의 조심할 점 1건,있음,source_file,팀 파일 위치,,readme.md 근거 자료,readme.md 근거 자료,reviews/all-reviews.csv 번호 262,reviews/all-reviews.csv 번호 207,이현지/teamproject1/practice/reviews.csv 번호 36

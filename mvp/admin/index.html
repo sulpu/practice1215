@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>안내로 팀 어드민</title>
+<style>
+:root{color-scheme:light;--bg:#eef1ef;--card:#fff;--ink:#14211f;--sub:#556462;--line:#d8dfdc;--bar:#145b52;--btn:#145b52;--btnink:#fff;--bad:#a3261b}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1b2d;--card:#18273d;--ink:#f4f1ea;--sub:#aab6c6;--line:#2c3d56;--bar:#f2c200;--btn:#f2c200;--btnink:#0f1b2d;--bad:#ff9d92}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.sub{color:var(--sub);font-size:13px}p.sub{margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:16px}.tiles .card{margin:0}
+.num{font-size:36px;font-weight:700;line-height:1.2}
+.meter{height:8px;border-radius:4px;background:var(--line);margin:8px 0;overflow:hidden}.meter i{display:block;height:100%;background:var(--bar);border-radius:4px}
+button,input{font:inherit;min-height:44px;border-radius:8px;padding:0 16px}
+button{border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+button.main{background:var(--btn);border-color:var(--btn);color:var(--btnink);font-weight:700}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,rect:focus-visible{outline:2px solid var(--bar);outline-offset:2px}
+input{width:100%;border:1px solid var(--sub);background:var(--card);color:var(--ink)}
+#login{max-width:400px;margin:10vh auto 0}#login form{display:grid;gap:16px;margin-top:16px}
+.err{color:var(--bad);margin:0 0 16px}.err:empty{display:none}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:13px;color:var(--sub);font-weight:400}
+th:first-child,td:first-child{text-align:left;padding-left:0}tr:last-child td{border:0}
+.scroll{overflow-x:auto}td button{min-height:36px;padding:0 12px;font-size:13px}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--sub);font-size:13px}svg text.v{fill:var(--ink)}
+.plot{position:relative}
+#tip,.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);border-radius:8px;padding:8px 12px;font-size:13px;white-space:nowrap;transform:translate(-50%,-100%)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--sub);font-size:13px}
+a{color:inherit}
+@media (max-width:640px){.tiles{grid-template-columns:1fr 1fr;gap:8px}.num{font-size:28px}#chan .sub{display:block}#chan th,#chan td{padding-left:4px;padding-right:4px}#chan th:first-child,#chan td:first-child{padding-left:0;white-space:normal}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.filters label,.maker label{font-size:13px;color:var(--sub);flex:1 1 140px}
+select{font:inherit;min-height:44px;width:100%;border:1px solid var(--sub);border-radius:8px;padding:0 12px;background:var(--card);color:var(--ink)}
+.fn{display:grid;grid-template-columns:88px 1fr 130px;gap:8px 12px;align-items:center}
+.fn .b{height:32px}.fn .b i{display:block;height:100%;min-width:2px;background:var(--bar);border-radius:0 4px 4px 0}
+.fn b{font-size:20px;font-variant-numeric:tabular-nums}.fn .st{grid-column:2/4;font-size:13px;color:var(--sub)}
+.say{font-weight:700;margin:0 0 16px}
+td input{width:84px;min-height:36px;padding:0 8px;text-align:right}
+.maker{display:flex;gap:8px;flex-wrap:wrap}.url{font-size:13px;word-break:break-all;margin:12px 0}
+.tag{font-size:13px;color:var(--sub);display:block}#utm td:first-child,#links td:first-child{white-space:normal}
+#chan td:first-child,#utm td:first-child{min-width:104px}
+</style>
+</head>
+<body>
+<main>
+  <section id="login" class="card" hidden>
+    <h1>안내로 팀 어드민</h1>
+    <form id="form">
+      <label>팀 비밀번호<input id="pw" type="password" autocomplete="current-password" required></label>
+      <p class="err" id="loginErr" role="alert" style="margin:0"></p>
+      <button class="main" id="go">숫자 보기</button>
+    </form>
+  </section>
+
+  <section id="board" hidden>
+    <header>
+      <div><h1>안내로 팀 어드민</h1><div class="sub" id="when"></div></div>
+      <div><button id="reload">새로고침</button> <button id="out">나가기</button></div>
+    </header>
+    <p class="err" id="err" role="alert"></p>
+    <div class="tiles" id="tiles"></div>
+    <div class="card">
+      <h2>퍼널: 어디서 멈추나요?</h2>
+      <div class="filters">
+        <label>기간<select id="fPeriod"><option value="all">전체</option><option value="today">오늘</option><option value="yest">어제</option><option value="7">최근 7일</option></select></label>
+        <label>채널<select id="fCh"></select></label>
+        <label>캠페인 (utm_campaign)<select id="fCamp"></select></label>
+      </div>
+      <p class="say" id="say"></p>
+      <div class="fn" id="funnel"></div>
+      <h2 style="margin-top:24px">UTM별로 나눠 보기</h2>
+      <div class="scroll"><table id="utm"></table></div>
+      <p class="sub" id="fnote"></p>
+    </div>
+    <div class="card">
+      <h2>고른 길: 시설이 많은 길을 고르나요?</h2>
+      <p class="sub" style="margin:0 0 12px">"이 길로 안내 시작"을 누를 때 고른 길을 세요 (12/14부터, 같은 검색 결과에서는 한 번). 기간은 위 퍼널의 기간 칸을 따라요.</p>
+      <p class="say" id="pickSay"></p>
+    </div>
+    <div class="card">
+      <h2>서비스 별점: 안내로, 써 보니 어떠셨어요?</h2>
+      <p class="sub" style="margin:0 0 12px">v6.1부터. 도착점 30m 안에 들어오거나 안내를 끄면 묻고, 보낸 사람에게는 30일 동안 다시 묻지 않아요. 1 · 2점은 글을 5자 이상 써야 보낼 수 있어요. 기간은 위 퍼널의 기간 칸을 따라요.</p>
+      <p class="say" id="rateSay"></p>
+      <div class="scroll"><table id="rateDist"></table></div>
+      <h2 style="margin-top:24px">남긴 글 (최근 것부터)</h2>
+      <div class="scroll"><table id="rateText"></table></div>
+      <p class="sub">전화번호 · 이메일은 저장할 때 가려요. 위치 · 출발지 · 도착지는 받지 않아요.</p>
+    </div>
+    <div class="card">
+      <h2>글별 비교: 1차 글 vs 2차 글 A안 · B안</h2>
+      <p class="sub" style="margin:0 0 16px">꼬리표(utm_campaign · utm_content)로 나눠 세요. 채널 고르기는 위 퍼널의 채널 칸을 따라요.</p>
+      <div class="scroll"><table id="cmp"></table></div>
+      <p class="say" id="cmpSay"></p>
+    </div>
+    <div class="card">
+      <h2>채널별 성과 (전체 기간)</h2>
+      <div class="scroll"><table id="chan"></table></div>
+      <p class="sub" id="viewMsg" role="status"></p>
+      <p class="sub" id="gameMsg"></p>
+      <p class="sub">노출은 각 채널에서 본 조회 수 합계를 직접 적어요. 못 봤으면 비워 두세요. 팀원 모두에게 같은 값이 보여요.</p>
+    </div>
+    <div class="card" id="postCard">
+      <h2>게시글 성과</h2>
+      <p class="sub" style="margin:0 0 16px">올린 글 주소를 넣으면 글마다 조회 · 좋아요 · 댓글 · 공유를 모아 봐요. 조회 수를 적은 글이 있으면 그 채널의 노출은 글 조회 수 합계로 자동으로 바뀌어요.</p>
+      <form class="maker" id="pAdd"><label style="flex:3 1 260px">글 주소<input id="pUrl" type="url" required placeholder="https://www.threads.com/@…/post/…"></label><label>이름 (선택)<input id="pTitle" maxlength="40" placeholder="예: 1차 글"></label><button class="main" style="align-self:end">글 추가</button></form>
+      <p class="sub" id="pMsg" role="status"></p>
+      <div class="scroll"><table id="posts"></table></div>
+      <p class="sub" id="pSync"></p>
+    </div>
+    <div class="card">
+      <h2>공유 링크 (UTM)</h2>
+      <p class="sub" style="margin:0 0 16px">글을 올릴 때 그 자리의 링크를 복사해 쓰세요. 주소가 다르면 누가 어디서 왔는지 셀 수 없어요.<br>2차 글은 A안 · B안을 같은 채널에 올리고, 안마다 다른 링크를 붙여요. (어제 1차 글 = post1, 오늘 2차 글 = post2 + a · b)</p>
+      <div class="filters"><label>어느 글<select id="fLink"><option value="post2|a">2차 글 A안 (12/10)</option><option value="post2|b">2차 글 B안 (12/10)</option><option value="post1|">1차 글 (12/8~11)</option></select></label></div>
+      <div class="scroll"><table id="links"></table></div>
+    </div>
+    <div class="card">
+      <h2>날짜별 방문 수</h2>
+      <div class="plot"><svg id="chart" role="img"></svg><div id="tip" hidden></div></div>
+      <details><summary>표로 보기</summary><div class="scroll"><table id="daily"></table></div></details>
+    </div>
+    <div class="card">
+      <h2>몇 시에 많이 쓰나요?</h2>
+      <p class="sub" style="margin:0 0 12px">한국 시각으로 시간마다 세요. v6.1을 배포한 뒤부터 쌓이고, 그 전 기록은 몇 시인지 알 수 없어요. 기간은 위 퍼널의 기간 칸을 따라요.</p>
+      <div class="filters"><label>무엇을<select id="hKind"><option value="visit">방문</option><option value="nav">경로 안내 시작</option></select></label></div>
+      <p class="say" id="hourSay"></p>
+      <div class="plot"><svg id="hourChart" role="img"></svg><div id="hourTip" class="tip" hidden></div></div>
+      <details><summary>표로 보기</summary><div class="scroll"><table id="hourTable"></table></div></details>
+    </div>
+    <div class="card">
+      <h2>팀원 방문 빼기</h2>
+      <p class="sub" style="margin:0">팀원은 쓰는 기기에서 두 주소를 한 번씩 열어 주세요. 그 기기의 방문은 세지 않아요.<br>
+      <a href="https://annaero-team.vercel.app/?team=1" target="_blank" rel="noopener">annaero-team 주소 열기</a> · <a href="https://ads-team2-mvp.vercel.app/?team=1" target="_blank" rel="noopener">ads-team2-mvp 주소 열기</a></p>
+    </div>
+    <details class="card"><summary>숫자 세는 방법</summary>
+      <p class="sub">방문: 앱을 연 횟수. 같은 기기에서 30분 안에 다시 열면 1번으로 세요.<br>
+      방문한 기기: 서로 다른 기기 수 (추정값). 한 사람이 휴대폰과 컴퓨터로 열면 2로 세요.<br>
+      경로 안내: ‘경로 안내 시작’ 버튼을 누른 횟수.<br>
+      퍼널: 방문 한 번에 단계마다 한 번만 세요. 길 검색은 길이 나온 것, 도착은 안내를 시작한 뒤 위치를 켜고 100 m 이상 움직인 것이에요 (실제 도착점에 온 것이 아님, 12/11부터. 그 전 숫자는 도착점 10 m 안에 온 것).<br>
+      다른 UTM 링크로 다시 오면 30분 안이어도 새 방문으로 세요.<br>
+      ‘그 밖’으로 저장된 방문 중 꼬리표(utm_source)가 slack이면 슬랙, x · twitter면 X (트위터) 줄로 옮겨 보여 줘요 (채널을 추가하기 전에 들어온 방문). 꼬리표가 없는 방문은 그대로 ‘그 밖’이에요.<br>
+      출발지 · 도착지 · 위치는 저장하지 않아요. 게시글 노출 수는 각 채널에서 확인해야 해요.</p>
+    </details>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  // 목표는 marketing/kpi.md 값
+  var GOAL = { from: "2026-12-07", to: "2026-12-11", views: 300, visit: 25, nav: 5 };
+  var CH = [["karrot", "당근", "김도현"], ["every", "에브리타임", ""], ["insta", "인스타그램", "이현지"], ["blog", "블로그", "지휘승"], ["threads", "스레드", "이서림"], ["x", "X (트위터)", "지휘승"], ["slack", "슬랙", "지휘승"], ["game", "내로 게임", ""], ["etc", "그 밖 · 꼬리표 없음", ""]];
+  var STEPS = [["visit", "방문"], ["route", "길 검색"], ["nav", "안내 시작"], ["arrive", "도착"]];
+  // 링크 규칙은 marketing/links.md와 같게
+  var BASE = "https://annaero-team.vercel.app/";
+  var CH_OF = { daangn: "karrot", everytime: "every", instagram: "insta", "naero-game": "game" };
+  var POSTS = [["post1", "1차 글"], ["post2", "2차 글 (12/10)"], ["shorts", "쇼츠 (12/11)"]];
+  var CMP = [["post1", "", "1차 글", "12/8~9"], ["post2", "a", "2차 글 A안", "12/10"], ["post2", "b", "2차 글 B안", "12/10"]];
+  var PLACES = [["instagram", "profile", "인스타그램 프로필 링크"], ["instagram", "story", "인스타그램 스토리 링크 스티커"], ["instagram", "share", "인스타그램 공유용 (DM 등)"], ["blog", "post", "블로그 글"], ["threads", "post", "스레드 글"], ["x", "post", "X (트위터) 글"], ["slack", "message", "슬랙 채널 글"], ["everytime", "board", "에브리타임 홍보게시판"]];
+  var MSG = {
+    wrong_password: "비밀번호가 맞지 않아요.", too_many: "여러 번 틀렸어요. 10분 뒤에 다시 해 주세요.",
+    no_password: "팀 비밀번호가 아직 정해지지 않았어요. Vercel에서 ADMIN_PASSWORD를 넣어 주세요.",
+    no_storage: "저장소가 아직 연결되지 않았어요. Vercel Storage에서 Upstash Redis를 연결해 주세요.",
+    bad: "0 이상의 숫자만 적을 수 있어요.", bad_url: "글 주소를 알아보지 못했어요. 주소 전체를 붙여 넣어 주세요.",
+    storage_fail: "저장소에서 숫자를 가져오지 못했어요. 잠시 뒤 새로고침해 주세요."
+  };
+  var $ = function (i) { return document.getElementById(i); };
+  var pw = sessionStorage.getItem("an_pw") || "";
+  var data = null;
+
+  function show(login) { $("login").hidden = !login; $("board").hidden = login; if (login) $("pw").focus(); }
+  function md(d) { return Number(d.slice(5, 7)) + "/" + Number(d.slice(8)); }
+  function sum(rows, f) { return rows.reduce(function (a, r) { return a + f(r); }, 0); }
+
+  async function load() {
+    var code = "", j = {};
+    $("go").disabled = $("reload").disabled = true;
+    try {
+      var r = await fetch("/api/stats", { headers: { Authorization: "Bearer " + encodeURIComponent(pw) }, cache: "no-store" });
+      try { j = await r.json(); } catch (e) {}
+      if (!r.ok) code = MSG[j.error] || "숫자를 가져오지 못했어요. (" + r.status + ")";
+      else if (!j.rows) code = "숫자를 가져오지 못했어요.";
+    } catch (e) { code = "인터넷 연결을 확인해 주세요."; }
+    $("go").disabled = $("reload").disabled = false;
+    if (code) {
+      if (data && j.error !== "wrong_password") { $("err").textContent = code + " 아래는 이전에 가져온 숫자예요."; return; }
+      sessionStorage.removeItem("an_pw"); $("loginErr").textContent = code; show(true); return;
+    }
+    sessionStorage.setItem("an_pw", pw);
+    $("pw").value = ""; $("err").textContent = $("loginErr").textContent = "";
+    regroup(j); data = j; show(false); draw();
+  }
+
+  // '그 밖'으로 저장된 방문을 꼬리표(utm_source)로 다시 나눔: slack → 슬랙, x · twitter → X (트위터).
+  // 채널을 추가하기 전(슬랙 12/11, X 12/11)에 들어온 방문이 '그 밖'에 남지 않게 함. 저장된 기록은 바꾸지 않고 화면에서만 옮김
+  var MOVE = { slack: "slack", x: "x", twitter: "x" };
+  function regroup(d) {
+    var day = {};
+    (d.rows || []).forEach(function (r) {
+      r.by = r.by || {};
+      CH.forEach(function (c) { r.by[c[0]] = r.by[c[0]] || { visit: 0, nav: 0, navre: 0 }; });
+      day[r.date] = r;
+    });
+    (d.funnel || []).forEach(function (f) {
+      var to = f.ch === "etc" && MOVE[f.source];
+      if (!to) return;
+      f.ch = to;
+      // 날짜별 채널 숫자도 같은 만큼 '그 밖'에서 옮김 (방문 · 첫 안내 시작은 퍼널과 같은 횟수로 셈)
+      var r = day[f.date];
+      if (r) ["visit", "nav"].forEach(function (k) { var n = Math.min(f[k] || 0, r.by.etc[k]); r.by.etc[k] -= n; r.by[to][k] += n; });
+    });
+  }
+
+  function tile(name, n, note, goal) {
+    var m = goal ? '<div class="meter" role="img" aria-label="목표 ' + goal + ' 중 ' + n + '"><i style="width:' + Math.min(100, n / goal * 100) + '%"></i></div>' : "";
+    // 목표가 있으면 큰 숫자 옆에 달성률(%)을 같이 보여 준다
+    var pc = goal ? ' <span class="sub" style="font-size:15px">· ' + Math.round(n / goal * 100) + "%</span>" : "";
+    return '<div class="card"><div class="sub">' + name + '</div><div class="num">' + n.toLocaleString() + pc + "</div>" + m + '<div class="sub">' + note + "</div></div>";
+  }
+  function goalNote(n, g) { return "달성률 " + Math.round(n / g * 100) + "% · 목표 " + g + (n >= g ? " 달성" : "까지 " + (g - n)) + " (" + md(GOAL.from) + "~" + md(GOAL.to) + ")"; }
+
+  function draw() {
+    var rows = data.rows;
+    $("when").textContent = new Date().toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" }) + " 기준";
+    $("daily").innerHTML = "<thead><tr><th>날짜</th><th>방문</th><th>방문한 기기</th><th>경로 안내</th></tr></thead><tbody>" + rows.slice().reverse().map(function (r) {
+      return "<tr><td>" + md(r.date) + "</td><td>" + r.visit + "</td><td>" + r.people + "</td><td>" + r.nav + "</td></tr>";
+    }).join("") + "</tbody>";
+    fillFilters(); funnel(); picks(); rates(); compare(); channels(); links(); loadPosts();
+    chart(); hourly();
+  }
+
+  function picks() {
+    var p = $("fPeriod").value, rows = data.rows;
+    if (p === "today") rows = rows.slice(-1); else if (p === "yest") rows = rows.slice(-2, -1); else if (p === "7") rows = rows.slice(-7);
+    var fa = 0, sa = 0, mn = 0; rows.forEach(function (r) { var k = r.pick || {}; fa += k.fast || 0; sa += k.safe || 0; mn += k.min || 0; });
+    var t = fa + sa;
+    $("pickSay").innerHTML = t ? "안내 시작 <b>" + t + "번</b> 중 시설이 많은 길(빠른 길이 아닌 길) <b>" + sa + "번 (" + Math.round(sa / t * 100) + "%)</b> · 빠른 길 " + fa + "번" + (sa ? "<br>시설이 많은 길을 고를 때 평균 <b>" + (mn / sa).toFixed(1) + "분</b> 더 걸렸어요." : "")
+      : "아직 고른 길 기록이 없어요.";
+  }
+  // (v6.1) 시간대별 이용 횟수: 고른 기간의 0~23시를 더함
+  function hourly() {
+    var p = $("fPeriod").value, k = $("hKind").value, rows = data.rows, nm = k === "nav" ? "안내 시작" : "방문";
+    if (p === "today") rows = rows.slice(-1); else if (p === "yest") rows = rows.slice(-2, -1); else if (p === "7") rows = rows.slice(-7);
+    function add(e) { var a = []; for (var h = 0; h < 24; h++) a.push(sum(rows, function (r) { return (r.hour && r.hour[e] && r.hour[e][h]) || 0; })); return a; }
+    function hh(h) { return (h < 12 ? "오전 " : "오후 ") + (h % 12 || 12) + "시"; }
+    var v = add("visit"), nv = add("nav"), c = k === "nav" ? nv : v, t = c.reduce(function (a, b) { return a + b; }, 0), m = Math.max.apply(null, c);
+    var best = c.map(function (n, h) { return n === m ? hh(h) : ""; }).filter(Boolean);
+    $("hourSay").textContent = t ? "가장 많은 시간: " + best.slice(0, 3).join(", ") + (best.length > 3 ? " 등 " + best.length + "개 시간" : "") + " (" + (best.length > 1 ? "각각 " : "") + m + "번 · 모두 " + t + "번)" : "이 기간에는 시간대 기록이 아직 없어요.";
+    $("hourTable").innerHTML = "<thead><tr><th>시간</th><th>방문</th><th>안내 시작</th></tr></thead><tbody>" + v.map(function (n, h) { return "<tr><td>" + hh(h) + "</td><td>" + n + "</td><td>" + nv[h] + "</td></tr>"; }).join("") + "</tbody>";
+    var svg = $("hourChart"), W = Math.max(280, svg.parentNode.clientWidth), H = 200, L = 32, B = 28, T = 20, top4 = Math.max(4, m);
+    var q10 = Math.pow(10, Math.floor(Math.log10(top4 / 4))), step = [1, 2, 5, 10].map(function (x) { return x * q10; }).find(function (s) { return s >= 1 && s * 4 >= top4; });
+    var top = step * Math.ceil(top4 / step), y = function (n) { return T + (H - T - B) * (1 - n / top); }, slot = (W - L) / 24, bw = Math.min(24, slot * .7), o = "";
+    for (var g = 0; g <= top; g += step) o += '<line x1="' + L + '" x2="' + W + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="var(--line)"/><text x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + "</text>";
+    c.forEach(function (n, h) {
+      var cx = L + slot * (h + .5), x = cx - bw / 2, b = y(0) - y(n), q = Math.min(4, b, bw / 2);
+      if (n) o += '<path fill="var(--bar)" d="M' + x + " " + y(0) + "v" + -(b - q) + "q0 " + -q + " " + q + " " + -q + "h" + (bw - 2 * q) + "q" + q + " 0 " + q + " " + q + "v" + (b - q) + 'z"/>';
+      if (n && n === m && best.length === 1) o += '<text class="v" x="' + cx + '" y="' + (y(n) - 6) + '" text-anchor="middle">' + n + "</text>";
+      if (h % (W < 480 ? 6 : 3) === 0) o += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle">' + h + "시</text>";
+      o += '<rect tabindex="0" data-h="' + h + '" x="' + (cx - slot / 2) + '" y="' + T + '" width="' + slot + '" height="' + (H - T - B) + '" fill="transparent" aria-label="' + hh(h) + " " + nm + " " + n + '번"/>';
+    });
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("aria-label", "시간대별 " + nm + " 막대그래프"); svg.innerHTML = o;
+    svg.querySelectorAll("rect").forEach(function (el) {
+      var h = +el.dataset.h;
+      el.onpointerenter = el.onfocus = function () {
+        var tip = $("hourTip"); tip.textContent = hh(h) + " · 방문 " + v[h] + " · 안내 시작 " + nv[h]; tip.hidden = false;
+        var half = tip.offsetWidth / 2;
+        tip.style.left = Math.min(W - half, Math.max(half, L + slot * (h + .5))) + "px"; tip.style.top = (y(c[h]) - 4) + "px";
+      };
+      el.onpointerleave = el.onblur = function () { $("hourTip").hidden = true; };
+    });
+  }
+  // (v6.1) 서비스 별점: 평균 · 점수별 개수 · 남긴 글
+  function rates() {
+    var p = $("fPeriod").value, rows = data.rows, from = "", to = "9999";
+    if (p === "today") rows = rows.slice(-1); else if (p === "yest") rows = rows.slice(-2, -1); else if (p === "7") rows = rows.slice(-7);
+    if (p !== "all" && rows.length) { from = rows[0].date; to = rows[rows.length - 1].date; }
+    var c = [0, 0, 0, 0, 0]; rows.forEach(function (r) { (r.rate || []).forEach(function (v, i) { c[i] += v || 0; }); });
+    var t = c[0] + c[1] + c[2] + c[3] + c[4], s = c[0] + 2 * c[1] + 3 * c[2] + 4 * c[3] + 5 * c[4];
+    $("rateSay").innerHTML = t ? "평균 <b>★ " + (s / t).toFixed(1) + "</b> · 별점 <b>" + t + "개</b> · 1 · 2점 " + (c[0] + c[1]) + "개 (" + pct(c[0] + c[1], t) + ")" : "아직 받은 별점이 없어요.";
+    $("rateDist").innerHTML = t ? "<thead><tr><th style=\"text-align:left\">별점</th><th>개수</th><th>비율</th></tr></thead><tbody>" + [5, 4, 3, 2, 1].map(function (k) {
+      return "<tr><td style=\"text-align:left\">" + "★★★★★".slice(0, k) + '<span class="sub">' + "★★★★★".slice(k) + "</span></td><td>" + c[k - 1] + "</td><td>" + pct(c[k - 1], t) + "</td></tr>";
+    }).join("") + "</tbody>" : "";
+    var list = (data.rtext || []).filter(function (x) { return x.d >= from && x.d <= to; }).slice(0, 50);
+    $("rateText").innerHTML = list.length ? "<thead><tr><th style=\"text-align:left\">날짜</th><th style=\"text-align:left\">별점</th><th style=\"text-align:left\">언제</th><th style=\"text-align:left\">글</th></tr></thead><tbody>" + list.map(function (x) {
+      return "<tr><td style=\"text-align:left\">" + md(String(x.d)) + "</td><td style=\"text-align:left\">★ " + Number(x.s) + "</td><td style=\"text-align:left\" class=\"sub\">" + (x.a ? "도착" : "안내 끔") + "</td><td style=\"text-align:left;white-space:normal;min-width:200px\">" + esc(x.t) + "</td></tr>";
+    }).join("") + "</tbody>" : "<tbody><tr><td style=\"text-align:left\" class=\"sub\">이 기간에 남긴 글이 없어요.</td></tr></tbody>";
+  }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function pct(n, d) { return d ? (Math.round(n / d * 1000) / 10) + "%" : "-"; }
+  function chName(k) { return (CH.find(function (c) { return c[0] === k; }) || CH[CH.length - 1])[1]; }
+
+  function fillFilters() {
+    function fill(id, list, all) {
+      var now = $(id).value;
+      $(id).innerHTML = '<option value="">' + all + "</option>" + list.map(function (x) { return '<option value="' + esc(x[0]) + '">' + esc(x[1]) + "</option>"; }).join("");
+      $(id).value = now; if ($(id).selectedIndex < 0) $(id).value = "";
+    }
+    fill("fCh", CH, "모든 채널");
+    var seen = {};
+    data.funnel.forEach(function (r) { seen[r.campaign || "-"] = 1; });
+    fill("fCamp", Object.keys(seen).sort().map(function (c) { var p = POSTS.find(function (x) { return x[0] === c; }); return [c, c === "-" ? "캠페인 없음" : p ? p[1] + " · " + c : c]; }), "모든 캠페인");
+  }
+
+  function picked() {
+    var p = $("fPeriod").value, back = function (n) { return new Date(Date.parse(data.today) - n * 864e5).toISOString().slice(0, 10); };
+    var from = p === "today" ? data.today : p === "yest" ? back(1) : p === "7" ? back(6) : "", to = p === "yest" ? back(1) : data.today;
+    var ch = $("fCh").value, camp = $("fCamp").value;
+    return data.funnel.filter(function (r) { return r.date >= from && r.date <= to && (!ch || r.ch === ch) && (!camp || (r.campaign || "-") === camp); });
+  }
+
+  function funnel() {
+    var rows = picked(), n = STEPS.map(function (s) { return sum(rows, function (r) { return r[s[0]]; }); });
+    var worst = -1, lost = 0;
+    n.forEach(function (v, i) { if (i && n[i - 1] - v > lost) { lost = n[i - 1] - v; worst = i; } });
+    $("say").textContent = !n[0] ? "이 조건에는 아직 센 방문이 없어요." : worst < 0 ? "아직 멈춘 곳이 없어요." :
+      "가장 많이 멈춘 곳: " + STEPS[worst - 1][1] + " → " + STEPS[worst][1] + " (" + n[worst - 1] + "번 중 " + lost + "번)";
+    $("funnel").innerHTML = STEPS.map(function (s, i) {
+      return "<span>" + s[1] + '</span><div class="b"><i style="width:' + (n[0] ? Math.min(100, n[i] / n[0] * 100) : 0) + '%"></i></div><b>' + n[i].toLocaleString() + (i ? ' <small style="font-weight:400">' + pct(n[i], n[0]) + "</small>" : "") + "</b>" +
+        '<span class="st">' + (i ? "앞 단계의 " + pct(n[i], n[i - 1]) + " · 방문의 " + pct(n[i], n[0]) : "시작") + "</span>";
+    }).join("");
+    var m = {};
+    rows.forEach(function (r) {
+      var k = [r.ch, r.source, r.medium, r.campaign, r.content].join("|");
+      m[k] = m[k] || { r: r, visit: 0, route: 0, nav: 0, arrive: 0 };
+      STEPS.forEach(function (s) { m[k][s[0]] += r[s[0]]; });
+    });
+    var list = Object.values(m).sort(function (a, b) { return b.visit - a.visit || b.nav - a.nav; });
+    $("utm").innerHTML = "<thead><tr><th>채널 · 꼬리표</th>" + STEPS.map(function (s) { return "<th>" + s[1] + "</th>"; }).join("") + "<th>안내 시작 비율</th></tr></thead><tbody>" + (list.map(function (x) {
+      var r = x.r, t = r.source === "none" ? "꼬리표 없음" : [r.source, r.medium, r.campaign, r.content].filter(Boolean).join(" / ");
+      return "<tr><td>" + chName(r.ch) + '<span class="tag">' + esc(t) + "</span></td>" + STEPS.map(function (s, i) { return "<td>" + x[s[0]] + (i ? ' <span class="sub">(' + pct(x[s[0]], x.visit) + ")</span>" : "") + "</td>"; }).join("") + "<td>" + pct(x.nav, x.visit) + "</td></tr>";
+    }).join("") || '<tr><td colspan="6">아직 없어요</td></tr>') + "</tbody>";
+    var rest = sum(data.rows, function (r) { return r.visit; }) - sum(data.funnel, function (r) { return r.visit; });
+    $("fnote").textContent = rest > 0 ? "단계 기록을 시작하기 전의 방문 " + rest + "번은 여기에 들어가지 않아요. 위 목표 숫자와 아래 채널별 성과에는 들어가요." : "";
+  }
+
+  // 맨 위 숫자: 노출(채널 노출 합계) · 방문 · 경로 안내 · 오늘 · 기기. 노출이 바뀔 때마다(channels) 다시 그림
+  function tiles() {
+    var rows = data.rows, last = rows[rows.length - 1];
+    var wk = rows.filter(function (r) { return r.date >= GOAL.from && r.date <= GOAL.to; });
+    var v = sum(wk, function (r) { return r.visit; }), nv = sum(wk, function (r) { return r.nav; });
+    var seen = CH.filter(function (c) { return typeof data.views[c[0]] === "number"; });
+    var w = seen.reduce(function (a, c) { return a + data.views[c[0]]; }, 0);
+    $("tiles").innerHTML = tile("노출 (게시물 조회)", w, goalNote(w, GOAL.views) + "<br>" + (seen.length ? seen.map(function (c) { return c[1] + " " + data.views[c[0]].toLocaleString(); }).join(" · ") : "아래 채널별 성과 표에 적어 주세요"), GOAL.views) +
+      tile("방문 수", v, goalNote(v, GOAL.visit), GOAL.visit) + tile("경로 안내 시작", nv, goalNote(nv, GOAL.nav), GOAL.nav) +
+      tile("오늘 방문 수", last.visit, "오늘 경로 안내 " + last.nav) + tile("방문한 기기", data.people, "추정 · " + md(rows[0].date) + "부터 지금까지");
+  }
+  function channels() {
+    if (data.game) data.views.game = sum(data.game, function (r) { return r.entries || 0; }); // 내로 게임 노출 = 게임에 들어온 수 (자동)
+    tiles();
+    $("chan").innerHTML = "<thead><tr><th>채널</th><th>노출 (직접 입력)</th><th>방문</th><th>안내 시작</th><th>들어온 비율</th><th>안내 시작 비율</th></tr></thead><tbody>" + CH.map(function (c) {
+      var k = c[0], v = sum(data.rows, function (r) { return r.by[k].visit; }), a = sum(data.rows, function (r) { return r.by[k].nav - r.by[k].navre; }), w = data.views[k];
+      if (k === "game" && data.game) v = gameVisit();
+      return "<tr><td>" + c[1] + (c[2] ? ' <span class="sub">' + c[2] + "</span>" : "") + "</td><td>" + (k === "etc" ? "-" : k === "game" && data.game ? w + ' <span class="sub">자동 (게임 기록)</span>' : '<input type="number" min="0" inputmode="numeric" placeholder="못 봄" aria-label="' + c[1] + ' 노출 수" data-v="' + k + '" value="' + (w === undefined ? "" : w) + '">') +
+        "</td><td>" + v + "</td><td>" + a + "</td><td>" + pct(v, w) + "</td><td>" + pct(a, v) + "</td></tr>";
+    }).join("") + "</tbody>";
+    var g = (data.game || []).filter(function (r) { return r.clicks > 0; });
+    $("gameMsg").textContent = data.game ? "내로 게임 안 '안내로 열기' 버튼 누름 (게임 기록): " + (g.length ? g.map(function (r) { return md(r.date) + " " + r.clicks; }).join(" · ") + " → 합계 " + gameTotal() : "아직 없음") +
+      ". 내로 게임 노출 = 게임에 들어온 수 " + gameEntries() + "(자동). 위 표의 내로 게임 방문은 날마다 이 숫자와 안내로가 센 방문 중 큰 쪽이에요. 맨 위 전체 방문 수에는 더하지 않아요 ('그 밖 · 꼬리표 없음' 줄과 겹칠 수 있어서)." : "내로 게임 버튼 누름: 게임 숫자를 불러오지 못했어요 (못 봄). 내로 게임 방문은 안내로가 센 것만 보여요.";
+  }
+  // 내로 게임 방문 = 날짜마다 (안내로가 센 방문, 게임 안 버튼 누름) 중 큰 쪽의 합. 12/9 오후 전 방문은 안내로가 게임으로 못 셌음
+  function gameVisit() {
+    var m = {};
+    data.rows.forEach(function (r) { m[r.date] = r.by.game.visit; });
+    data.game.forEach(function (r) { m[r.date] = Math.max(m[r.date] || 0, r.clicks); });
+    return sum(Object.keys(m), function (d) { return m[d]; });
+  }
+  function gameEntries() { return data.game ? sum(data.game, function (r) { return r.entries || 0; }) : null; }
+  function gameTotal() { return data.game ? sum(data.game, function (r) { return r.clicks; }) : null; }
+
+  function linkOf(p) {
+    var w = ($("fLink").value || "post1|").split("|");
+    return BASE + "?" + (p[0] === "naero-game" ? "from=naero-game&" : "") + "utm_source=" + p[0] + "&utm_medium=" + p[1] + "&utm_campaign=" + w[0] + (w[1] ? "&utm_content=" + w[1] : "");
+  }
+  function compare() {
+    var ch = $("fCh").value;
+    var list = CMP.map(function (c) {
+      var rows = data.funnel.filter(function (r) { return r.campaign === c[0] && (r.content || "") === c[1] && (!ch || r.ch === ch); });
+      var o = { c: c }; STEPS.forEach(function (s) { o[s[0]] = sum(rows, function (r) { return r[s[0]]; }); }); return o;
+    });
+    $("cmp").innerHTML = "<thead><tr><th>글</th>" + STEPS.map(function (s) { return "<th>" + s[1] + "</th>"; }).join("") + "<th>안내 시작 비율</th></tr></thead><tbody>" + list.map(function (x) {
+      return "<tr><td>" + x.c[2] + '<span class="tag">' + x.c[3] + " · " + x.c[0] + (x.c[1] ? " / " + x.c[1] : "") + "</span></td>" + STEPS.map(function (s) { return "<td>" + x[s[0]] + "</td>"; }).join("") + "<td>" + pct(x.nav, x.visit) + "</td></tr>";
+    }).join("") + "</tbody>";
+    var a = list[1], b = list[2];
+    $("cmpSay").textContent = !a.visit && !b.visit ? "2차 글 링크로 들어온 방문이 아직 없어요." :
+      a.visit === b.visit ? "A안과 B안의 방문이 " + a.visit + "번으로 같아요." :
+      (a.visit > b.visit ? "A안" : "B안") + "이 방문 " + Math.abs(a.visit - b.visit) + "번 더 많아요 (A " + a.visit + " · B " + b.visit + "). 숫자가 적을 때는 우연일 수 있어요.";
+  }
+  function links() {
+    var camp = ($("fLink").value || "post1|").split("|")[0];
+    $("links").innerHTML = "<tbody>" + PLACES.map(function (p) {
+      var up = POSTS_.find(function (x) { return x.campaign === camp && x.ch === (CH_OF[p[0]] || p[0]) && p[1] === "post"; });
+      return "<tr><td>" + p[2] + (up ? ' <a class="sub" href="' + esc(up.url) + '" target="_blank" rel="noopener">올린 글 보기</a> <span class="sub">· 방문 ' + postVisit(up) + "</span>" : "") + '<span class="tag" style="word-break:break-all">' + esc(linkOf(p)) + '</span></td><td><button data-u="' + esc(linkOf(p)) + '">복사</button></td></tr>'; }).join("") + "</tbody>";
+  }
+
+  function chart() {
+    var svg = $("chart"), W = Math.max(280, svg.parentNode.clientWidth), H = 220, L = 32, B = 28, T = 20;
+    // 시작 주간은 5일 칸을 먼저 보여 주고, 그 뒤로는 최근 14일
+    var rows = data.rows.slice(-14).map(function (r) { return r; });
+    while (rows.length < 5) {
+      var d = new Date(rows[rows.length - 1].date + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + 1);
+      rows.push({ date: d.toISOString().slice(0, 10), none: true, visit: 0 });
+    }
+    var max = Math.max.apply(null, rows.map(function (r) { return r.visit; }).concat(4));
+    var p = Math.pow(10, Math.floor(Math.log10(max / 4))), step = [1, 2, 5, 10].map(function (k) { return k * p; }).find(function (s) { return s >= 1 && s * 4 >= max; });
+    var top = step * Math.ceil(max / step), y = function (n) { return T + (H - T - B) * (1 - n / top); };
+    var slot = (W - L) / rows.length, bw = Math.min(24, slot * .6), o = "";
+    for (var t = 0; t <= top; t += step) o += '<line x1="' + L + '" x2="' + W + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="var(--line)"/><text x="' + (L - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + t + "</text>";
+    rows.forEach(function (r, i) {
+      var cx = L + slot * (i + .5), x = cx - bw / 2, yy = y(r.visit), h = y(0) - yy, q = Math.min(4, h);
+      if (h > 0) o += '<path fill="var(--bar)" d="M' + x + " " + y(0) + "v" + -(h - q) + "q0 " + -q + " " + q + " " + -q + "h" + (bw - 2 * q) + "q" + q + " 0 " + q + " " + q + "v" + (h - q) + 'z"/>';
+      if (r.date === data.today) o += '<text class="v" x="' + cx + '" y="' + (yy - 6) + '" text-anchor="middle">' + r.visit + "</text>";
+      if (rows.length <= 7 || slot >= 48 || (rows.length - 1 - i) % 2 === 0) o += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle">' + md(r.date) + "</text>";
+      if (!r.none) o += '<rect tabindex="0" data-i="' + i + '" x="' + (cx - slot / 2) + '" y="' + T + '" width="' + slot + '" height="' + (H - T - B) + '" fill="transparent" aria-label="' + md(r.date) + " 방문 " + r.visit + '"/>';
+    });
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("aria-label", "날짜별 방문 수 막대그래프");
+    svg.innerHTML = o;
+    svg.querySelectorAll("rect").forEach(function (el) {
+      var i = +el.dataset.i, r = rows[i];
+      el.onpointerenter = el.onfocus = function () {
+        var tip = $("tip"); tip.textContent = md(r.date) + " · 방문 " + r.visit + " · 경로 안내 " + r.nav; tip.hidden = false;
+        var half = tip.offsetWidth / 2;
+        tip.style.left = Math.min(W - half, Math.max(half, L + slot * (i + .5))) + "px"; tip.style.top = (y(r.visit) - 4) + "px";
+      };
+      el.onpointerleave = el.onblur = function () { $("tip").hidden = true; };
+    });
+  }
+
+  // ---------- 게시글 성과 ----------
+  var POSTS_ = [], PK = [["views", "조회"], ["likes", "좋아요"], ["replies", "댓글"], ["reposts", "공유"]];
+  async function api(method, body, q) {
+    var r = await fetch("/api/posts" + (q || ""), { method: method, headers: { Authorization: "Bearer " + encodeURIComponent(pw), "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined, cache: "no-store" });
+    var j = await r.json().catch(function () { return {}; }); if (!r.ok) throw new Error(MSG[j.error] || "게시글 숫자를 가져오지 못했어요. (" + r.status + ")"); return j;
+  }
+  function sumPosts() { // 채널 노출 = 글 조회 수 합계 (서버와 같은 규칙)
+    CH.forEach(function (c) { var v = POSTS_.filter(function (p) { return p.ch === c[0] && typeof p.views === "number"; }); if (v.length) data.views[c[0]] = v.reduce(function (a, p) { return a + p.views; }, 0); });
+  }
+  // 글로 들어온 방문: 같은 채널 · 같은 캠페인 UTM 링크로 온 방문. 그 채널에 글이 하나뿐이면 꼬리표 없이 그 채널에서 온 방문도 더함
+  function postVisit(p) {
+    var only = POSTS_.filter(function (x) { return x.ch === p.ch; }).length === 1;
+    return sum(data.funnel.filter(function (r) { return r.ch === p.ch && ((p.campaign && r.campaign === p.campaign) || (only && !r.campaign)); }), function (r) { return r.visit; });
+  }
+  function drawPosts(sync) {
+    $("posts").innerHTML = POSTS_.length ? "<thead><tr><th>글</th><th>채널</th>" + PK.map(function (k) { return "<th>" + k[1] + "</th>"; }).join("") + "<th>방문 (앱)</th><th>갱신</th><th></th></tr></thead><tbody>" + POSTS_.map(function (p) {
+      var t = new Date(p.at), when = p.at ? (t.getMonth() + 1) + "/" + t.getDate() + " " + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0") : "-";
+      return '<tr data-id="' + esc(p.id) + '"><td><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title || p.url.replace(/^https?:\/\/(www\.)?/, "").slice(0, 32)) + '</a><span class="tag">' + (p.campaign ? (POSTS.find(function (x) { return x[0] === p.campaign; }) || [0, p.campaign])[1] + " · " : "") + (p.src === "api" ? "자동 (Threads API)" : "직접 입력") + "</span></td><td>" + chName(p.ch) + "</td>" +
+        PK.map(function (k) { return '<td><input type="number" min="0" inputmode="numeric" placeholder="못 봄" aria-label="' + esc(p.title || "글") + " " + k[1] + '" data-k="' + k[0] + '" value="' + (typeof p[k[0]] === "number" ? p[k[0]] : "") + '"></td>'; }).join("") +
+        "<td>" + postVisit(p) + "</td><td>" + when + '</td><td><button type="button" data-del="1">지우기</button></td></tr>';
+    }).join("") + "</tbody>" : "";
+    $("pSync").textContent = sync && sync.state === "ok" ? "스레드 글은 Threads API에서 15분마다 자동으로 가져와요." + (sync.at ? " 마지막: " + new Date(sync.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "")
+      : sync && sync.state === "fail" ? "Threads API에서 숫자를 가져오지 못했어요. 토큰이 만료됐는지 확인해 주세요. (" + (sync.msg || "") + ")"
+      : "지금은 숫자를 직접 적어요. Vercel 환경 변수에 THREADS_TOKEN을 넣으면 스레드 글 숫자를 자동으로 가져와요.";
+  }
+  async function loadPosts() {
+    try { var j = await api("GET"); POSTS_ = j.posts || []; sumPosts(); channels(); drawPosts(j.sync); links(); $("pMsg").textContent = ""; }
+    catch (x) { $("pMsg").textContent = x.message; }
+  }
+  async function savePost(body, ok) {
+    try { var j = await api("POST", body); POSTS_ = j.posts || []; sumPosts(); channels(); drawPosts(); await loadPosts(); $("pMsg").textContent = ok; }
+    catch (x) { $("pMsg").textContent = x.message; }
+  }
+  $("pAdd").addEventListener("submit", function (e) { e.preventDefault(); var u = $("pUrl").value.trim(), t = $("pTitle").value.trim(); savePost(t ? { url: u, title: t } : { url: u }, "글을 추가했어요. 숫자를 적어 주세요."); $("pUrl").value = $("pTitle").value = ""; });
+  $("posts").addEventListener("change", function (e) {
+    var el = e.target, id = el.closest("tr").dataset.id, b = { id: id }; if (!el.dataset.k) return;
+    if (!el.validity.valid) { $("pMsg").textContent = MSG.bad; return; }
+    b[el.dataset.k] = el.value === "" ? null : Number(el.value); savePost(b, "저장했어요.");
+  });
+  $("posts").addEventListener("click", function (e) { var b = e.target.closest("button[data-del]"); if (!b) return; var tr = b.closest("tr"); if (confirm("이 글을 목록에서 지울까요?")) savePost({ action: "del", id: tr.dataset.id }, "지웠어요."); });
+  var ADD = new URLSearchParams(location.search).get("add"); if (ADD) $("pUrl").value = ADD; // ?add=글주소 로 열면 칸을 채워 둔다
+
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); pw = $("pw").value; load(); });
+  $("reload").addEventListener("click", load);
+  $("out").addEventListener("click", function () { sessionStorage.removeItem("an_pw"); pw = ""; data = null; show(true); });
+  ["fPeriod", "fCh", "fCamp"].forEach(function (i) { $(i).addEventListener("change", function () { funnel(); picks(); rates(); hourly(); }); });
+  $("hKind").addEventListener("change", hourly);
+  $("fCh").addEventListener("change", compare);
+  $("fLink").addEventListener("change", links);
+  $("chan").addEventListener("change", async function (e) {
+    var el = e.target, k = el.dataset.v, views = el.value === "" ? null : Number(el.value), msg = "";
+    if (!k) return;
+    if (!el.validity.valid) { $("viewMsg").textContent = MSG.bad; return; }
+    try {
+      var r = await fetch("/api/stats", { method: "POST", headers: { Authorization: "Bearer " + encodeURIComponent(pw), "Content-Type": "application/json" }, body: JSON.stringify({ channel: k, views: views }) });
+      var j = await r.json().catch(function () { return {}; });
+      if (!r.ok) msg = MSG[j.error] || "노출 수를 저장하지 못했어요.";
+    } catch (x) { msg = "노출 수를 저장하지 못했어요. 인터넷 연결을 확인해 주세요."; }
+    if (!msg) { if (views === null) delete data.views[k]; else data.views[k] = views; channels(); msg = chName(k) + " 노출 수를 저장했어요."; }
+    $("viewMsg").textContent = msg;
+  });
+  $("links").addEventListener("click", async function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.u); b.textContent = "복사됨"; setTimeout(function () { b.textContent = "복사"; }, 1500); }
+    catch (x) { prompt("이 주소를 복사해 주세요", b.dataset.u); }
+  });
+  window.addEventListener("resize", function () { if (data && !$("board").hidden) { chart(); hourly(); } });
+  if (pw) load(); else show(true);
+})();
+</script>
+</body>
+</html>

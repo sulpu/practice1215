@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안내로 연습 · Supabase 시설 불러오기</title>
+<!--
+  연습 화면 (실제 안내로 앱과 따로). Supabase 의 facilities 표에서 시설을 불러와 점으로 그린다.
+  - 키는 이 파일에 없다. 화면에서 프로젝트 주소와 공개용 키(Publishable key)를 넣는다. 저장하지 않는다.
+  - 비밀 키(sb_secret_…)는 받지 않는다.
+  - 외부 프로그램(지도 · 라이브러리) 없이 브라우저가 직접 그린다.
+  - 표 설계: db/my-schema.md · 표 만들기: db/setup.sql · 자료: data/list.csv
+-->
+<style>
+  :root { --bg:#f7f5f0; --card:#fff; --ink:#1f2933; --sub:#5f6b76; --line:#e3e0d8; --accent:#1f6f5c; --warn:#b4462b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 20px; color: var(--sub); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label { display:block; font-size: 13px; color: var(--sub); margin-bottom: 4px; }
+  input { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 14px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+  button { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { margin-top: 10px; font-size: 14px; min-height: 20px; }
+  #status.err { color: var(--warn); }
+  .grid2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+  canvas { width: 100%; aspect-ratio: 1 / 1; display: block; background: #fbfaf7; border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align: middle; }
+  .muted { color: var(--sub); font-size: 12px; }
+  @media (max-width: 760px) { .row, .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>안내로 연습 · Supabase에서 시설 불러오기</h1>
+  <p class="lead">실제 안내로 앱과 따로 있는 연습 화면이에요. 목록 파일 대신 Supabase <b>facilities</b> 표에서 시설을 불러와요.</p>
+
+  <section class="card">
+    <div class="row">
+      <div>
+        <label for="url">프로젝트 주소 (Data API 화면의 API URL)</label>
+        <input id="url" placeholder="https://xxxx.supabase.co" autocomplete="off">
+      </div>
+      <div>
+        <label for="key">공개용 키 (Publishable key만, 비밀 키는 넣지 마세요)</label>
+        <input id="key" placeholder="sb_publishable_…" autocomplete="off">
+      </div>
+      <button id="load">불러오기</button>
+    </div>
+    <div id="status" class="muted">주소와 공개용 키를 넣고 불러오기를 눌러요. 키는 저장하지 않아요.</div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <canvas id="map" width="900" height="900" aria-label="시설 위치 점 그림"></canvas>
+      <p class="muted">위도 · 경도로 찍은 점이에요. 지도 그림은 없어요.</p>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>시설 종류</th><th style="text-align:right">개수</th></tr></thead>
+        <tbody id="counts"><tr><td colspan="2" class="muted">아직 불러오지 않았어요</td></tr></tbody>
+      </table>
+      <p class="muted" id="total"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <label for="q">주소나 이름으로 찾기 (처음 100개만 보여요)</label>
+    <input id="q" placeholder="예: 고봉로, 지구대" disabled>
+    <table style="margin-top:10px">
+      <thead><tr><th>id</th><th>시설</th><th>이름</th><th>주소</th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+(function () {
+  var PAGE = 1000, PARALLEL = 6;
+  var COLORS = { cctv: "#2f6fb0", bell: "#c0392b", light: "#d4a017", police: "#1f6f5c", other: "#7a7a7a" };
+  var rows = [];
+  var $ = function (id) { return document.getElementById(id); };
+
+  function group(kind) {
+    if (/^CCTV/.test(kind)) return "cctv";
+    if (kind === "안전비상벨") return "bell";
+    if (kind === "보안등" || kind === "가로등") return "light";
+    if (kind === "지구대" || kind === "파출소" || kind === "경찰서") return "police";
+    return "other";
+  }
+  function setStatus(msg, isErr) { var s = $("status"); s.textContent = msg; s.className = isErr ? "err" : ""; }
+  function base(u) { return u.trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, ""); }
+
+  async function page(url, key, from, wantCount) {
+    var cols = encodeURIComponent("id,시설,이름,주소,위도,경도");
+    var res = await fetch(url + "/rest/v1/facilities?select=" + cols + "&order=id.asc&offset=" + from + "&limit=" + PAGE, {
+      headers: Object.assign({ apikey: key }, wantCount ? { Prefer: "count=exact" } : {})
+    });
+    if (!res.ok) {
+      var body = ""; try { body = (await res.json()).message || ""; } catch (e) {}
+      throw new Error("불러오지 못했어요 (" + res.status + ") " + body);
+    }
+    var total = null;
+    var cr = res.headers.get("content-range");
+    if (cr && cr.indexOf("/") > 0) total = Number(cr.split("/")[1]);
+    return { data: await res.json(), total: total };
+  }
+
+  async function load() {
+    var url = base($("url").value), key = $("key").value.trim();
+    if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)) return setStatus("프로젝트 주소를 확인해 주세요. https://…supabase.co 모양이에요.", true);
+    if (/^sb_secret_/.test(key)) return setStatus("비밀 키예요. 화면에는 공개용 키(sb_publishable_…)만 넣어요.", true);
+    if (!key) return setStatus("공개용 키를 넣어 주세요.", true);
+    $("load").disabled = true; rows = [];
+    try {
+      setStatus("불러오는 중…");
+      var first = await page(url, key, 0, true);
+      rows = first.data;
+      var total = first.total || rows.length;
+      if (total === 0) throw new Error("0개가 왔어요. 표가 비었거나 읽기 정책(SELECT)이 없을 수 있어요.");
+      var offsets = [];
+      for (var o = PAGE; o < total; o += PAGE) offsets.push(o);
+      for (var i = 0; i < offsets.length; i += PARALLEL) {
+        var got = await Promise.all(offsets.slice(i, i + PARALLEL).map(function (off) { return page(url, key, off, false); }));
+        got.forEach(function (g) { rows = rows.concat(g.data); });
+        setStatus("불러오는 중… " + rows.length.toLocaleString() + " / " + total.toLocaleString());
+      }
+      rows.sort(function (a, b) { return a.id - b.id; });
+      setStatus("다 불러왔어요: " + rows.length.toLocaleString() + "개 (표에 있는 수 " + total.toLocaleString() + "개)");
+      draw(); count(); $("q").disabled = false; search();
+    } catch (e) {
+      setStatus(e.message, true);
+    } finally {
+      $("load").disabled = false;
+    }
+  }
+
+  function draw() {
+    var c = $("map"), g = c.getContext("2d"), W = c.width, H = c.height, pad = 20;
+    g.clearRect(0, 0, W, H);
+    var la = rows.map(function (r) { return r["위도"]; }), ln = rows.map(function (r) { return r["경도"]; });
+    var s = Math.min.apply(null, la), n = Math.max.apply(null, la), w = Math.min.apply(null, ln), e = Math.max.apply(null, ln);
+    var kx = Math.cos((s + n) / 2 * Math.PI / 180);
+    var scale = Math.min((W - pad * 2) / ((e - w) * kx), (H - pad * 2) / (n - s));
+    var order = ["light", "other", "cctv", "bell", "police"];
+    order.forEach(function (grp) {
+      g.fillStyle = COLORS[grp]; g.globalAlpha = grp === "light" ? 0.35 : 0.8;
+      var r = grp === "police" ? 4 : grp === "bell" ? 2.2 : 1.2;
+      rows.forEach(function (row) {
+        if (group(row["시설"]) !== grp) return;
+        var x = pad + (row["경도"] - w) * kx * scale, y = H - pad - (row["위도"] - s) * scale;
+        g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      });
+    });
+    g.globalAlpha = 1;
+  }
+
+  function count() {
+    var m = {};
+    rows.forEach(function (r) { m[r["시설"]] = (m[r["시설"]] || 0) + 1; });
+    var tb = $("counts"); tb.textContent = "";
+    Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).forEach(function (k) {
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td"), dot = document.createElement("span");
+      dot.className = "dot"; dot.style.background = COLORS[group(k)];
+      td1.appendChild(dot); td1.appendChild(document.createTextNode(k));
+      var td2 = document.createElement("td"); td2.className = "num"; td2.textContent = m[k].toLocaleString();
+      tr.appendChild(td1); tr.appendChild(td2); tb.appendChild(tr);
+    });
+    $("total").textContent = "모두 " + rows.length.toLocaleString() + "개";
+  }
+
+  function search() {
+    var q = $("q").value.trim(), tb = $("list"), n = 0;
+    tb.textContent = "";
+    for (var i = 0; i < rows.length && n < 100; i++) {
+      var r = rows[i];
+      if (q && (r["주소"] || "").indexOf(q) < 0 && (r["이름"] || "").indexOf(q) < 0 && (r["시설"] || "").indexOf(q) < 0) continue;
+      var tr = document.createElement("tr");
+      [r.id, r["시설"], r["이름"] || "", r["주소"]].forEach(function (v) { var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+      tb.appendChild(tr); n++;
+    }
+  }
+
+  $("load").addEventListener("click", load);
+  $("q").addEventListener("input", search);
+})();
+</script>
+</body>
+</html>

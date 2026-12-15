@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울안심이 밸류체인 지도 — 이현지</title>
+<style>
+  body { margin: 0; padding: 24px; background: #f6f7f9; font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: #1d2330; }
+  .wrap { max-width: 1360px; margin: 0 auto; background: #fff; border: 1px solid #e3e6eb; border-radius: 12px; padding: 16px; }
+  svg { width: 100%; height: auto; display: block; }
+  text { font-family: inherit; }
+  .t-title { font-size: 22px; font-weight: 700; }
+  .t-sub { font-size: 13px; fill: #5b6472; }
+  .t-stage { font-size: 16px; font-weight: 700; }
+  .t-key { font-size: 11px; font-weight: 700; fill: #8a93a3; }
+  .t-body { font-size: 12px; fill: #1d2330; }
+  .t-none { font-size: 12px; fill: #8a93a3; font-style: italic; }
+  .t-chip { font-size: 13px; font-weight: 700; }
+  .t-chip2 { font-size: 11px; fill: #5b6472; }
+  .t-money { font-size: 11.5px; fill: #1f3a93; font-weight: 600; }
+  .t-data { font-size: 11.5px; fill: #7b3fa0; font-weight: 600; }
+  .t-badge { font-size: 11px; font-weight: 700; fill: #fff; }
+  .t-legend { font-size: 12px; fill: #1d2330; }
+  .t-foot { font-size: 12px; fill: #5b6472; }
+  .box { fill: #fff; stroke: #33415c; stroke-width: 1.5; }
+  .dash { stroke-dasharray: 6 4; }
+  .chip { fill: #f3f5f8; stroke: #8a93a3; stroke-width: 1.2; }
+  .chip-money { fill: #eef2fb; stroke: #1f3a93; stroke-width: 1.2; }
+  .chip-data { fill: #f6effa; stroke: #7b3fa0; stroke-width: 1.2; }
+  .money { fill: none; stroke: #1f3a93; stroke-width: 3; }
+  .data { fill: none; stroke: #7b3fa0; stroke-width: 2; }
+  .flow { fill: none; stroke: #b4bac5; stroke-width: 2; }
+  .b-neck { fill: #c0392b; }
+  .b-cost { fill: #d68910; }
+  .b-opp  { fill: #1e8449; }
+  .b-opp-dash { fill: #fff; stroke: #1e8449; stroke-width: 1.5; stroke-dasharray: 5 3; }
+  .t-badge-opp { font-size: 11px; font-weight: 700; fill: #1e8449; }
+  .band { fill: none; stroke: #e3e6eb; stroke-width: 1; }
+  .t-band { font-size: 12px; font-weight: 700; fill: #8a93a3; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg viewBox="0 0 1320 920" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="서울안심이 밸류체인 지도">
+  <defs>
+    <marker id="ah-money" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a93"/></marker>
+    <marker id="ah-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b3fa0"/></marker>
+    <marker id="ah-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b4bac5"/></marker>
+  </defs>
+
+  <!-- 제목 -->
+  <text x="30" y="36" class="t-title">서울안심이 밸류체인 지도 — 안전 서비스가 시민에게 닿기까지</text>
+  <text x="30" y="58" class="t-sub">원본 표: 이현지/valuechain/my-company-chain.md (2026-11-24) · 표에 있는 내용만 그렸다</text>
+
+  <!-- 범례 -->
+  <g transform="translate(30,74)">
+    <line x1="0" y1="10" x2="34" y2="10" class="money" marker-end="url(#ah-money)"/><text x="42" y="14" class="t-legend">돈 줄</text>
+    <line x1="100" y1="10" x2="134" y2="10" class="data" marker-end="url(#ah-data)"/><text x="142" y="14" class="t-legend">데이터 줄</text>
+    <line x1="220" y1="10" x2="254" y2="10" class="flow" marker-end="url(#ah-flow)"/><text x="262" y="14" class="t-legend">단계 순서</text>
+    <line x1="340" y1="10" x2="374" y2="10" class="data dash" style="stroke:#5b6472"/><text x="382" y="14" class="t-legend">점선 = 확인 못 함 · (해석)</text>
+    <rect x="560" y="1" width="46" height="18" rx="9" class="b-neck"/><text x="583" y="14" class="t-badge" text-anchor="middle">병목</text>
+    <rect x="614" y="1" width="46" height="18" rx="9" class="b-cost"/><text x="637" y="14" class="t-badge" text-anchor="middle">비용</text>
+    <rect x="668" y="1" width="46" height="18" rx="9" class="b-opp"/><text x="691" y="14" class="t-badge" text-anchor="middle">기회</text>
+  </g>
+
+  <!-- ===== 데이터 줄 (위) ===== -->
+  <text x="30" y="128" class="t-band">데이터 줄</text>
+
+  <rect x="46" y="140" width="160" height="50" rx="8" class="chip-data"/>
+  <text x="126" y="161" class="t-chip" text-anchor="middle">CCTV 11만 대</text>
+  <text x="126" y="178" class="t-chip2" text-anchor="middle">서울 전역 (1. 원재료)</text>
+
+  <rect x="894" y="140" width="160" height="50" rx="8" class="chip-data"/>
+  <text x="974" y="161" class="t-chip" text-anchor="middle">CCTV 관제센터</text>
+  <text x="974" y="178" class="t-chip2" text-anchor="middle">운영 주체 확인 못 함</text>
+
+  <rect x="1090" y="132" width="210" height="66" rx="8" class="chip-data"/>
+  <text x="1195" y="152" class="t-chip" text-anchor="middle">경찰</text>
+  <text x="1195" y="169" class="t-chip2" text-anchor="middle">안심벨 신고 6,108 → 출동 124 (3년)</text>
+  <text x="1195" y="185" class="t-chip2" text-anchor="middle">서울시 발표 51건 (기간 안 적힘)</text>
+
+  <!-- D1 CCTV → 관제센터 -->
+  <path d="M206,160 L892,160" class="data" marker-end="url(#ah-data)"/>
+  <text x="550" y="152" class="t-data" text-anchor="middle">실시간 영상 연계 (2025-03 개편)</text>
+  <!-- D2 시민 앱 신고 → 관제센터 -->
+  <path d="M800,298 L800,240 L940,240 L940,192" class="data" marker-end="url(#ah-data)"/>
+  <text x="932" y="232" class="t-data" text-anchor="end">앱 긴급신고 · 5초 영상 · 안심영상</text>
+  <!-- D3 관제센터 → 경찰 -->
+  <path d="M1054,165 L1088,165" class="data" marker-end="url(#ah-data)"/>
+  <text x="1071" y="210" class="t-data" text-anchor="middle">연계</text>
+
+  <!-- ===== 단계 상자 ===== -->
+  <!-- 단계 순서 화살표 -->
+  <path d="M222,420 L240,420" class="flow" marker-end="url(#ah-flow)"/>
+  <path d="M434,420 L452,420" class="flow" marker-end="url(#ah-flow)"/>
+  <path d="M646,420 L664,420" class="flow" marker-end="url(#ah-flow)"/>
+  <path d="M858,420 L876,420" class="flow" marker-end="url(#ah-flow)"/>
+  <path d="M1070,420 L1088,420" class="flow" marker-end="url(#ah-flow)"/>
+
+  <!-- 1. 원재료 (누가 · 돈 확인 못 함 → 점선) -->
+  <g transform="translate(30,300)">
+    <rect width="192" height="240" rx="10" class="box dash"/>
+    <text x="14" y="28" class="t-stage">1. 원재료</text>
+    <text x="14" y="54" class="t-key">누가</text>
+    <text x="14" y="72" class="t-none">확인 못 함</text>
+    <text x="14" y="98" class="t-key">무엇을</text>
+    <text x="14" y="116" class="t-body">CCTV 11만 대와 연계</text>
+    <text x="14" y="134" class="t-none">(해석) 앱이 쓰는 재료는</text>
+    <text x="14" y="150" class="t-none">CCTV 영상 · 안심시설</text>
+    <text x="14" y="166" class="t-none">위치 정보</text>
+  </g>
+
+  <!-- 2. 만들기 -->
+  <g transform="translate(242,300)">
+    <rect width="192" height="240" rx="10" class="box"/>
+    <text x="14" y="28" class="t-stage">2. 만들기</text>
+    <text x="14" y="54" class="t-key">누가</text>
+    <text x="14" y="72" class="t-body">서울특별시 (앱 개발자)</text>
+    <text x="14" y="88" class="t-none">만드는 업체 확인 못 함</text>
+    <text x="14" y="114" class="t-key">무엇을</text>
+    <text x="14" y="132" class="t-body">긴급신고 · 귀가 모니터링</text>
+    <text x="14" y="148" class="t-body">안심영상 · 안심경로</text>
+    <text x="14" y="164" class="t-body">안심지도</text>
+    <text x="14" y="180" class="t-body">최근 업데이트 2026-11-13</text>
+    <rect x="12" y="206" width="168" height="20" rx="10" class="b-cost"/>
+    <text x="96" y="220" class="t-badge" text-anchor="middle">비용 · 안심물품 예산 +43%</text>
+  </g>
+
+  <!-- 3. 알리기 -->
+  <g transform="translate(454,300)">
+    <rect width="192" height="240" rx="10" class="box"/>
+    <text x="14" y="28" class="t-stage">3. 알리기</text>
+    <text x="14" y="54" class="t-key">누가</text>
+    <text x="14" y="72" class="t-body">서울특별시</text>
+    <text x="14" y="98" class="t-key">무엇을</text>
+    <text x="14" y="116" class="t-body">기능 강화 보도자료</text>
+    <text x="14" y="132" class="t-body">(2023-09)</text>
+    <text x="14" y="148" class="t-body">앱 전면 개편 발표 (2025-03)</text>
+    <text x="14" y="164" class="t-body">"오신고 95%" 보도에</text>
+    <text x="14" y="180" class="t-body">팩트브리핑 반박 (2026-09-09)</text>
+  </g>
+
+  <!-- 4. 팔기 -->
+  <g transform="translate(666,300)">
+    <rect width="192" height="240" rx="10" class="box"/>
+    <text x="14" y="28" class="t-stage">4. 팔기 (나눠 주기)</text>
+    <text x="14" y="54" class="t-key">누가</text>
+    <text x="14" y="72" class="t-body">서울시 → 서울 시민</text>
+    <text x="14" y="88" class="t-body">앱스토어 · 몽땅정보통</text>
+    <text x="14" y="114" class="t-key">무엇을</text>
+    <text x="14" y="132" class="t-body">앱 무료 배포</text>
+    <text x="14" y="148" class="t-body">다운로드 10만+</text>
+    <text x="14" y="164" class="t-body">회원 6만 9천여 명 (9월 말)</text>
+    <text x="14" y="180" class="t-body">안심벨 약 15만 대 배부</text>
+  </g>
+
+  <!-- 5. 전달 -->
+  <g transform="translate(878,300)">
+    <rect width="192" height="240" rx="10" class="box"/>
+    <text x="14" y="28" class="t-stage">5. 전달 (위급할 때)</text>
+    <text x="14" y="54" class="t-key">누가</text>
+    <text x="14" y="72" class="t-body">관제센터 · 경찰</text>
+    <text x="14" y="88" class="t-body">안심귀가스카우트 · 택시</text>
+    <text x="14" y="114" class="t-key">무엇을</text>
+    <text x="14" y="132" class="t-body">신고 → 영상 · CCTV를</text>
+    <text x="14" y="148" class="t-body">실시간으로 보고 경찰 연계</text>
+    <rect x="12" y="176" width="168" height="20" rx="10" class="b-neck"/>
+    <text x="96" y="190" class="t-badge" text-anchor="middle">병목 · 신고 6,108 중 출동 124</text>
+    <rect x="12" y="204" width="168" height="20" rx="10" class="b-neck"/>
+    <text x="96" y="218" class="t-badge" text-anchor="middle">병목 · 스카우트 10개 구만</text>
+  </g>
+
+  <!-- 6. 구매 뒤 -->
+  <g transform="translate(1090,300)">
+    <rect width="192" height="240" rx="10" class="box"/>
+    <text x="14" y="28" class="t-stage">6. 구매 뒤</text>
+    <text x="14" y="54" class="t-key">누가</text>
+    <text x="14" y="72" class="t-body">시민 · 서울시의회(감사)</text>
+    <text x="14" y="98" class="t-key">무엇을</text>
+    <text x="14" y="116" class="t-body">후기 3.8점(566) · 3.5점(294)</text>
+    <text x="14" y="132" class="t-body">이용 4만 5천여 명</text>
+    <text x="14" y="148" class="t-body">감사: 3년 90억 원</text>
+    <text x="14" y="164" class="t-body">"효과 검증 없음" 지적</text>
+    <rect x="12" y="176" width="168" height="20" rx="10" class="b-neck"/>
+    <text x="96" y="190" class="t-badge" text-anchor="middle">병목 · 이용률 65% (35% 안 씀)</text>
+    <rect x="12" y="204" width="168" height="20" rx="10" class="b-opp-dash"/>
+    <text x="96" y="218" class="t-badge-opp" text-anchor="middle">기회 (해석) · 우리 팀이 다르게 할 곳</text>
+  </g>
+
+  <!-- D4 (해석) 효과 숫자 → 다음 예산 고리 약함 -->
+  <path d="M1186,542 L1186,572 L338,572 L338,544" class="data dash" marker-end="url(#ah-data)"/>
+  <text x="762" y="592" class="t-data" text-anchor="middle">(해석) 감사에서 나온 효과 숫자가 다음 예산(2. 만들기)으로 돌아가는 고리가 약해 보임</text>
+
+  <!-- ===== 돈 줄 (아래) ===== -->
+  <text x="30" y="630" class="t-band">돈 줄</text>
+
+  <rect x="420" y="640" width="260" height="70" rx="10" class="chip-money"/>
+  <text x="550" y="666" class="t-chip" text-anchor="middle">서울시 예산</text>
+  <text x="550" y="684" class="t-chip2" text-anchor="middle">안심벨 사업비 최근 3년 약 90억 원</text>
+  <text x="550" y="700" class="t-chip2" text-anchor="middle">앱 운영 예산은 확인 못 함</text>
+
+  <rect x="60" y="800" width="220" height="56" rx="8" class="chip dash"/>
+  <text x="170" y="824" class="t-chip" text-anchor="middle">안심벨 기기 공급처</text>
+  <text x="170" y="842" class="t-chip2" text-anchor="middle">확인 못 함</text>
+
+  <rect x="360" y="800" width="160" height="56" rx="8" class="chip dash"/>
+  <text x="440" y="824" class="t-chip" text-anchor="middle">홍보</text>
+  <text x="440" y="842" class="t-chip2" text-anchor="middle">홍보비 확인 못 함</text>
+
+  <rect x="560" y="800" width="160" height="56" rx="8" class="chip-money"/>
+  <text x="640" y="824" class="t-chip" text-anchor="middle">시민</text>
+  <text x="640" y="842" class="t-chip2" text-anchor="middle">서울 시민 (특히 여성)</text>
+
+  <rect x="900" y="800" width="200" height="56" rx="8" class="chip-money"/>
+  <text x="1000" y="824" class="t-chip" text-anchor="middle">안심귀가스카우트</text>
+  <text x="1000" y="842" class="t-chip2" text-anchor="middle">2026년 10개 자치구</text>
+
+  <rect x="1120" y="800" width="180" height="56" rx="8" class="chip dash"/>
+  <text x="1210" y="824" class="t-chip" text-anchor="middle">관제센터 · 경찰</text>
+  <text x="1210" y="842" class="t-chip2" text-anchor="middle">비용 확인 못 함</text>
+
+  <!-- M2 서울시 → 기기 공급처 (안심물품) -->
+  <path d="M420,675 L170,675 L170,798" class="money" marker-end="url(#ah-money)"/>
+  <text x="182" y="702" class="t-money">안심물품 예산</text>
+  <text x="182" y="718" class="t-money">2026년 약 23억 1,500만 원 (계산값)</text>
+  <text x="182" y="734" class="t-money">→ 2027년안 33억 1,700만 원</text>
+  <rect x="182" y="744" width="96" height="20" rx="10" class="b-cost"/>
+  <text x="230" y="758" class="t-badge" text-anchor="middle">비용 · +43%</text>
+
+  <!-- M3 서울시 → 홍보 (확인 못 함) -->
+  <path d="M440,712 L440,798" class="money dash" marker-end="url(#ah-money)"/>
+  <text x="432" y="770" class="t-money" text-anchor="end">확인 못 함</text>
+
+  <!-- M1 시민 → 서울시 (안심벨 자기부담금) -->
+  <path d="M640,800 L640,714" class="money dash" marker-end="url(#ah-money)"/>
+  <text x="632" y="744" class="t-money" text-anchor="end">안심벨 7,000원 (일반 시민)</text>
+  <text x="632" y="760" class="t-money" text-anchor="end">여성 · 1인가구 등은 무료</text>
+  <text x="632" y="776" class="t-money" text-anchor="end">(해석) 받는 곳은 서울시로 보임</text>
+
+  <!-- M4 서울시 → 안심귀가스카우트 -->
+  <path d="M680,692 L1000,692 L1000,798" class="money" marker-end="url(#ah-money)"/>
+  <text x="840" y="684" class="t-money" text-anchor="middle">2026년 6억 500만 원</text>
+  <text x="840" y="710" class="t-money" text-anchor="middle">34억(2024) → 12억(2025) → 6억 500만(2026)</text>
+  <rect x="742" y="720" width="96" height="20" rx="10" class="b-cost"/>
+  <text x="790" y="734" class="t-badge" text-anchor="middle">비용 · 줄어듦</text>
+  <rect x="846" y="720" width="120" height="20" rx="10" class="b-neck"/>
+  <text x="906" y="734" class="t-badge" text-anchor="middle">병목 · 동행 인력 축소</text>
+
+  <!-- M5 서울시 → 관제센터 · 경찰 (확인 못 함) -->
+  <path d="M680,656 L1210,656 L1210,798" class="money dash" marker-end="url(#ah-money)"/>
+  <text x="1100" y="648" class="t-money" text-anchor="middle">확인 못 함</text>
+
+  <!-- 바닥 메모 -->
+  <text x="30" y="896" class="t-foot">확인 못 한 칸이 있는 단계 5 / 6 · 고칠 때는 my-company-chain.md 표를 먼저 고치고 이 그림을 다시 그린다</text>
+</svg>
+</div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 팀 밸류체인 지도 — 광주 안심 귀갓길 (팀 회의 반영)</title>
+<!-- 원본 표: valuechain/chain.md (2026-11-24 팀 회의 반영). 고칠 때는 표를 먼저 고치고 아래 STAGES만 바꾼다. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; }
+  body { display: flex; align-items: center; justify-content: center; font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  svg { width: 100vw; height: 100vh; display: block; }
+  text { font-family: inherit; }
+</style>
+</head>
+<body>
+<svg id="map" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+/* ===== DATA — valuechain/chain.md (2026-11-24 팀 회의 반영) 그대로. 미정 · (상상)이 든 줄은 점선 테두리 ===== */
+const STAGES = [
+  { n: "1. 자료 모으기", st: "팀 회의 · 배정 미정",
+    who: ["4명이 한 가지씩", "누가 어느 것: 미정"], what: ["광주 5개 구 자료만, 날짜를 같이"],
+    m: ["없음 (공공데이터 무료)"], d: ["지구대 · CCTV", "안전비상벨 · 보안등"] },
+  { n: "2. 지도에 올릴 준비", st: "팀 회의 · 방법 미정",
+    who: ["4명 전부"], what: ["4가지 위치(lat · lng) 모으기", "→ 귀갓길 구간 좌표 만들기"],
+    m: ["없음 (팀이 직접)"], d: ["4가지 lat · lng → 구간 좌표", "구간 나누는 방법: 미정"] },
+  { n: "3. 구간 예측", st: "팀 회의 · 방법 미정",
+    who: ["4명 전부"], what: ["새로 지정 · 고칠 구간 예측", "성별은 쓰지 않음"],
+    m: ["없음 (팀이 직접)"], d: ["4가지 데이터 + 구간 좌표", "결과: 구간별 점수 · 이유 목록"] },
+  { n: "4. 앱 만들기", st: "팀 회의 · 사업 미정",
+    who: ["4명 전부"], what: ["해 지는 시간 맞춤 길 추천", "위급 버튼 · 수리 알림 · 의견"],
+    m: ["정부 · 지자체 → 팀 (1순위)", "지원 사업 공모 — 사업 미정"], d: ["4가지 데이터 · 구간 좌표", "해 지는 시간"] },
+  { n: "5. 알리기", st: "팀 회의 · 돈 미정",
+    who: ["4명 전부"], what: ["첫 화면: 이미지 레퍼런스대로", "봉사 단체에 다운로드 부탁", "개발 단계부터 홍보"],
+    m: ["미정"], d: ["미정"] },
+  { n: "6. 시민이 쓰기", st: "팀 회의 · 금액 미정",
+    who: ["밤에 혼자 귀가하는 광주 시민", "(1순위: 여성)"], what: ["해 지는 시간에 맞춘 귀갓길", "성별을 묻지 않고 누구나"],
+    m: ["시민: 무료", "2순위: 집 중개 · 광고 배너"], d: ["4가지 데이터 · 구간 좌표 읽기"] },
+  { n: "7. 위급할 때 바로 연결하기", st: "팀 회의 · 돈 미정",
+    who: ["시민 → 112 · 구 CCTV 통제실", "· 미리 정해 둔 사람"], what: ["현재 위치 보내며 바로 연결", "권한 없으면 112 전화로"],
+    m: ["미정"], d: ["현재 위치 (저장 안 함)", "통제실 연결 방법: 미정"] },
+  { n: "8. 구청 · 경찰에 알리기", st: "팀 회의 · 판매 조건 미정",
+    who: ["우리 팀 → 5개 구청 · 경찰"], what: ["고칠 구간 · 유저 의견 알리기"],
+    m: ["지자체 → 팀: 앱 판매 미정", "못 팔면 2순위로 이어감"], d: ["유저 의견 모음", "+ 3단계 구간 목록"] },
+  { n: "9. 사용 뒤 · 고친 뒤", st: "팀 회의 · 일부 (상상)",
+    who: ["경찰서 · 지자체: 점검 · 수리", "팀: 완료 정보 → 유저"], what: ["수리 완료를 팝업으로 알림", "나아졌나 다시 보기"],
+    m: ["지자체 → 수리 업체 (상상)"], d: ["구간 목록에 다시 담기 (상상)"] },
+];
+
+/* ===== 그리기 ===== */
+const C = { ink: "#1d2330", sub: "#5b6472", gray: "#8a93a3", line: "#b4bac5", money: "#1f3a93", data: "#7b3fa0", ok: "#1e8449", unk: "#8a93a3", imag: "#b0457a" };
+const svg = document.getElementById("map"), NS = "http://www.w3.org/2000/svg";
+function el(n, a, t) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.appendChild(e); return e; }
+function txt(x, y, s, size, o = {}) { return el("text", { x, y, "font-size": size, fill: o.fill || C.ink, "font-weight": o.bold ? 700 : 400, "text-anchor": o.anchor || "start", "font-style": o.italic ? "italic" : "normal" }, s); }
+function arrow(d, color, o = {}) { el("path", { d, fill: "none", stroke: color, "stroke-width": o.w || 2.5, "stroke-dasharray": o.dash ? "7 5" : "none", "marker-end": `url(#ah-${o.m})` }); }
+const defs = el("defs", {});
+for (const [id, col] of [["money", C.money], ["data", C.data], ["flow", C.line]]) {
+  const mk = document.createElementNS(NS, "marker");
+  for (const [k, v] of Object.entries({ id: "ah-" + id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" })) mk.setAttribute(k, v);
+  const p = document.createElementNS(NS, "path"); p.setAttribute("d", "M0,0 L10,5 L0,10 z"); p.setAttribute("fill", col); mk.appendChild(p); defs.appendChild(mk);
+}
+const isUnk = s => /미정/.test(s), isImag = s => /\(상상\)/.test(s);
+
+// 칸 위치: 위 줄 1→5 (왼→오), 아래 줄 6→9 (오→왼, ㄹ자)
+const W = 290, H = 280, X = k => 43 + k * 306;
+const ROW1 = 130, ROW2 = 505;
+const POS = [[0, ROW1], [1, ROW1], [2, ROW1], [3, ROW1], [4, ROW1], [4, ROW2], [3, ROW2], [2, ROW2], [1, ROW2]];
+const cxOf = i => X(POS[i][0]) + W / 2;
+
+// 제목 · 범례 · 세어 본 것
+txt(43, 46, "우리 팀 밸류체인 지도 — 광주 안심 귀갓길", 28, { bold: true });
+txt(43, 74, "원본 valuechain/chain.md (11/24 팀 회의 반영) · 9단계 · 위 줄 1→5, 아래 줄 6→9 (ㄹ자로 읽기)", 15, { fill: C.sub });
+let lx = 900;
+arrow(`M${lx},40 L${lx + 34},40`, C.money, { m: "money" }); txt(lx + 42, 45, "돈 줄", 14); lx += 110;
+arrow(`M${lx},40 L${lx + 34},40`, C.data, { m: "data" }); txt(lx + 42, 45, "데이터 줄", 14); lx += 140;
+arrow(`M${lx},40 L${lx + 34},40`, C.line, { m: "flow" }); txt(lx + 42, 45, "단계 순서", 14);
+lx = 900;
+el("rect", { x: lx, y: 58, width: 40, height: 20, rx: 4, fill: "#fff", stroke: C.unk, "stroke-dasharray": "5 3", "stroke-width": 1.5 }); txt(lx + 48, 73, "미정", 14); lx += 100;
+el("rect", { x: lx, y: 58, width: 40, height: 20, rx: 4, fill: "#fff", stroke: C.imag, "stroke-dasharray": "5 3", "stroke-width": 1.5 }); txt(lx + 48, 73, "(상상)", 14);
+const cells = STAGES.flatMap(s => [...s.who, ...s.what, ...s.m, ...s.d]);
+const nUnkStage = STAGES.filter(s => [...s.who, ...s.what, ...s.m, ...s.d].some(isUnk)).length;
+const nImagStage = STAGES.filter(s => [...s.who, ...s.what, ...s.m, ...s.d].some(isImag)).length;
+txt(1557, 100, `미정 ${nUnkStage}곳 · (상상) ${nImagStage}곳 / 9단계 — 줄로는 미정 ${cells.filter(isUnk).length} · (상상) ${cells.filter(isImag).length}`, 15, { bold: true, anchor: "end" });
+
+// 위 줄 데이터 줄: 1 → 2 → 3 → 4 (데이터 4가지)
+arrow(`M${cxOf(0)},${ROW1 - 4} L${cxOf(0)},116 L${cxOf(3)},116 L${cxOf(3)},${ROW1 - 4}`, C.data, { m: "data" });
+arrow(`M${cxOf(1)},116 L${cxOf(1)},${ROW1 - 4}`, C.data, { m: "data" });
+arrow(`M${cxOf(2)},116 L${cxOf(2)},${ROW1 - 4}`, C.data, { m: "data" });
+txt((cxOf(1) + cxOf(2)) / 2, 110, "모은 데이터 4가지가 다음 단계로", 13, { anchor: "middle", fill: C.data, bold: true });
+
+// 단계 상자
+STAGES.forEach((s, i) => {
+  const x = X(POS[i][0]), y = POS[i][1];
+  el("rect", { x, y, width: W, height: H, rx: 10, fill: "#fff", stroke: s.all ? C.unk : C.ink, "stroke-width": 1.8, "stroke-dasharray": s.all ? "8 5" : "none" });
+  txt(x + 14, y + 28, s.n, s.n.length > 14 ? 16.5 : 18, { bold: true });
+  const stCol = isImag(s.st) ? C.imag : /팀 회의/.test(s.st) ? C.ok : C.unk;
+  txt(x + 14, y + 50, "정해졌나: " + s.st, 13, { bold: true, fill: stCol });
+  let yy = y + 74;
+  function field(label, lines, color) {
+    txt(x + 14, yy, label, 11.5, { bold: true, fill: C.gray });
+    lines.forEach((ln, k) => {
+      const ty = yy + 18 + k * 18;
+      const unk = isUnk(ln), im = isImag(ln);
+      if (unk || im) el("rect", { x: x + 10, y: ty - 14, width: W - 20, height: 19, rx: 4, fill: "#fff", stroke: im ? C.imag : C.unk, "stroke-dasharray": "5 3", "stroke-width": 1.2 });
+      txt(x + 16, ty, ln, 13.5, { fill: unk && !im ? C.gray : (color || C.ink), italic: unk || im, bold: !!color && !unk && !im });
+    });
+    yy += 22 + lines.length * 18;
+  }
+  field("누가", s.who);
+  field("무엇을", s.what);
+  field("돈", s.m.map(t => "₩ " + t), C.money);
+  field("데이터", s.d, C.data);
+});
+
+// 단계 순서 화살표
+for (let i = 0; i < 4; i++) arrow(`M${X(i) + W + 1},${ROW1 + H / 2} L${X(i + 1) - 1},${ROW1 + H / 2}`, C.line, { w: 2, m: "flow" });
+arrow(`M${X(4) + W - 50},${ROW1 + H + 2} L${X(4) + W - 50},${ROW2 - 2}`, C.line, { w: 2, m: "flow" });
+for (let k = 4; k > 1; k--) arrow(`M${X(k) - 1},${ROW2 + H / 2} L${X(k - 1) + W + 1},${ROW2 + H / 2}`, C.line, { w: 2, m: "flow" });
+
+// 데이터 줄: 4 → 6 (앱이 표를 읽음), 3 → 8 (예측 결과 → 보고, 결과 표 미정)
+arrow(`M${cxOf(3)},${ROW1 + H + 2} L${cxOf(3)},${ROW1 + H + 52} L${cxOf(5) - 40},${ROW1 + H + 52} L${cxOf(5) - 40},${ROW2 - 2}`, C.data, { m: "data" });
+txt(cxOf(3) + 12, ROW1 + H + 44, "앱이 데이터를 읽어 시민에게", 13, { fill: C.data, bold: true });
+arrow(`M${cxOf(2)},${ROW1 + H + 2} L${cxOf(2)},${ROW2 - 2}`, C.data, { m: "data" });
+txt(cxOf(2) + 10, ROW1 + H + 62, "구간 목록 → 구청 · 경찰에", 13, { fill: C.data, bold: true });
+
+// 돈 줄: 우리 팀 칸 (아래 줄 왼쪽 빈자리)
+const TX = X(0), TY = ROW2, TW = W;
+el("rect", { x: TX, y: TY, width: TW, height: 382, rx: 10, fill: "#eef2fb", stroke: C.money, "stroke-width": 1.6 });
+txt(TX + TW / 2, TY + 34, "우리 팀", 20, { bold: true, anchor: "middle", fill: C.money });
+txt(TX + TW / 2, TY + 64, "돈이 들어오는 길 (팀 회의)", 15, { bold: true, anchor: "middle" });
+[["1순위", "정부 · 지자체 지원 사업 공모"], ["2순위", "집 중개 · 광고 배너 (6단계)"], ["그 밖", "지자체에 앱 판매 (8단계)"]].forEach(([a, b], k) => {
+  txt(TX + 16, TY + 98 + k * 30, a, 14, { bold: true, fill: C.money });
+  txt(TX + 66, TY + 98 + k * 30, b, 14);
+});
+txt(TX + TW / 2, TY + 200, "못 팔면 2순위로 이어간다", 14, { anchor: "middle", fill: C.sub, bold: true });
+txt(TX + TW / 2, TY + 224, "시민은 무료 · 금액은 모두 미정", 14, { anchor: "middle", fill: C.sub });
+
+// 1순위: 정부 · 지자체 칩 (우리 팀 칸 위)
+el("rect", { x: TX + 30, y: ROW1 + H + 22, width: TW - 60, height: 36, rx: 8, fill: "#fff", stroke: C.money, "stroke-width": 1.4 });
+txt(TX + TW / 2, ROW1 + H + 46, "정부 · 지자체 (지원 사업)", 15, { bold: true, anchor: "middle", fill: C.money });
+arrow(`M${TX + TW / 2},${ROW1 + H + 58} L${TX + TW / 2},${TY - 2}`, C.money, { m: "money", w: 3 });
+txt(TX + TW / 2 + 10, ROW1 + H + 80, "1순위 → 팀", 13, { fill: C.money, bold: true });
+
+// 2순위 · 판매 칩 (6 · 8 아래)
+const MY = ROW2 + H + 10;
+function chip(i, title) {
+  const x = X(POS[i][0]);
+  el("rect", { x: x + 30, y: MY, width: W - 60, height: 36, rx: 8, fill: "#fff", stroke: C.money, "stroke-width": 1.4 });
+  txt(x + W / 2, MY + 24, title, 15, { bold: true, anchor: "middle", fill: C.money });
+}
+chip(5, "광고주 · 집 중개 (2순위)");
+chip(7, "지자체 (앱 판매)");
+arrow(`M${cxOf(5)},${MY + 36} L${cxOf(5)},${MY + 70} L${TX + TW + 2},${MY + 70}`, C.money, { m: "money", dash: true, w: 3 });
+txt((cxOf(5) + TX + TW) / 2 + 160, MY + 64, "광고주 · 중개 → 팀: 금액 미정", 14, { anchor: "middle", fill: C.money, bold: true });
+arrow(`M${X(POS[7][0]) + 30},${MY + 18} L${TX + TW + 2},${MY + 18}`, C.money, { m: "money", dash: true, w: 3 });
+txt((X(POS[7][0]) + 30 + TX + TW) / 2, MY + 13, "지자체 → 팀: 판매 미정", 14, { anchor: "middle", fill: C.money, bold: true });
+</script>
+</body>
+</html>

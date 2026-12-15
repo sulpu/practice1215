@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>안내로 마케팅 리포트 · 지휘승 · 12/9</title>
+<style>
+  :root { --bg:#f6f7f5; --card:#fff; --text:#1d2724; --muted:#66706c; --line:#e3e7e4; --acc:#1f7a5c;
+          --c1:#1f7a5c; --c2:#4f9d83; --c3:#8cc2ad; --c4:#c9e2d8; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111614; --card:#1a201e; --text:#e6ebe8; --muted:#9aa5a0; --line:#2b3330; --acc:#5fc49d;
+            --c1:#5fc49d; --c2:#4aa383; --c3:#337a62; --c4:#24503f; --warn:#f59e0b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.6;
+         font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 32px 18px 56px; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+  h1 { font-size: 1.5rem; margin: 0; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 18px; }
+  h2 { font-size: 1.1rem; margin: 0 0 12px; display: flex; gap: 10px; align-items: baseline; }
+  h2 .no { color: var(--acc); font-variant-numeric: tabular-nums; }
+  .lead { font-size: 1.25rem; font-weight: 700; margin: 0; }
+  .sub { color: var(--muted); font-size: .88rem; margin: 8px 0 0; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 8px; border-bottom: 1px solid var(--line); text-align: left; font-size: .92rem; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--line); }
+  .na { color: var(--muted); }
+  .who { color: var(--muted); font-size: .8rem; }
+  .note { color: var(--muted); font-size: .85rem; margin: 10px 0 0; padding-left: 18px; }
+  .note li { margin: 2px 0; }
+  h3 { font-size: .98rem; margin: 22px 0 8px; }
+  /* 깔때기 */
+  .funnel { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .fs { display: grid; grid-template-columns: 84px 1fr 120px; gap: 10px; align-items: center; }
+  .fs .lab { font-weight: 600; font-size: .92rem; }
+  .fs .bar { height: 30px; display: flex; justify-content: center; }
+  .fs .bar span { display: block; height: 100%; border-radius: 6px; min-width: 4px; }
+  .fs .val { font-variant-numeric: tabular-nums; font-size: .9rem; }
+  .fs .val b { font-size: 1.05rem; }
+  .chf { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 8px; }
+  .chf .box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .chf .name { font-weight: 700; font-size: .92rem; }
+  .chf .row { display: grid; grid-template-columns: 34px 1fr 32px; gap: 6px; align-items: center; font-size: .8rem; margin-top: 4px; }
+  .chf .row i { display: block; height: 8px; border-radius: 4px; background: var(--c1); min-width: 2px; }
+  .chf .row i.b { background: var(--c3); }
+  .chf .row em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+  /* 바깥 비교 */
+  .cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .cmp .box { border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .cmp .box b { display: block; font-size: 1rem; }
+  .cmp dl { margin: 8px 0 0; font-size: .88rem; }
+  .cmp dt { color: var(--muted); font-size: .8rem; margin-top: 6px; }
+  .cmp dd { margin: 0; }
+  .big { font-size: 2.2rem; font-weight: 800; color: var(--acc); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .market { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; margin-top: 14px;
+            border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  a { color: var(--acc); word-break: break-all; }
+  ol.next { margin: 0; padding-left: 0; list-style: none; counter-reset: n; display: flex; flex-direction: column; gap: 10px; }
+  ol.next li { counter-increment: n; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 12px 48px; position: relative; }
+  ol.next li::before { content: counter(n); position: absolute; left: 14px; top: 12px; width: 24px; height: 24px; border-radius: 50%;
+                       background: var(--acc); color: var(--card); font-weight: 700; display: grid; place-items: center; font-size: .85rem; }
+  ol.next .do { font-weight: 700; }
+  ol.next .then { color: var(--muted); font-size: .9rem; }
+  footer { color: var(--muted); font-size: .82rem; margin-top: 22px; }
+  @media (max-width: 560px) { .fs { grid-template-columns: 64px 1fr 96px; } .market { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>안내로 마케팅 리포트</h1>
+    <p>지휘승 · 어드민 숫자 <b>2026-12-09 16:28</b> 기준 · 기간 12/7~12/9 · 숫자 출처: <a href="https://annaero-team.vercel.app/admin/">안내로 팀 어드민</a>, <a href="../marketing/log.md">지휘승/marketing/log.md</a></p>
+  </header>
+
+  <!-- 1. 한눈에 -->
+  <section>
+    <h2><span class="no">1</span>한눈에: 목표와 지금</h2>
+    <div class="scroll">
+      <table id="goalTable">
+        <thead><tr><th>지표</th><th class="n">목표 (12/11까지)</th><th class="n">지금 (팀 전체)</th><th>상태</th><th class="n">그중 블로그</th></tr></thead>
+        <tbody>
+          <tr><td>노출 <span class="who">게시물 조회</span></td><td class="n">300</td><td class="n na">못 봄</td><td class="na">셀 수 없음</td><td class="n na">못 봄</td></tr>
+          <tr><td>방문 <span class="who">배포 주소 방문</span></td><td class="n">25</td><td class="n">91</td><td>달성 (364%)</td><td class="n">1</td></tr>
+          <tr><td>행동 <span class="who">경로 안내 버튼</span></td><td class="n">5</td><td class="n">71</td><td>달성 (1,420%)</td><td class="n">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub">목표: <a href="../../marketing/kpi.md">marketing/kpi.md</a> (채널 합계) · 지금: 팀 어드민 위쪽 큰 숫자, 2026-12-09 16:28 · 노출은 어드민에 조회 수를 적은 사람이 없어 못 봄 · 방문 91 중 69 (76%)는 어디서 왔는지 모름</p>
+  </section>
+
+  <!-- 2. 채널별 숫자 -->
+  <section>
+    <h2><span class="no">2</span>채널별 숫자</h2>
+    <p class="sub" style="margin:0 0 10px">어드민 "채널별 성과 (전체 기간)" 표 그대로예요. 행동 = 경로 안내 시작 (kpi.md). 노출 칸은 어드민에 아직 조회 수를 적은 사람이 없어서 <b>못 봄</b>이에요.</p>
+    <div class="scroll">
+      <table id="chTable">
+        <thead><tr><th>채널</th><th class="n">노출</th><th class="n">방문</th><th class="n">행동 (안내 시작)</th><th class="n">들어온 비율</th><th class="n">안내 시작 비율</th></tr></thead>
+        <tbody>
+          <tr data-ch="블로그"><td><b>블로그</b> <span class="who">지휘승 (내 채널)</span></td><td class="n na">못 봄</td><td class="n">1</td><td class="n">0</td><td class="n na">못 봄</td><td class="n">0%</td></tr>
+          <tr data-ch="스레드"><td>스레드 <span class="who">이서림</span></td><td class="n na">못 봄</td><td class="n">18</td><td class="n">3</td><td class="n na">못 봄</td><td class="n">16.7%</td></tr>
+          <tr data-ch="인스타그램"><td>인스타그램 <span class="who">이현지</span></td><td class="n na">못 봄</td><td class="n">3</td><td class="n">0</td><td class="n na">못 봄</td><td class="n">0%</td></tr>
+          <tr data-ch="당근"><td>당근 <span class="who">김도현</span></td><td class="n na">못 봄</td><td class="n">0</td><td class="n">0</td><td class="n na">못 봄</td><td class="n">-</td></tr>
+          <tr data-ch="에브리타임"><td>에브리타임</td><td class="n na">못 봄</td><td class="n">0</td><td class="n">0</td><td class="n na">못 봄</td><td class="n">-</td></tr>
+          <tr data-ch="내로 게임"><td>내로 게임</td><td class="n na">못 봄</td><td class="n">0</td><td class="n">0</td><td class="n na">못 봄</td><td class="n">-</td></tr>
+          <tr data-ch="그 밖 · 꼬리표 없음"><td>그 밖 · 꼬리표 없음</td><td class="n na">못 봄</td><td class="n">69</td><td class="n">61</td><td class="n na">못 봄</td><td class="n">88.4%</td></tr>
+        </tbody>
+        <tfoot><tr><td>위쪽 큰 숫자</td><td class="n na">못 봄</td><td class="n">91</td><td class="n">71</td><td class="n na">못 봄</td><td class="n">—</td></tr></tfoot>
+      </table>
+    </div>
+
+    <ul class="note">
+      <li>위쪽 큰 숫자: 방문 91 (목표 25 달성) · 경로 안내 시작 71 (목표 5 달성) · 오늘 방문 41 · 오늘 경로 안내 31 · 방문한 기기 55 (추정, 12/7부터)</li>
+      <li>채널 표 방문 합 91 = 위 숫자와 같음. 안내 시작 합은 64인데 위 숫자는 71 → 7 차이, 까닭 모름</li>
+      <li>블로그: 방문 1 · 행동 0. 12/9에 올린 <a href="https://blog.naver.com/h2hwoo/224510001228">블로그 글</a>에서 온 것으로 보임 (확인 못 함). 글 조회 수 · 댓글은 못 봄</li>
+    </ul>
+
+    <h3>차트 · 채널별 깔때기 (노출 → 방문 → 행동)</h3>
+    <div class="chf" id="chFunnel">
+      <div class="box"><div class="name">블로그 (내 채널)</div>
+        <div class="row"><span>노출</span><span class="na">못 봄</span><em></em></div>
+        <div class="row"><span>방문</span><i style="width:5.6%"></i><em>1</em></div>
+        <div class="row"><span>행동</span><i class="b" style="width:0"></i><em>0</em></div></div>
+      <div class="box"><div class="name">스레드</div>
+        <div class="row"><span>노출</span><span class="na">못 봄</span><em></em></div>
+        <div class="row"><span>방문</span><i style="width:100%"></i><em>18</em></div>
+        <div class="row"><span>행동</span><i class="b" style="width:16.7%"></i><em>3</em></div></div>
+      <div class="box"><div class="name">인스타그램</div>
+        <div class="row"><span>노출</span><span class="na">못 봄</span><em></em></div>
+        <div class="row"><span>방문</span><i style="width:16.7%"></i><em>3</em></div>
+        <div class="row"><span>행동</span><i class="b" style="width:0"></i><em>0</em></div></div>
+      <div class="box"><div class="name">당근</div>
+        <div class="row"><span>노출</span><span class="na">못 봄</span><em></em></div>
+        <div class="row"><span>방문</span><i style="width:0"></i><em>0</em></div>
+        <div class="row"><span>행동</span><i class="b" style="width:0"></i><em>0</em></div></div>
+    </div>
+    <p class="sub">막대 길이는 스레드 방문 18을 100%로 잡았어요. 꼬리표 없음(방문 69 · 행동 61)은 채널을 알 수 없어 차트에서 뺐어요.</p>
+
+    <h3>차트 · 단계 깔때기 (어드민 "퍼널: 어디서 멈추나요?", 기간 전체)</h3>
+    <div class="funnel" id="stepFunnel">
+      <div class="fs"><div class="lab">방문</div><div class="bar"><span style="width:100%;background:var(--c1)"></span></div><div class="val"><b>13</b></div></div>
+      <div class="fs"><div class="lab">길 검색</div><div class="bar"><span style="width:15.4%;background:var(--c2)"></span></div><div class="val"><b>2</b> · 15.4%</div></div>
+      <div class="fs"><div class="lab">안내 시작</div><div class="bar"><span style="width:15.4%;background:var(--c3)"></span></div><div class="val"><b>2</b> · 15.4%</div></div>
+      <div class="fs"><div class="lab">도착</div><div class="bar"><span style="width:0;background:var(--c4)"></span></div><div class="val"><b>0</b> · 0%</div></div>
+    </div>
+    <ul class="note">
+      <li>가장 많이 멈춘 곳: 방문 → 길 검색 (13번 중 11번)</li>
+      <li>블로그만: 방문 1 → 길 검색 0 → 안내 시작 0 → 도착 0 (꼬리표 <code>blog / post / post1</code>, 방문 → 길 검색에서 멈춤)</li>
+      <li>단계 기록을 시작하기 전의 방문 78번은 들어가지 않아요 (13 + 78 = 91). 표본이 13번이라 비율은 아직 믿기 어려워요.</li>
+    </ul>
+  </section>
+
+  <!-- 3. 바깥 비교 -->
+  <section>
+    <h2><span class="no">3</span>바깥 비교</h2>
+    <div class="cmp">
+      <div class="box">
+        <b>서울시 안심이 (서울안심이)</b>
+        <dl>
+          <dt>무엇</dt><dd>서울시가 만든 안심귀가 앱. 안심경로(안심시설이 많은 길 추천), 귀가 모니터링, 안심지도(CCTV · 스마트보안등 위치)</dd>
+          <dt>어디에 올렸나</dt><dd>앱스토어 · 구글플레이, 서울시 미디어허브 기사로 홍보. 앱스토어 평가 294개 · 평균 3.5</dd>
+          <dt>링크</dt><dd><a href="https://apps.apple.com/kr/app/id1204100862">apps.apple.com/kr/app/id1204100862</a><br><a href="https://mediahub.seoul.go.kr/archives/2009817">mediahub.seoul.go.kr/archives/2009817</a></dd>
+          <dt>안내로와 다른 점</dt><dd>서울에서만 관제 · 동행이 되고 앱을 깔아야 해요. 안내로는 광주 · 설치 없이 웹</dd>
+        </dl>
+      </div>
+      <div class="box">
+        <b>안전한 길 '걱정놓 길'</b>
+        <dl>
+          <dt>무엇</dt><dd>여성안심귀갓길 가이드라인. CCTV · LED 가로등 · 비상벨 · 112 표지를 점 · 선 · 면으로 배치하는 설계안</dd>
+          <dt>어디에 올렸나</dt><dd>2017 제7회 CPTED 공모전(한국셉테드학회) 디자인 부문 우수상, 보안뉴스 기사로 소개. 앱은 아님</dd>
+          <dt>링크</dt><dd><a href="https://www.boannews.com/news/articleView.html?idxno=69772">boannews.com/news/articleView.html?idxno=69772</a></dd>
+          <dt>안내로와 다른 점</dt><dd>길 자체를 바꾸는 설계. 안내로는 이미 있는 길 중에서 고르게 도와줌</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="market">
+      <div class="big">42.1%</div>
+      <div>
+        <b>밤에 혼자 걸을 때 불안하다는 여성 비율</b> (남성 14.5%, 세 배 가까이)<br>
+        <span class="sub" style="margin:0">불안한 사람의 17.0%는 가로등 · CCTV 같은 안전시설 부족을 까닭으로 꼽음 · 2026년 사회조사, 국가데이터처 (전국 약 1만9천 가구, 13세 이상 약 3만4천 명, 5/13~5/28 조사)</span><br>
+        출처: <a href="https://www.inews24.com/view/2027530">아이뉴스24, 2026-11-18</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 다음에 할 것 -->
+  <section>
+    <h2><span class="no">4</span>다음에 할 것 세 개</h2>
+    <ol class="next">
+      <li><span class="do">인스타 프로필 · 스토리, 이미 올린 글의 링크를 모두 꼬리표 링크로 바꾸기</span> (marketing/links.md, SNS.md의 옛 주소 포함)
+        <div class="then">→ 꼬리표 없음 76% (69/91)가 내려가고, 인스타 · 블로그 방문이 제 채널로 잡힐 것</div></li>
+      <li><span class="do">담당자마다 채널 조회 수를 어드민 "노출" 칸에 적기</span> (당근 김도현 · 인스타 이현지 · 블로그 지휘승 · 스레드 이서림)
+        <div class="then">→ 지금 모두 "못 봄"인 노출 · 들어온 비율이 처음 계산되고, 노출 목표 300과 비교할 수 있을 것</div></li>
+      <li><span class="do">첫 화면에 "출발 · 도착만 넣으면 길을 비교해 드려요" 한 줄과 예시 버튼 넣기</span>
+        <div class="then">→ 방문 → 길 검색 15.4% (13번 중 2번)가 오를 것. 인스타 · 블로그의 행동 0도 같이 오를 것</div></li>
+    </ol>
+  </section>
+
+  <footer>숫자는 어드민 화면을 사람이 보고 옮긴 값이에요. 모르는 칸은 "못 봄"으로 두고 지어내지 않았어요. 바깥 비교 링크는 12/9에 직접 열어 확인했어요.</footer>
+</div>
+</body>
+</html>

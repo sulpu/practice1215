@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내로 게임 유입 리포트</title>
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1c1f24;--sub:#6b7078;--line:#e6e3dc;--blue:#2f63b3;--blue2:#cddcf2;--orange:#d9772b;--muted:#eceae5}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1c1f23;--ink:#ecebe7;--sub:#9aa0a7;--line:#2d3136;--blue:#78a6e8;--blue2:#2a3d5c;--orange:#f0a060;--muted:#262a2f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.5}
+main{max-width:900px;margin:0 auto;padding:36px 16px 64px}
+header h1{font-size:1.7rem;margin:0}
+header p{color:var(--sub);margin:4px 0 24px;font-size:.9rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.label{font-size:.8rem;font-weight:700;color:var(--blue);letter-spacing:.04em;margin:0 0 10px}
+h2{font-size:1.3rem;margin:0 0 18px;line-height:1.4}
+h2 em{font-style:normal;color:var(--orange)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:var(--muted);border-radius:12px;padding:16px}
+.kpi .n{font-size:2.2rem;font-weight:800;line-height:1}
+.kpi .n small{font-size:1rem;font-weight:600;color:var(--sub);margin-left:4px}
+.kpi .t{color:var(--sub);font-size:.88rem;margin-top:6px}
+.kpi.hi .n{color:var(--orange)}
+.funnel{display:flex;flex-direction:column;gap:10px}
+.step{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:center}
+.step .name{font-weight:600;font-size:.95rem}
+.bar{height:40px;background:var(--muted);border-radius:8px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:8px}
+.bar.hi i{background:var(--orange)}
+.bar b{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.95rem;color:#fff;white-space:nowrap}
+.bar b.out{color:var(--ink)}
+.drop{margin-left:112px;font-size:.82rem;color:var(--orange);font-weight:700}
+.sub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.mini .n{font-size:1.5rem;font-weight:800}
+.mini .t{font-size:.82rem;color:var(--sub)}
+h3{font-size:1rem;margin:26px 0 12px}
+.days{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.day{border:1px solid var(--line);border-radius:10px;padding:14px}
+.day .d{font-weight:700;margin-bottom:8px}
+.day dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:0;font-size:.9rem}
+.day dt{color:var(--sub)}
+.day dd{margin:0;font-weight:700;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--muted);border-radius:999px;padding:6px 12px;font-size:.88rem}
+.chip span{color:var(--sub);margin-left:6px}
+.foot{font-size:.8rem;color:var(--sub);margin:16px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.card .k{font-size:.78rem;color:var(--sub)}
+.card .v{font-weight:700;font-size:1.05rem}
+.card .w{font-size:.88rem}
+.card a{color:var(--blue);font-size:.85rem;margin-top:auto;padding-top:8px;word-break:break-all}
+.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.todo li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;background:var(--muted);border-radius:12px;padding:14px}
+.todo .num{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center}
+.todo .do{font-weight:700}
+.todo .ex{color:var(--sub);font-size:.88rem;margin-top:2px}
+@media (max-width:640px){
+  .kpis,.sub,.cards{grid-template-columns:1fr}
+  .days{grid-template-columns:1fr}
+  .step{grid-template-columns:80px 1fr}
+  .drop{margin-left:92px}
+  .kpi .n{font-size:1.9rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>내로 게임 유입 리포트</h1>
+<p>내로 게임 어드민 · 2026-12-08 ~ 12-09 · 단위: 횟수</p>
+</header>
+
+<section>
+<p class="label">결론</p>
+<h2>방문 50회 중 <em>12번(24%)이 게임에서 안내로로 이동</em>했어요</h2>
+<div class="kpis" style="grid-template-columns:repeat(2,1fr)">
+  <div class="kpi"><div class="n">50<small>회</small></div><div class="t">방문</div></div>
+  <div class="kpi hi"><div class="n">12<small>회 · 24%</small></div><div class="t">안내로 이동</div></div>
+</div>
+<p class="foot" style="font-size:.9rem;margin-top:14px">방문 50회는 공식 채널이 아니라 개인 계정 인스타 스토리(게임 주소, 꼬리표 없음)에서 온 것으로 추정 (가정) · 팀 인스타 채널은 아직 개설 전</p>
+</section>
+
+<section>
+<p class="label">채널별 숫자</p>
+<h2>방문에서 안내로 이동까지</h2>
+<div class="funnel">
+  <div class="step"><span class="name">방문</span><div class="bar"><i style="width:100%"></i><b>50회 · 100%</b></div></div>
+  <div class="step"><span class="name">안내로 이동</span><div class="bar hi"><i style="width:24%"></i><b class="out" style="left:calc(24% + 10px)">12회 · 24%</b></div></div>
+</div>
+<p class="foot">안내로 이동 = 게임에서 '안내로 열기' 버튼을 누르거나 저장 그림의 QR을 찍은 횟수. 게임이 누른 순간에 세고, 안내로가 실제로 열렸는지는 세지 않아요. 비율은 방문 대비 계산 값이에요.</p>
+
+<div class="sub">
+  <div class="mini"><div class="n">4</div><div class="t">게임 시작 · 8%</div></div>
+  <div class="mini"><div class="n">4</div><div class="t">완주 · 8%</div></div>
+  <div class="mini"><div class="n">18</div><div class="t">랭킹 등록 · 36%</div></div>
+</div>
+
+<h3>날짜별</h3>
+<div class="days">
+  <div class="day"><div class="d">12월 8일</div><dl>
+    <dt>방문</dt><dd>40</dd><dt>게임 시작</dt><dd>0</dd><dt>완주</dt><dd>0</dd><dt>랭킹 등록</dt><dd>15</dd><dt>안내로 이동</dt><dd>12</dd></dl></div>
+  <div class="day"><div class="d">12월 9일</div><dl>
+    <dt>방문</dt><dd>10</dd><dt>게임 시작</dt><dd>4</dd><dt>완주</dt><dd>4</dd><dt>랭킹 등록</dt><dd>3</dd><dt>안내로 이동</dt><dd>0</dd></dl></div>
+</div>
+
+<h3>채널</h3>
+<div class="chips">
+  <span class="chip">당근<span>못 봄</span></span>
+  <span class="chip">에브리타임<span>못 봄</span></span>
+  <span class="chip">인스타그램<span>개설 전</span></span>
+  <span class="chip">블로그<span>못 봄</span></span>
+  <span class="chip">스레드<span>못 봄</span></span>
+  <span class="chip"><b>채널 없음</b><span>50회 · 개인 계정 스토리 추정 (가정)</span></span>
+</div>
+<p class="foot">비율은 방문 대비 어드민 계산 값 · 게임 시작·완주는 12-09부터 집계 · 모든 유입이 ‘채널 없음’으로 잡힘</p>
+</section>
+
+<section>
+<p class="label">바깥 비교</p>
+<h2>비슷한 서비스와 시장 숫자</h2>
+<div class="cards">
+  <div class="card"><span class="k">비슷한 서비스 1</span><span class="v">휠비 (WheelVi)</span><span class="w">보행로 길 안내 · 구글 플레이</span><a href="https://play.google.com/store/apps/details?id=net.lbstech.wheelvi&amp;hl=ko">play.google.com</a></div>
+  <div class="card"><span class="k">비슷한 서비스 2</span><span class="v">위맵</span><span class="w">무장애 장소 지도 · 자체 웹사이트</span><a href="https://we-map.kr">we-map.kr</a></div>
+  <div class="card"><span class="k">시장 숫자</span><span class="v">양림동 방문자 수: 못 봄</span><span class="w">데이터랩은 구 단위까지만 제공</span><a href="https://datalab.visitkorea.or.kr/datalab/portal/loc/getAreaDataForm.do">한국관광 데이터랩</a></div>
+</div>
+</section>
+
+<section>
+<p class="label">다음에 할 것</p>
+<ol class="todo">
+  <li><span class="num">1</span><div><div class="do">스토리에 올리는 게임 주소에도 꼬리표 붙이기</div><div class="ex">→ 스토리에서 온 방문이 ‘채널 없음’ 대신 따로 보일 것 (가정)</div></div></li>
+  <li><span class="num">2</span><div><div class="do">고친 게임 버튼 배포하기</div><div class="ex">→ 게임에서 간 방문이 안내로 어드민에 ‘내로 게임’ 채널로 보일 것 (가정)</div></div></li>
+  <li><span class="num">3</span><div><div class="do">다음 확인은 12-09부터만 보기</div><div class="ex">→ 게임 시작·완주까지 깔때기가 바로 보일 것 (가정)</div></div></li>
+</ol>
+</section>
+</main>
+</body>
+</html>

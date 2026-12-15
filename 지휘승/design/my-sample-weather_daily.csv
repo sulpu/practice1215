@@ -1,0 +1,7 @@
+﻿table,row_meaning,status,column,meaning,links_to,ex1,ex2,ex3,ex4,ex5
+weather_daily,날짜 1일의 광주 날씨,데이터 필요,date,날짜,,,,,,
+weather_daily,날짜 1일의 광주 날씨,데이터 필요,temp_c,기온 (℃) (화면 '12°C'),,,,,,
+weather_daily,날짜 1일의 광주 날씨,데이터 필요,sky,하늘 상태 (맑음·흐림·비 등 / 아이콘),,,,,,
+weather_daily,날짜 1일의 광주 날씨,데이터 필요,rain_mm,강수량 (mm),,,,,,
+weather_daily,날짜 1일의 광주 날씨,데이터 필요,sunset_time,해 지는 시간 (화면 '17:42'),,,,,,
+weather_daily,날짜 1일의 광주 날씨,데이터 필요,source_name,자료를 낸 곳,,,,,,

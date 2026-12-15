@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밸류체인 지도</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #ffffff; --ink: #1d1d1f; --sub: #5f6368; --line: #9aa0a6;
+    --lane-data: #eef4fb; --lane-money: #fbf5ec; --lane-stage: #f2f2ef;
+    --bottleneck: #d93025; --cost: #e37400; --chance: #188038;
+    --data: #1a73e8; --money: #b06000;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17181a; --card: #222326; --ink: #ececec; --sub: #a8abb0; --line: #6b7076;
+      --lane-data: #1b2633; --lane-money: #2c2418; --lane-stage: #1e1f21;
+      --bottleneck: #f28b82; --cost: #fbbc04; --chance: #81c995;
+      --data: #8ab4f8; --money: #fdd663;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17181a; --card: #222326; --ink: #ececec; --sub: #a8abb0; --line: #6b7076;
+    --lane-data: #1b2633; --lane-money: #2c2418; --lane-stage: #1e1f21;
+    --bottleneck: #f28b82; --cost: #fbbc04; --chance: #81c995;
+    --data: #8ab4f8; --money: #fdd663;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+         font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.note { margin: 0 0 12px; color: var(--sub); font-size: 13px; line-height: 1.5; }
+  .map { width: 100%; overflow-x: auto; }
+  svg { display: block; width: 100%; min-width: 1100px; height: auto; }
+  svg text { fill: var(--ink); font-family: inherit; }
+  .sub { fill: var(--sub); }
+  table { border-collapse: collapse; margin-top: 20px; font-size: 13px; width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--lane-stage); }
+  details summary { cursor: pointer; margin-top: 16px; color: var(--sub); font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>밸류체인 지도 — SK쉴더스</h1>
+<p class="note">바탕 표: <code>지휘승/valuechain/my-company-chain.md</code> (2026-11-24). 표에 있는 칸만 그렸다.
+바탕 표에 "데이터" 칸이 없어서 데이터 줄은 모두 "확인 못 함"이다.
+고칠 때는 아래 스크립트의 <code>STAGES</code> 표를 고치고 다시 연다 — 그림과 밑의 표가 함께 다시 그려진다.</p>
+
+<div class="map"><svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SK쉴더스 6단계 밸류체인 지도"></svg></div>
+
+<details open><summary>그림을 그린 표 (STAGES)</summary><table id="src"></table></details>
+
+<script>
+// ── 이 표를 고치면 그림이 다시 그려진다 (my-company-chain.md와 같은 내용) ──
+// dashed: true = 확인 못 함 · (해석) → 점선
+// tag: 병목 = "누가 하나" 확인 못 함 / 비용 = 돈이 나가는 줄이 표에 있음 / 기회 = "표에서 보이는 것"에 우리 팀 방식과 같다고 적힌 곳 (색 기준은 AI 해석)
+const STAGES = [
+  { n: 1, name: "원재료", whoDashed: true, who: ["확인 못 함"], what: ["CCTV · 센서 등 장비를", "어디서 사 오는지 확인 못 함"], tag: "병목",
+    money: [{ t: ["확인 못 함"], dashed: true }], basis: "—" },
+  { n: 2, name: "만들기", who: ["SK쉴더스 (ADT캡스)"], what: ["AI CCTV · 출동경비 ·", "출입보안 · 정보보안 관제", "캡스홈 앱 (현관 영상 · 얼굴인식)"],
+    money: [{ t: ["확인 못 함"], dashed: true }], basis: "1번 · 3번 앱 기능" },
+  { n: 3, name: "알리기", who: ["SK쉴더스 +", "경찰청 · 지자체"], what: ["여성 1인 점포 5,000곳 보급", "(경찰청 · 지자체로 신청)", "캡스홈 수상 (올해 세 번째)"], tag: "기회",
+    money: [{ t: ["보급 사업 금액 · 누가 내는지", "확인 못 함"], dashed: true }, { t: ["광고비 확인 못 함"], dashed: true }],
+    basis: "3번 공공 보급 · 4번 동향 · 6번" },
+  { n: 4, name: "팔기", who: ["SK쉴더스 — 전국 지사 ·", "홈페이지 · SKT · SKB 대리점"], whoNote: "지사 수 확인 못 함", what: ["보안 서비스 · 장비를 판다"], tag: "비용",
+    money: [{ t: ["고객 → SK쉴더스 22,013억 원", "(용역 20,135 · 상품 1,878)"] },
+            { t: ["SK(주)와 종속회사 → SK쉴더스", "3,958억 원 (기사: SK그룹 6,101억)"] },
+            { t: ["SK쉴더스 → 대리점", "수수료 (해석)"], dashed: true },
+            { t: ["공공 보급의 나머지를", "누가 내는지 확인 못 함"], dashed: true }],
+    basis: "2번 매출표 · 3번 파는 길 · 큰 고객 · 공공 보급" },
+  { n: 5, name: "전달", who: ["출동대원"], whoNote: "설치하는 사람 확인 못 함", what: ["앱에서 긴급출동을", "요청하면 출동"],
+    money: [{ t: ["확인 못 함"], dashed: true }], basis: "3번 앱 기능 · 4번 희망퇴직" },
+  { n: 6, name: "구매 뒤", who: ["개인 고객"], whoNote: "교환 · 문의 확인 못 함", what: ["1~5년 계약을 이어 가며 매달 낸다", "앱 후기 1.71천 개 · 평점 2.2"],
+    money: [{ t: ["개인 고객 → SK쉴더스", "매달 요금 (금액 확인 못 함)"], dashed: true }], basis: "2번 받는 방식 · 3번 앱 · 6번" },
+];
+// 단계 밖에서 나가는 돈 (표 아래 "표에서 보이는 것"에 있음)
+const OUTSIDE = { tag: "비용", t: ["단계 밖에서 나가는 돈: 이자비용 1,880억 원 (2025년)", "영업이익 1,115억 원보다 커서 당기순손실 1,303억 원"] };
+const TAG_COLOR = { "병목": "var(--bottleneck)", "비용": "var(--cost)", "기회": "var(--chance)" };
+
+// ── 그리기 ──
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+const W = 250, GAP = 22, X0 = 110, COLS = STAGES.length;
+const WIDTH = X0 + COLS * W + (COLS - 1) * GAP + 24;
+const LANE = { data: [70, 110], stage: [200, 230], money: [450, 230] };
+const HEIGHT = 840;
+svg.setAttribute("viewBox", `0 0 ${WIDTH} ${HEIGHT}`);
+
+function el(name, attrs, parent = svg) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  parent.appendChild(e); return e;
+}
+function text(x, y, s, o = {}) {
+  const t = el("text", { x, y, "font-size": o.size || 13, "font-weight": o.bold ? 700 : 400,
+    "text-anchor": o.anchor || "start", ...(o.cls ? { class: o.cls } : {}) });
+  if (o.fill) t.style.fill = o.fill;
+  t.textContent = s; return t;
+}
+function pill(x, y, w, h, o = {}) {
+  return el("rect", { x, y, width: w, height: h, rx: o.rx ?? 6, fill: o.fill || "var(--card)",
+    stroke: o.stroke || "var(--line)", "stroke-width": o.sw || 1.2, ...(o.dashed ? { "stroke-dasharray": "5 4" } : {}) });
+}
+const colX = i => X0 + i * (W + GAP);
+
+const defs = el("defs", {});
+["data", "money", "line"].forEach(k => {
+  const m = el("marker", { id: "arr-" + k, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M0,0 L10,5 L0,10 z", fill: `var(--${k === "line" ? "line" : k})` }, m);
+});
+
+[["data", "데이터 줄", "어느 표에 담기나", "var(--lane-data)", "var(--data)"],
+ ["stage", "단계 상자", "이름 · 누가 · 무엇을", "var(--lane-stage)", "var(--ink)"],
+ ["money", "돈 줄", "누가 누구에게", "var(--lane-money)", "var(--money)"]].forEach(([k, a, b, bg, c]) => {
+  const [y, h] = LANE[k];
+  el("rect", { x: 8, y, width: WIDTH - 16, height: h, rx: 10, fill: bg });
+  text(20, y + 26, a, { bold: true, size: 15, fill: c });
+  text(20, y + 46, b, { size: 11, cls: "sub" });
+});
+
+text(X0, 34, "SK쉴더스 — 6단계 (원재료 → 구매 뒤)", { bold: true, size: 18 });
+text(X0, 56, "바탕: 지휘승/valuechain/my-company-chain.md · 실선 = 조사 파일에 있음 · 점선 = 확인 못 함 · (해석) · 단위 억 원 · 2025년 연결", { size: 12, cls: "sub" });
+
+let dashedCount = 0;
+STAGES.forEach((s, i) => {
+  const x = colX(i);
+  const [dy] = LANE.data, [sy, sh] = LANE.stage, [my] = LANE.money;
+
+  // 데이터 줄: 바탕 표에 데이터 칸이 없음
+  dashedCount++;
+  pill(x + 8, dy + 30, W - 16, 28, { stroke: "var(--data)", dashed: true });
+  text(x + W / 2, dy + 49, "확인 못 함 (표에 데이터 칸 없음)", { size: 11.5, anchor: "middle", cls: "sub" });
+  el("line", { x1: x + W / 2, y1: dy + 60, x2: x + W / 2, y2: sy + 8, stroke: "var(--data)", "stroke-width": 1.6,
+    "marker-end": "url(#arr-data)", "stroke-dasharray": "5 4" });
+
+  // 단계 상자
+  if (s.whoDashed) dashedCount++;
+  const tc = s.tag ? TAG_COLOR[s.tag] : null;
+  pill(x, sy + 12, W, sh - 24, { rx: 10, stroke: tc || "var(--line)", sw: tc ? 2.4 : 1.4, dashed: s.whoDashed });
+  if (tc) {
+    el("rect", { x: x + 1.2, y: sy + 13.2, width: W - 2.4, height: 8, rx: 4, fill: tc });
+    pill(x + W - 54, sy + 28, 46, 20, { rx: 10, fill: tc, stroke: tc });
+    text(x + W - 31, sy + 42, s.tag, { size: 11, bold: true, anchor: "middle", fill: "var(--card)" });
+  }
+  text(x + 12, sy + 44, `${s.n}. ${s.name}`, { bold: true, size: 15 });
+  let ty = sy + 68;
+  text(x + 12, ty, "누가", { size: 10.5, cls: "sub", bold: true }); ty += 16;
+  s.who.forEach(w => { text(x + 12, ty, w, { size: 12.5 }); ty += 16; });
+  if (s.whoNote) {
+    dashedCount++;
+    pill(x + 10, ty - 12, W - 20, 20, { rx: 10, dashed: true });
+    text(x + W / 2, ty + 2, s.whoNote, { size: 11, anchor: "middle", cls: "sub" }); ty += 22;
+  }
+  ty += 4;
+  text(x + 12, ty, "무엇을", { size: 10.5, cls: "sub", bold: true }); ty += 16;
+  s.what.forEach(w => { text(x + 12, ty, w, { size: 12.5 }); ty += 16; });
+  text(x + 12, sy + sh - 20, "근거: " + s.basis, { size: 10.5, cls: "sub" });
+
+  if (i < COLS - 1) el("line", { x1: x + W + 1, y1: sy + sh / 2, x2: x + W + GAP - 1, y2: sy + sh / 2,
+    stroke: "var(--line)", "stroke-width": 2, "marker-end": "url(#arr-line)" });
+
+  // 돈 줄
+  let mcy = my + 16;
+  el("line", { x1: x + W / 2, y1: sy + sh - 10, x2: x + W / 2, y2: mcy - 2, stroke: "var(--money)", "stroke-width": 1.6,
+    "marker-end": "url(#arr-money)", ...(s.money.every(m => m.dashed) ? { "stroke-dasharray": "5 4" } : {}) });
+  s.money.forEach(m => {
+    if (m.dashed) dashedCount++;
+    const h = m.t.length * 15 + 10;
+    pill(x + 8, mcy, W - 16, h, { stroke: "var(--money)", dashed: m.dashed, sw: m.dashed ? 1.2 : 2 });
+    m.t.forEach((line, k) => text(x + W / 2, mcy + 17 + k * 15, line, { size: 11.5, anchor: "middle", bold: !m.dashed && k === 0 }));
+    mcy += h + 6;
+  });
+});
+
+// 단계 밖 비용 상자
+const oy = LANE.money[0] + LANE.money[1] + 16;
+pill(X0, oy, 560, 50, { rx: 10, stroke: TAG_COLOR[OUTSIDE.tag], sw: 2 });
+el("rect", { x: X0 + 1, y: oy + 1, width: 8, height: 48, rx: 4, fill: TAG_COLOR[OUTSIDE.tag] });
+OUTSIDE.t.forEach((line, k) => text(X0 + 20, oy + 21 + k * 17, line, { size: 12.5, bold: k === 0 }));
+
+// 범례 · 세어 본 것
+const ly = oy + 86;
+let lx = X0;
+Object.entries({ "병목": "누가 하나를 확인 못 함", "비용": "돈이 나가는 줄이 표에 있음", "기회": "우리 팀 방식과 같다고 적힌 곳" }).forEach(([k, v]) => {
+  el("rect", { x: lx, y: ly - 12, width: 16, height: 16, rx: 4, fill: TAG_COLOR[k] });
+  text(lx + 22, ly + 1, `${k} — ${v}`, { size: 12 });
+  lx += 270;
+});
+pill(lx, ly - 13, 40, 18, { dashed: true });
+text(lx + 48, ly + 1, "점선 = 확인 못 함 · (해석)", { size: 12 });
+text(X0, ly + 26, "색 기준은 AI가 표에서 고른 것 (해석)", { size: 11, cls: "sub" });
+
+const tagCount = t => STAGES.filter(s => s.tag === t).map(s => s.n);
+const noWho = STAGES.filter(s => s.whoDashed).length, partWho = STAGES.filter(s => s.whoNote).length;
+const facts = [
+  `점선(확인 못 함 · (해석)) ${dashedCount}곳`,
+  `"누가 하나" 확인 못 한 단계 ${noWho}개 · 일부만 확인 ${partWho}개`,
+  `금액이 나온 돈 줄은 4. 팔기 한 곳`,
+  `병목 ${tagCount("병목").join(" · ")} / 비용 ${tagCount("비용").join(" · ")} · 단계 밖 / 기회 ${tagCount("기회").join(" · ")}`,
+];
+text(X0, ly + 52, "세어 본 것: " + facts.join("  |  "), { size: 12.5, bold: true });
+
+// 밑의 표 (같은 STAGES에서)
+const tb = document.getElementById("src");
+tb.innerHTML = "<tr><th>단계</th><th>누가</th><th>무엇을</th><th>돈</th><th>근거</th><th>색</th></tr>" +
+  STAGES.map(s => `<tr><td>${s.n}. ${s.name}</td><td>${s.who.join(" ")}${s.whoNote ? " / " + s.whoNote : ""}</td>
+  <td>${s.what.join(" ")}</td><td>${s.money.map(m => m.t.join(" ")).join(" / ")}</td><td>${s.basis}</td><td>${s.tag || ""}</td></tr>`).join("") +
+  `<tr><td>단계 밖</td><td colspan="3">${OUTSIDE.t.join(" — ")}</td><td>2번 · 기사와 공시가 다른 곳</td><td>${OUTSIDE.tag}</td></tr>`;
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>안심 귀갓길 스펙</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 귀갓길처럼 왼쪽 세로 선이 만드는 순서의 정거장을 잇는 한 장짜리 스크롤 문서 */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --ink:#1B2240; --muted:#5C6485; --line:#D8DDEA;
+  --route:#168F60; --route-soft:#DDF3E9; --light:#C99A0E; --light-soft:#FBF1CC;
+  --bell:#C8433F; --bell-soft:#F9E1E0; --blue:#2F63C9; --blue-soft:#E1EAFB;
+  --navy:#1B2240; --on-navy:#F2F4F8;
+  --font-body:'Noto Sans KR',system-ui,-apple-system,'Malgun Gothic',sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12162B; --surface:#1B2140; --ink:#EDF0F8; --muted:#A5ACC8; --line:#2E3560;
+  --route:#3CC48A; --route-soft:#17382E; --light:#EBC443; --light-soft:#3A3416;
+  --bell:#F0716C; --bell-soft:#42201F; --blue:#7FA4F2; --blue-soft:#1E2B52;
+  --navy:#0B0E1E; --on-navy:#EDF0F8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12162B; --surface:#1B2140; --ink:#EDF0F8; --muted:#A5ACC8; --line:#2E3560;
+  --route:#3CC48A; --route-soft:#17382E; --light:#EBC443; --light-soft:#3A3416;
+  --bell:#F0716C; --bell-soft:#42201F; --blue:#7FA4F2; --blue-soft:#1E2B52;
+  --navy:#0B0E1E; --on-navy:#EDF0F8; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.6;
+  padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance}
+.top{background:var(--navy);color:var(--on-navy);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  padding:calc(env(safe-area-inset-top,0px) + 36px) max(16px,env(safe-area-inset-left,0px)) 34px}
+.top .wrap{display:grid;gap:14px}
+.top h1{font-size:clamp(26px,5vw,38px);font-weight:700}
+.top p{margin:0;color:#C3C9E3;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:3px 11px;border-radius:99px;border:1px solid #4A5280;color:#E4E8F7}
+.focus{margin-top:26px;background:var(--route-soft);border:1px solid var(--route);border-radius:12px;padding:16px 18px}
+.focus b{color:var(--route)}
+section{margin-top:44px}
+section>h2{font-size:21px;font-weight:700;margin-bottom:6px}
+section>.lead{color:var(--muted);margin:0 0 18px;max-width:66ch}
+.mono{font-family:var(--font-mono);font-size:12.5px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card h3{font-size:16px;margin-bottom:4px}
+.card p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:500;padding:1px 9px;border-radius:99px;margin-bottom:8px}
+.t-go{background:var(--route-soft);color:var(--route)}
+.t-wait{background:var(--line);color:var(--muted)}
+.t-new{background:var(--blue-soft);color:var(--blue)}
+.t-open{background:var(--bell-soft);color:var(--bell)}
+/* 만드는 순서 */
+.route{list-style:none;margin:0;padding:0;position:relative}
+.route:before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--route);opacity:.55}
+.route li{position:relative;padding:0 0 14px 52px;min-width:0}
+.stop{position:absolute;left:4px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--surface);border:4px solid var(--route);
+  display:grid;place-items:center;font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--ink)}
+.route .card{display:grid;gap:4px}
+.route .row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.route h3{font-size:16px}
+.route small{color:var(--muted);font-size:13px}
+.fid{font-family:var(--font-mono);font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+/* 시설 아이콘 */
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+.i-cctv{width:13px;height:13px;border-radius:3px;background:var(--ink)}
+.i-bell{width:15px;height:14px;background:var(--bell);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.i-light{width:14px;height:14px;border-radius:50%;background:#F2C94C;border:2px solid var(--light)}
+.i-police{width:14px;height:14px;background:var(--blue);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+/* 근거 막대 */
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(110px,1.1fr) 3fr 44px;gap:10px;align-items:center}
+.bar .name{font-size:14px;min-width:0}
+.bar .name small{display:block;color:var(--muted);font-size:12px}
+.bar .track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar .fill{height:100%;background:var(--route);border-radius:7px}
+.bar .fill.zero{width:0}
+.bar .n{font-family:var(--font-mono);font-size:13px;text-align:right}
+.bar .n.zero{color:var(--bell)}
+/* 화면 */
+.screens{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.screen .no{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.screen.one{border-color:var(--route)}
+.dchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.dchips span{font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--muted)}
+/* 완료 기준 */
+.crit{display:grid;gap:10px}
+.crit .g{display:grid;grid-template-columns:minmax(120px,1fr) 3fr;gap:10px;align-items:center}
+.sq{display:flex;flex-wrap:wrap;gap:4px}
+.sq i{width:26px;height:22px;border-radius:5px;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;
+  font-style:normal;font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+.sq i.done{background:var(--route);border-color:var(--route);color:#fff}
+.score{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.score b{font-size:34px;font-family:var(--font-mono);font-weight:500}
+/* 표 */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:6px}
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.notbuilt li{color:var(--ink)}
+.foot{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:520px){
+  .bar{grid-template-columns:1fr 44px}.bar .track{grid-column:1 / -1;grid-row:2}
+  .crit .g{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="chips"><span class="chip">광주 서구</span><span class="chip">웹 · 휴대전화 폭</span><span class="chip">~ 12/22</span><span class="chip">팀 4명 · 이용자 100명 목표</span></div>
+  <h1>안심 귀갓길 (가칭) 스펙 한눈에</h1>
+  <p>밤에 혼자 걸어 귀가하는 광주 시민에게 CCTV · 비상벨 · 보안등이 많은 길을 추천하고, 무서웠던 곳을 의견함으로 받는 웹 서비스.</p>
+</div></header>
+
+<main class="wrap">
+
+<div class="focus"><b>1차 목표는 1순위를 잘 만드는 것.</b> 2순위 · 3순위 · 추가 기능은 1순위가 잘 된 뒤에 한다.</div>
+
+<section>
+  <h2>목표 순위</h2>
+  <p class="lead">12/22 버전에서 만드는 것은 1순위 하나다.</p>
+  <div class="grid">
+    <div class="card" style="border-color:var(--route)"><span class="tag t-go">12/22에 만든다</span><h3>1순위 · 시민용 길 추천 + 의견함</h3><p>오늘 해 지는 시간에 맞춰 시설이 많은 길을 알려 주고, 시민 의견을 받아 우리 팀이 확인한다.</p></div>
+    <div class="card"><span class="tag t-wait">1순위 뒤</span><h3>2순위 · 위급 연결</h3><p>112와 정해 둔 사람에게 이어 준다. 위급 버튼은 12/22 버전에 없다.</p></div>
+    <div class="card"><span class="tag t-wait">1순위 뒤 (제안)</span><h3>3순위 · 스카우트</h3><p>스카우트 대원과 연결한다. 대원과 성별을 맞추기 위해 가입 때 성별을 받는다.</p></div>
+    <div class="card"><span class="tag t-new">시간이 남으면</span><h3>추가 · 범죄 현황 반영</h3><p>범죄 현황까지 고려한 길 추천. 쓸 데이터는 지금 찾는 중이다.</p></div>
+  </div>
+  <p class="lead" style="margin-top:14px">넓히는 순서: 지역은 서구 → 북구 → 광주 전체, 플랫폼은 웹 → 앱.</p>
+</section>
+
+<section>
+  <h2>만드는 순서</h2>
+  <p class="lead">비전공자 팀이라 데이터부터 모으고, 쉬운 것부터, 서로 이어지는 순서로 했다 (제안). 앞의 3개가 1순위의 길 추천이다.</p>
+  <ol class="route">
+    <li><span class="stop">1</span><div class="card"><div class="row"><span class="fid">F4</span><h3>지도 위 시설 아이콘</h3></div><small>모든 기능이 쓰는 시설 데이터를 먼저 모아 지도에 올린다</small>
+      <div class="legend"><span><i class="i-cctv"></i>CCTV</span><span><i class="i-bell"></i>비상벨</span><span><i class="i-light"></i>보안등</span><span><i class="i-police"></i>지구대</span></div></div></li>
+    <li><span class="stop">2</span><div class="card"><div class="row"><span class="fid">F2</span><h3>오늘 해 지는 시간</h3></div><small>한국천문연구원 출몰시각 API를 한 번 부르면 된다</small></div></li>
+    <li><span class="stop">3</span><div class="card"><div class="row"><span class="fid">F3</span><span class="fid">F3-1</span><h3>길 추천 · 기준 고르기 · 몇 분 더</h3></div><small>출발지는 현재 위치(GPS), 도착지만 입력. TMAP 걷는 길을 받아 길 가까이의 시설 개수를 센다 (제안)</small></div></li>
+    <li><span class="stop">4</span><div class="card"><div class="row"><span class="fid">F1</span><h3>로그인 · 회원가입</h3></div><small>가입할 때부터 성별을 받고 동의를 받는다. Supabase 로그인 기능을 쓴다 (제안)</small></div></li>
+    <li><span class="stop">5</span><div class="card"><div class="row"><span class="fid">F5</span><h3>의견함</h3></div><small>로그인한 사람이 남기면 우리가 확인한다. 내 위치는 붙지 않는다</small></div></li>
+    <li><span class="stop">6</span><div class="card"><div class="row"><span class="fid">F6</span><h3>공지사항</h3></div><small>우리가 올린다. 수리 완료는 남겨진 민원의 답변을 보고 올린다. 푸시 알림은 없다</small></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>근거 건수</h2>
+  <p class="lead">수집한 리뷰 179건에서 불편이 몇 번 나왔는지. 막대는 가장 큰 값(62건)을 기준으로 그렸다.</p>
+  <div class="card"><div class="bars">
+    <div class="bar"><div class="name">가로등 없고 어둡다<small>F3 길 추천</small></div><div class="track"><div class="fill" style="width:100%"></div></div><div class="n">62</div></div>
+    <div class="bar"><div class="name">CCTV 없거나 멀다<small>F3 길 추천</small></div><div class="track"><div class="fill" style="width:24.2%"></div></div><div class="n">15</div></div>
+    <div class="bar"><div class="name">지나다니는 사람 없다<small>F3 길 추천</small></div><div class="track"><div class="fill" style="width:16.1%"></div></div><div class="n">10</div></div>
+    <div class="bar"><div class="name">어느 길이 안전한지 모른다<small>F3 길 추천 · F4 시설 아이콘</small></div><div class="track"><div class="fill" style="width:11.3%"></div></div><div class="n">7</div></div>
+    <div class="bar"><div class="name">으슥한 길이 귀갓길 아님<small>F5 의견함</small></div><div class="track"><div class="fill" style="width:9.7%"></div></div><div class="n">6</div></div>
+    <div class="bar"><div class="name">민원 넣어도 안 고쳐짐<small>F6 공지사항</small></div><div class="track"><div class="fill" style="width:9.7%"></div></div><div class="n">6</div></div>
+    <div class="bar"><div class="name">나설 때 이미 해가 짐<small>F2 해 지는 시간</small></div><div class="track"><div class="fill" style="width:6.5%"></div></div><div class="n">4</div></div>
+    <div class="bar"><div class="name">알릴 곳을 모른다<small>F5 의견함 (직접 근거)</small></div><div class="track"><div class="fill" style="width:1.6%"></div></div><div class="n">1</div></div>
+    <div class="bar"><div class="name">회원가입 · 몇 분 더 걷는지<small>F1 · F3-1 근거 없음</small></div><div class="track"><div class="fill zero"></div></div><div class="n zero">0</div></div>
+  </div></div>
+</section>
+
+<section>
+  <h2>화면 5개</h2>
+  <p class="lead">시안은 저장소의 <span class="mono">brand/screen-draft.png</span>, 글 설명은 <span class="mono">design/screen-spec.md</span>. 초록 테두리가 1순위 화면이다.</p>
+  <div class="screens">
+    <div class="card screen one"><div class="no">① 만드는 순서 1 · 2</div><h3>홈</h3><p>해 지는 시간 · 시설 지도 · 출발 · 도착 입력</p><div class="dchips"><span>D7</span><span>D8</span><span>D9</span><span>D14</span><span>D15</span></div></div>
+    <div class="card screen one"><div class="no">② 만드는 순서 3</div><h3>길 추천 결과</h3><p>추천 길 · 시설 개수 · 몇 분 더 · 기준 고르기</p><div class="dchips"><span>D10</span><span>D11</span><span>D12</span><span>D13</span></div></div>
+    <div class="card screen"><div class="no">③ 만드는 순서 4</div><h3>가입 · 로그인</h3><p>이메일 · 성별 · 동의 안내</p><div class="dchips"><span>D3</span><span>D4</span><span>D5</span><span>D6</span></div></div>
+    <div class="card screen"><div class="no">④ 만드는 순서 5</div><h3>의견함</h3><p>종류 · 위치 · 내용 · 보내기</p><div class="dchips"><span>D16</span><span>D17</span></div></div>
+    <div class="card screen"><div class="no">⑤ 만드는 순서 6</div><h3>공지사항</h3><p>수리 완료 · 서비스 안내</p><div class="dchips"><span>D18</span></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>완료 기준 21개</h2>
+  <p class="lead">예 · 아니오로 답하는 문장. 지금은 데이터 이용허락 확인(D2) 하나만 끝났다.</p>
+  <div class="card">
+    <div class="score"><b>1 / 21</b><span style="color:var(--muted)">끝남</span></div>
+    <div class="crit">
+      <div class="g"><div>데이터</div><div class="sq"><i>1</i><i class="done">2</i></div></div>
+      <div class="g"><div>로그인 · 회원가입</div><div class="sq"><i>3</i><i>4</i><i>5</i><i>6</i></div></div>
+      <div class="g"><div>해 지는 시간</div><div class="sq"><i>7</i></div></div>
+      <div class="g"><div>길 추천</div><div class="sq"><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i></div></div>
+      <div class="g"><div>시설 아이콘</div><div class="sq"><i>14</i><i>15</i></div></div>
+      <div class="g"><div>의견함 · 공지사항</div><div class="sq"><i>16</i><i>17</i><i>18</i></div></div>
+      <div class="g"><div>범위 · 목표</div><div class="sq"><i>19</i><i>20</i><i>21</i></div></div>
+    </div>
+    <p style="margin:14px 0 0;color:var(--muted);font-size:14px">D21: 12/22까지 웹에서 길 추천을 한 번 이상 쓴 사람이 100명 이상인가.</p>
+  </div>
+</section>
+
+<section>
+  <h2>쓰는 데이터와 비용</h2>
+  <p class="lead">4가지 모두 이용허락범위 제한 없음. 쓸 때 출처를 적는다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>시설</th><th>자료 번호</th><th>담당</th><th>해야 할 일</th></tr></thead>
+    <tbody>
+      <tr><td><span class="legend" style="margin:0"><span><i class="i-police"></i>지구대</span></span></td><td class="mono">경찰청 15077036</td><td>이현지</td><td>좌표가 없어 주소를 좌표로 바꾼다</td></tr>
+      <tr><td><span class="legend" style="margin:0"><span><i class="i-cctv"></i>CCTV</span></span></td><td class="mono">15013094 · API 15155042</td><td>지휘승</td><td>서구만 추린다</td></tr>
+      <tr><td><span class="legend" style="margin:0"><span><i class="i-bell"></i>비상벨</span></span></td><td class="mono">15028206 · API 15155046</td><td>김도현</td><td>API 좌표계 EPSG:5174를 바꾼다</td></tr>
+      <tr><td><span class="legend" style="margin:0"><span><i class="i-light"></i>보안등</span></span></td><td class="mono">행안부 공통POI API 15150674</td><td>이서림</td><td>서구가 올렸는지 확인한다</td></tr>
+    </tbody></table></div>
+  <p class="lead" style="margin-top:14px">지도는 카카오 지도, 걷는 길은 TMAP, 서버와 웹은 Supabase · Vercel 무료 플랜. 이용자 100명 기준 비용은 0원이고, 하루 500명부터 TMAP 무료 한도(하루 1,000건)를 넘는다.</p>
+</section>
+
+<section>
+  <h2>이번에 만들지 않는 것</h2>
+  <div class="cols">
+    <div class="card"><ul class="plain notbuilt"><li>위급 버튼 (112 · 정해 둔 사람 연결)</li><li>스카우트 기능 (제안)</li><li>구청 · 경찰용 고칠 구간 목록</li><li>앱 (웹이 먼저)</li></ul></div>
+    <div class="card"><ul class="plain notbuilt"><li>광주 서구 밖 지역 (일찍 끝나면 북구)</li><li>수리 완료 푸시 알림 (공지사항으로 대신)</li><li>집 위치 · 현재 위치 저장</li><li>유동인구로 추천 (상업 이용 금지 데이터)</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>아직 정하지 않은 것</h2>
+  <div class="grid">
+    <div class="card"><span class="tag t-open">미정</span><h3>서구 시설 행 개수</h3><p>CCTV · 비상벨 · 보안등이 서구에 각각 몇 건인지, 서구가 보안등 데이터를 올렸는지. 팀이 나중에 찾는다.</p></div>
+    <div class="card"><span class="tag t-open">미정</span><h3>범죄 현황 데이터</h3><p>어떤 데이터를 쓰나, 이용허락범위, 서구 · 북구 자료가 있나. 지금 찾는 중이다.</p></div>
+  </div>
+  <h3 style="margin:24px 0 10px;font-size:16px">팀이 확인할 (제안) 항목</h3>
+  <div class="card"><ul class="plain">
+    <li>구간 좌표와 점수: TMAP 길 좌표를 쓰고, 길 가까이(예: 30 m 안) 시설 개수를 100 m당으로 센다. 처음에는 시설마다 1점.</li>
+    <li>성별은 길 추천에 쓰지 않는다. readme의 원래 원칙을 그 부분에만 남겼다.</li>
+    <li>스카우트는 12/22 버전에서 뺀다. 가입 화면의 "쓰는 곳" 문구를 그대로 둘지, 성별 선택지를 남 · 여만 받을지는 미정이다.</li>
+    <li>홈은 로그인 없이 열리고, 메뉴 "내 정보"는 가입 · 로그인으로 간다.</li>
+  </ul></div>
+</section>
+
+<p class="foot">출처: 팀 저장소 spec/spec.md · design/screen-spec.md (2026-11-30 기준, 커밋 dd916c3). 근거 건수는 reviews/all-reviews.csv 179건 기준. 이 페이지는 스냅샷이라 저장소 문서가 바뀌면 다시 만들어야 한다.</p>
+</main>
+
+</body></html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이서림 포지셔닝 지도</title>
+<style>
+:root{--paper:#f5f6f4;--card:#fff;--ink:#172d3d;--muted:#5a6b78;--line:#d3dbe0;--grid:#e6ebee;--dot:#6f8594;--dotfill:#dfe6ea;--us:#e0542e;--usbg:#fde9e2;--quad:#fbe3d9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#14191d;--card:#1c2329;--ink:#e6ecef;--muted:#9aabb6;--line:#34414a;--grid:#273038;--dot:#9fb3c0;--dotfill:#33414b;--us:#ff7a52;--usbg:#3b2520;--quad:#33231d}}
+:root[data-theme="dark"]{--paper:#14191d;--card:#1c2329;--ink:#e6ecef;--muted:#9aabb6;--line:#34414a;--grid:#273038;--dot:#9fb3c0;--dotfill:#33414b;--us:#ff7a52;--usbg:#3b2520;--quad:#33231d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:14px;line-height:1.65}
+main{max-width:1100px;margin:0 auto;padding:32px 16px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--muted)}
+h1{font-size:28px;letter-spacing:-.04em;margin:6px 0 10px}
+h2{font-size:19px;margin:36px 0 10px;letter-spacing:-.02em}
+p{margin:6px 0}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.axes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.axes h3{margin:0 0 4px;font-size:15px}
+.axes ol{margin:6px 0 0;padding-left:0;list-style:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 8px;font-size:13px;align-items:center}
+.legend svg{vertical-align:middle;margin-right:4px}
+.chartwrap{overflow-x:auto}
+svg.chart{width:100%;min-width:640px;height:auto;display:block}
+.chart text{font-family:inherit;fill:var(--ink)}
+.chart .lab{font-size:12.5px}
+.chart .ax{font-size:13px;font-weight:700}
+.chart .tick{font-size:11px;fill:var(--muted)}
+.chart a:hover .lab{text-decoration:underline}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:13px}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+th{background:var(--grid);white-space:nowrap}
+td.n{text-align:center;white-space:nowrap}
+tr.us td{background:var(--usbg)}
+tr:target td{outline:2px solid var(--us);outline-offset:-2px}
+.tag{font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.j{font-weight:700;color:var(--us)}
+.tablewrap{overflow-x:auto}
+@media (max-width:720px){.axes{grid-template-columns:1fr}h1{font-size:23px}}
+</style></head>
+<body><main>
+<div class="eyebrow">D15 · 포지셔닝 · 이서림 개인판 · 2026-12-01 (10개 정리판)</div>
+<h1>광주 안심 귀갓길 — 경쟁 · 대체재 포지셔닝 지도</h1>
+<p>읽은 파일: <code>market/competitors.md</code> (2026-12-01 10개 정리판, 커밋 db1faf7) "표"의 <b>10줄 모두</b>를 점으로 놓았다. 점 번호 = 팀 파일 "우선순위 10개"의 순위다. 표에 없는 이름은 넣지 않았다 ("참고 — 뺀 것" 10줄도 넣지 않음). 우리 서비스는 <code>spec/spec.md</code> 12/22 버전 기준이다.</p>
+<p class="muted">표기: <span class="j">(판단)</span> = 숫자 근거 없이 표 내용을 보고 내가 정한 자리 · <b>(상상)</b> = competitors.md에서 이미 (상상)으로 적힌 것 · <code>P번호</code> = <code>journey/journey.md</code> 페인포인트 · <code>R번호</code> = <code>김도현/market/raw-search.md</code> · <code>#번호</code> = 리뷰. 점수(0~10)는 아래 축 기준에 맞춰 내가 매긴 것이라 <b>모든 점수 자체가 (판단)</b>이고, 근거 칸에는 그 판단에 쓴 사실을 적었다.</p>
+
+<div class="axes">
+ <div class="card"><h3>X축 · 조치 기준 — 언제 조치하나</h3>
+  <p class="muted">왼쪽 = <b>사후 조치</b> (위험한 일이 생긴 뒤 부른다) · 오른쪽 = <b>사전 조치</b> (걷기 전에 안전한 길을 안다)</p>
+  <ol>
+   <li><b>10</b> 출발 전에 CCTV · 비상벨 기준으로 길을 골라 준다</li>
+   <li><b>7</b> 걷는 동안 위험을 줄인다 (시설 있는 길 · 큰길) · 시설 위치를 미리 본다</li>
+   <li><b>4</b> 누군가 지켜보게 · 알게 한다 (위치 공유 · 도착 알림)</li>
+   <li><b>1</b> 위험한 일이 생긴 뒤 부른다 (신고 · 대피)</li>
+  </ol>
+  <p>고객이 따지는 이유: JTBD "CCTV · 비상벨이 있는 밝은 길을 <b>미리</b> 알고" (<code>bm/value.md</code>) · "어느 길이 안전한지 모른다" 리뷰 7건 (P1) · "CCTV 등 안전시설 부족" 광주 여성 20.9% (KOSIS 2026, <code>bm/value.md</code> 불편 4)</p>
+ </div>
+ <div class="card"><h3>Y축 · 광주 사용 기준 — 광주 사는 내가 오늘 밤 바로 쓸 수 있나</h3>
+  <p class="muted">아래 = <b>광주에서 쓰기 어렵다</b> · 위 = <b>광주에서 오늘 밤 바로 쓴다</b> (돈 · 신청 없이)</p>
+  <ol>
+   <li><b>10</b> 이미 폰에 있거나 몸만 있으면 된다 · 무료</li>
+   <li><b>7</b> 무료지만 설치 · 가입을 한 번 해야 한다</li>
+   <li><b>4</b> 장소 · 시간 · 자격 조건이 있다</li>
+   <li><b>1</b> 광주에선 못 쓰거나, 오래 기다려야 한다</li>
+  </ol>
+  <p>고객이 따지는 이유: "광주에서 쓸 안심 앱을 모른다" 리뷰 2건 (P14) · 나설 때 이미 해가 졌다 리뷰 4건 (P4) — 해 진 <b>오늘 밤</b> 써야 한다</p>
+ </div>
+</div>
+
+<h2>지도</h2>
+<div class="legend">
+ <span><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="var(--dotfill)" stroke="var(--dot)" stroke-width="1.5"/></svg>직접 경쟁 (2)</span>
+ <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--dotfill)" stroke="var(--dot)" stroke-width="1.5"/></svg>간접 경쟁 (3)</span>
+ <span><svg width="14" height="14"><path d="M7 1.5 L12.5 12 L1.5 12 Z" fill="var(--dotfill)" stroke="var(--dot)" stroke-width="1.5"/></svg>대체재 (5)</span>
+ <span><svg width="16" height="16"><circle cx="8" cy="8" r="7" fill="var(--us)"/></svg><b style="color:var(--us)">우리 서비스</b></span>
+ <span class="muted">점 번호 = 우선순위 · 점을 누르면 아래 표의 이유로 간다</span>
+</div>
+<div class="card chartwrap"><svg class="chart" id="chart" viewBox="0 0 900 650" role="img" aria-label="경쟁 서비스 10개와 우리 서비스의 포지셔닝 산점도">
+<rect x="665" y="29.6" width="210.6" height="176.8" rx="8" fill="var(--quad)" opacity=".7"/>
+<text x="867.8" y="42.6" text-anchor="end" class="tick">사전 · 광주 바로</text>
+<line x1="80" x2="80" y1="40" y2="560" stroke="var(--grid)"/><line x1="80" x2="860" y1="560" y2="560" stroke="var(--grid)"/><text x="80" y="578" text-anchor="middle" class="tick">0</text><text x="70" y="564" text-anchor="end" class="tick">0</text>
+<line x1="158" x2="158" y1="40" y2="560" stroke="var(--grid)"/><line x1="80" x2="860" y1="508" y2="508" stroke="var(--grid)"/><text x="158" y="578" text-anchor="middle" class="tick">1</text><text x="70" y="512" text-anchor="end" class="tick">1</text>
+<line x1="236" x2="236" y1="40" y2="560" stroke="var(--grid)"/><line x1="80" x2="860" y1="456" y2="456" stroke="var(--grid)"/><text x="236" y="578" text-anchor="middle" class="tick">2</text><text x="70" y="460" text-anchor="end" class="tick">2</text>
+<line x1="314" x2="314" y1="40" y2="560" stroke="var(--grid)"/><line x1="80" x2="860" y1="404" y2="404" stroke="var(--grid)"/><text x="314" y="578" text-anchor="middle" class="tick">3</text><text x="70" y="408" text-anchor="end" class="tick">3</text>
+<line x1="392" x2="392" y1="40" y2="560" stroke="var(--grid)"/><line x1="80" x2="860" y1="352" y2="352" stroke="var(--grid)"/><text x="392" y="578" text-anchor="middle" class="tick">4</text><text x="70" y="356" text-anchor="end" class="tick">4</text>
+<line x1="470" x2="470" y1="40" y2="560" stroke="var(--grid)"/><line x1="80" x2="860" y1="300" y2="300" stroke="var(--grid)"/><text x="470" y="578" text-anchor="middle" class="tick">5</text><text x="70" y="304" text-anchor="end" class="tick">5</text>
+<line x1="548" x2="548" y1="40" y2="560" stroke="var(--grid)"/><line x1="80" x2="860" y1="248" y2="248" stroke="var(--grid)"/><text x="548" y="578" text-anchor="middle" class="tick">6</text><text x="70" y="252" text-anchor="end" class="tick">6</text>
+<line x1="626" x2="626" y1="40" y2="560" stroke="var(--grid)"/><line x1="80" x2="860" y1="196" y2="196" stroke="var(--grid)"/><text x="626" y="578" text-anchor="middle" class="tick">7</text><text x="70" y="200" text-anchor="end" class="tick">7</text>
+<line x1="704" x2="704" y1="40" y2="560" stroke="var(--grid)"/><line x1="80" x2="860" y1="144" y2="144" stroke="var(--grid)"/><text x="704" y="578" text-anchor="middle" class="tick">8</text><text x="70" y="148" text-anchor="end" class="tick">8</text>
+<line x1="782" x2="782" y1="40" y2="560" stroke="var(--grid)"/><line x1="80" x2="860" y1="92" y2="92" stroke="var(--grid)"/><text x="782" y="578" text-anchor="middle" class="tick">9</text><text x="70" y="96" text-anchor="end" class="tick">9</text>
+<line x1="860" x2="860" y1="40" y2="560" stroke="var(--grid)"/><line x1="80" x2="860" y1="40" y2="40" stroke="var(--grid)"/><text x="860" y="578" text-anchor="middle" class="tick">10</text><text x="70" y="44" text-anchor="end" class="tick">10</text>
+<line x1="470" x2="470" y1="40" y2="560" stroke="var(--line)" stroke-width="1.5"/><line x1="80" x2="860" y1="300" y2="300" stroke="var(--line)" stroke-width="1.5"/>
+<text x="80" y="604" class="ax">← 사후 조치 (일이 생긴 뒤)</text><text x="860" y="604" text-anchor="end" class="ax">사전 조치 (걷기 전) →</text><text x="470" y="604" text-anchor="middle" class="ax" style="font-size:15px">X축 · 조치 기준</text>
+<text x="22" y="300" text-anchor="middle" class="ax" transform="rotate(-90 22 300)">← 광주에서 쓰기 어렵다   ·   Y축 · 광주 사용 기준   ·   광주에서 바로 쓴다 →</text>
+<a href="#p1"><title>1 지도 앱 도보 길찾기 (티맵 · 네이버지도 · 카카오맵) (간접) — 가로 6 · 세로 9</title><circle cx="548" cy="92" r="6.5" fill="var(--dotfill)" stroke="var(--dot)" stroke-width="1.6"/><text x="561" y="96" text-anchor="start" class="lab">1 지도 앱 도보 길찾기</text></a>
+<a href="#p2"><title>2 큰길로 돌아가기 (대체재) — 가로 7 · 세로 9.9</title><path d="M626 37.7L633 50.7L619 50.7Z" fill="var(--dotfill)" stroke="var(--dot)" stroke-width="1.6"/><text x="639" y="49.2" text-anchor="start" class="lab">2 큰길로 돌아가기</text></a>
+<a href="#p3"><title>3 서울안심이 (서울시 앱) (직접) — 가로 9 · 세로 1.2</title><rect x="776" y="491.6" width="12" height="12" fill="var(--dotfill)" stroke="var(--dot)" stroke-width="1.6"/><text x="769" y="501.6" text-anchor="end" class="lab">3 서울안심이</text></a>
+<a href="#p4"><title>4 여성안심귀갓길 (경찰서 · 지자체가 지정한 길 + 방범시설) (대체재) — 가로 6.3 · 세로 4.2</title><path d="M571.4 334.1L578.4 347.1L564.4 347.1Z" fill="var(--dotfill)" stroke="var(--dot)" stroke-width="1.6"/><text x="584.4" y="345.6" text-anchor="start" class="lab">4 여성안심귀갓길</text></a>
+<a href="#p5"><title>5 112 (112신고앱 · 112 전화 · 거리 안심벨) (대체재) — 가로 1.2 · 세로 8</title><path d="M173.6 136.5L180.6 149.5L166.6 149.5Z" fill="var(--dotfill)" stroke="var(--dot)" stroke-width="1.6"/><text x="186.6" y="148" text-anchor="start" class="lab">5 112 (앱 · 전화 · 안심벨)</text></a>
+<a href="#p6"><title>6 생활안전지도 (행정안전부, safemap.go.kr) (간접) — 가로 7.5 · 세로 6</title><circle cx="665" cy="248" r="6.5" fill="var(--dotfill)" stroke="var(--dot)" stroke-width="1.6"/><text x="678" y="252" text-anchor="start" class="lab">6 생활안전지도</text></a>
+<a href="#p7"><title>7 여성안심 지킴이집 (편의점 · 가게 대피처) (간접) — 가로 2.4 · 세로 4.4</title><circle cx="267.2" cy="331.2" r="6.5" fill="var(--dotfill)" stroke="var(--dot)" stroke-width="1.6"/><text x="280.2" y="335.2" text-anchor="start" class="lab">7 지킴이집</text></a>
+<a href="#p8"><title>8 구청에 가로등 · CCTV 설치 민원 (대체재) — 가로 4.6 · 세로 1</title><path d="M438.8 500.5L445.8 513.5L431.8 513.5Z" fill="var(--dotfill)" stroke="var(--dot)" stroke-width="1.6"/><text x="451.8" y="512" text-anchor="start" class="lab">8 구청 민원</text></a>
+<a href="#p9"><title>9 부모님께 "출발" · "도착" 카톡 · 카카오맵 '친구위치' (대체재) — 가로 4.2 · 세로 8.9</title><path d="M407.6 89.7L414.6 102.7L400.6 102.7Z" fill="var(--dotfill)" stroke="var(--dot)" stroke-width="1.6"/><text x="420.6" y="101.2" text-anchor="start" class="lab">9 카톡 · 친구위치</text></a>
+<a href="#p10"><title>10 경찰청 '안전드림' 앱 (직접) — 가로 3.5 · 세로 6.5</title><rect x="347" y="216" width="12" height="12" fill="var(--dotfill)" stroke="var(--dot)" stroke-width="1.6"/><text x="366" y="226" text-anchor="start" class="lab">10 안전드림</text></a>
+<a href="#p0"><title>우리 서비스 — 광주 안심 귀갓길 (12/22 웹) (우리) — 가로 9.5 · 세로 7.2</title><circle cx="821" cy="185.6" r="13" fill="var(--us)" opacity=".25"/><circle cx="821" cy="185.6" r="8" fill="var(--us)" stroke="var(--us)" stroke-width="1.6"/><text x="808" y="189.6" text-anchor="end" class="lab" style="fill:var(--us);font-weight:700;font-size:14px">우리 서비스</text></a>
+</svg></div>
+
+<h2>지도에서 보이는 것 <span class="j">(판단)</span></h2>
+<div class="card">
+ <p>1. <b>오른쪽 위(사전 조치 + 광주에서 바로 사용)</b>에는 여전히 우리뿐이다. 가장 가까운 생활안전지도(6)는 같은 시설을 보여 주지만 길을 골라 주지 않고(R25), 고객이 아는지도 모른다.</p>
+ <p>2. <b>위쪽(바로 쓸 수 있다)</b>은 지도 앱(1)과 "큰길로 돌아가기"(2)가 차지한다. 우리와 높이는 비슷하고 가로만 다르다 — 팀 파일 "가장 먼저 이겨야 하는 것"과 같은 결론이다. 이기려면 가로 차이(CCTV · 비상벨 · 해 지는 시간 기준)를 화면에서 바로 보여 줘야 한다.</p>
+ <p>3. <b>오른쪽 아래</b>의 서울안심이(3)는 하는 일이 우리와 가장 가깝지만 광주 시민은 쓸 수 없다 → 벤치마크.</p>
+ <p>4. <b>왼쪽</b>(112 · 지킴이집 · 안전드림)은 위급할 때 쓰는 것들이다. 위급 버튼을 12/22에 안 만들기로 했으니(<code>spec/spec.md</code>) 경쟁보다 우리 뒤를 받치는 쪽이다.</p>
+ <p>5. 우리 세로 위치가 7인 이유는 <b>가입이 필요해서</b>다. 가입 부담(P15, (상상))이 크면 지도 앱보다 아래로 내려간다 → 가입 전에 길 추천을 먼저 보여 주기를 팀에 제안한다.</p>
+</div>
+
+<h2>점마다 위치를 정한 이유</h2>
+<div class="tablewrap"><table id="reasons"><thead><tr><th>순위</th><th>구분</th><th>이름 (competitors.md 표 그대로)</th><th>가로</th><th>가로 이유</th><th>세로</th><th>세로 이유</th></tr></thead><tbody>
+<tr id="p0" class="us"><td class="n">★</td><td><span class="tag">우리</span></td><td>우리 서비스 — 광주 안심 귀갓길 (12/22 웹)</td><td class="n">9.5</td><td>오늘 해 지는 시간에 맞춰 CCTV · 비상벨 · 보안등이 많은 길을 출발 전에 추천 · 지도 위 시설 아이콘 (<code>spec/spec.md</code> 1. 목표 · F2 · F3) → P1 "어느 길이 안전한지 모른다"에 바로 답함. 10이 아닌 건 아직 만들지 않았기 때문 <span class='j'>(판단)</span></td><td class="n">7.2</td><td>무료 웹이라 설치 없음 · 12/22엔 광주 서구만 · 로그인 · 가입(성별) 필요 (<code>spec/spec.md</code> 팀이 정한 답) · 가입 부담 P15 (상상) → 7 <span class='j'>(판단)</span></td></tr>
+<tr id="p1"><td class="n">1</td><td><span class="tag">간접 경쟁</span></td><td>지도 앱 도보 길찾기 (티맵 · 네이버지도 · 카카오맵)</td><td class="n">6</td><td>큰길우선 · 계단회피 (R8) · 티맵 전체 경로 미리보기 → 큰길은 미리 고른다. 지금 설명에는 CCTV · 비상벨 고려가 없고 카카오맵 CCTV는 교통용 (R6 · R22) → 10 아님</td><td class="n">9</td><td>무료 · 티맵 다운로드 1,000만+ · 월 1,500만 명+ (회사 발표) · 이미 폰에 있다 (상상) <span class='j'>(판단)</span></td></tr>
+<tr id="p2"><td class="n">2</td><td><span class="tag">대체재</span></td><td>큰길로 돌아가기</td><td class="n">7</td><td>어둡고 사람 없는 길을 피한다 (#25 · #39 · #124) — 그래도 어느 길이 안전한지는 모른다 (P1, 리뷰 7건)</td><td class="n">9.9</td><td>몸만 있으면 됨 <span class='j'>(판단)</span> · 대신 시간이 더 든다 (#38 "시간도 줄고" — 반대 근거)</td></tr>
+<tr id="p3"><td class="n">3</td><td><span class="tag">직접 경쟁</span></td><td>서울안심이 (서울시 앱)</td><td class="n">9</td><td>'CCTV 우선' · '스마트 보안등 우선' · '방범 비상벨 우선' 경로를 고른다 (R19) + 긴급신고 · 귀가 모니터링. 안심경로 점수 공식은 비공개라 10은 아님 <span class='j'>(판단)</span></td><td class="n">1.2</td><td>서울 시민용 — 광주에서 쓸 앱이 아니다 (P14 · R10 · R11)</td></tr>
+<tr id="p4"><td class="n">4</td><td><span class="tag">대체재</span></td><td>여성안심귀갓길 (경찰서 · 지자체가 지정한 길 + 방범시설)</td><td class="n">6.3</td><td>CCTV · 비상벨 · LED 보안등이 있는 길 [웹 1 · 3] → 걷는 동안 시설 가까이. 그러나 주민이 "귀갓길인지도 몰랐다" (R15) · 표지판이 없다 (P2) → 미리 알기 어려워 7보다 내림 <span class='j'>(판단)</span></td><td class="n">4.2</td><td>앱 없이 무료 · 광주 53곳 (2026-08, 서구 6, R15) — 지정된 길에서만. 내 집 앞 골목이 아니면 못 씀 (상상) · 비상벨 가려짐 · 고장 (P7 · [웹 4 · 5])</td></tr>
+<tr id="p5"><td class="n">5</td><td><span class="tag">대체재</span></td><td>112 (112신고앱 · 112 전화 · 거리 안심벨)</td><td class="n">1.2</td><td>위험을 느낀 뒤에 경찰을 부른다 · 길 추천 없음 (R4) · 광주 112 신고 중 불안 호소 326건 (P11)</td><td class="n">8</td><td>전화는 언제나 <span class='j'>(판단)</span> · 신고앱 무료 · 다운로드 50만+ (R4) · 위치 팝업 · 잠금 해제 불편 (R4 리뷰) · 안심벨은 있는 곳에서만 → 10보다 내림 <span class='j'>(판단)</span></td></tr>
+<tr id="p6"><td class="n">6</td><td><span class="tag">간접 경쟁</span></td><td>생활안전지도 (행정안전부, safemap.go.kr)</td><td class="n">7.5</td><td>광주 서구의 비상벨 · CCTV · 보안등 · 지킴이집 위치를 지도에 겹쳐 <b>미리</b> 본다 (R23) — 길 추천 · 귀갓길 노선은 없음 (R25) → 10 아님</td><td class="n">6</td><td>광주 서구까지 고를 수 있다 (R23) · 우리 고객이 이 지도를 아는지 · 쓰는지 조사 필요 → 7보다 내림 <span class='j'>(판단)</span></td></tr>
+<tr id="p7"><td class="n">7</td><td><span class="tag">간접 경쟁</span></td><td>여성안심 지킴이집 (편의점 · 가게 대피처)</td><td class="n">2.4</td><td>위급할 때 가게로 피하면 가게가 경찰에 알린다 (R3) → 일이 생긴 뒤</td><td class="n">4.4</td><td>북구 60곳 (R3) · 서구 개수 확인 못 함 (표준데이터에 광주 없음) · 가게가 열려 있어야 함 <span class='j'>(판단)</span></td></tr>
+<tr id="p8"><td class="n">8</td><td><span class="tag">대체재</span></td><td>구청에 가로등 · CCTV 설치 민원</td><td class="n">4.6</td><td>길 자체를 고치니 미리 막는 쪽이지만 오늘 밤 귀갓길엔 안 닿음 <span class='j'>(판단)</span> · 민원 글 17건 중 "고쳐졌다" 0건</td><td class="n">1</td><td>답이 늦다 #6 · #43 · 예산이 없다 #2 · #18 · #36 · #171</td></tr>
+<tr id="p9"><td class="n">9</td><td><span class="tag">대체재</span></td><td>부모님께 "출발" · "도착" 카톡 · 카카오맵 '친구위치'</td><td class="n">4.2</td><td>누군가 내 귀가를 알게 한다 — 서울 #76 "위치 공유 … 심리적으로 큰 도움" · #40 가족 마중 · 위급할 때 바로 도움은 못 부름 (상상)</td><td class="n">8.9</td><td>이미 쓰는 앱 · 친구위치 시간 제한 없이 실시간 공유 (R7)</td></tr>
+<tr id="p10"><td class="n">10</td><td><span class="tag">직접 경쟁</span></td><td>경찰청 '안전드림' 앱</td><td class="n">3.5</td><td>Google Play 설명 = 피해 신고 · 구조 지원 (R17) → 일이 생긴 뒤. '생활안전지도' 메뉴로 지킴이집 위치는 미리 본다 (R18, 블로그) → 조금 올림 <span class='j'>(판단)</span> · 귀갓길 지도는 설명에 없음 (R17)</td><td class="n">6.5</td><td>무료 (R17) · 설치 필요 · 경찰청 앱이라 광주에서도 쓸 수 있다고 봄 <span class='j'>(판단)</span></td></tr>
+</tbody></table></div>
+
+<h2>팀원끼리 다른 축으로 그려 보기 (제안)</h2>
+<p>내 축은 <b>"조치 기준 × 광주 사용 기준"</b>다. 같은 10개를 다른 축으로 놓으면 다른 빈자리가 보인다. 한 사람이 한 쌍씩 골라 <code>이름/market/my-positioning.html</code>로 그리고 비교하면 된다.</p>
+<div class="tablewrap"><table><thead><tr><th>축 쌍</th><th>가로</th><th>세로</th><th>고객이 따지는 근거</th><th>미리 보이는 것 (판단)</th></tr></thead><tbody>
+<tr><td>A (이 파일)</td><td>조치 기준: 사후 조치 ↔ 사전 조치</td><td>광주 사용 기준: 쓰기 어렵다 ↔ 바로 쓴다</td><td>P1 7건 · P14 2건 · P4 4건</td><td>오른쪽 위가 빔</td></tr>
+<tr><td>B</td><td>혼자 걷는다 ↔ 누군가 함께 (위치 공유 · 관제)</td><td>내 동네 시설 정보 없음 ↔ 있음</td><td>P5 "사람이 없다" 10건 · P6 CCTV 15건</td><td>생활안전지도 · 서울안심이와 우리가 가까워짐</td></tr>
+<tr><td>C</td><td>시설 정보 없음 ↔ CCTV · 비상벨 · 보안등 정보를 씀</td><td>시간이 더 든다 ↔ 안 든다</td><td>P9 어둡다 62건 · #38 "시간도 줄고" · 큰길로 돌아가기 약점</td><td>우리 약점(돌아가는 시간)이 드러남</td></tr>
+<tr><td>D</td><td>광주 서구에서 못 씀 ↔ 서구 전체</td><td>위급할 때 도움이 느림 ↔ 바로 닿음</td><td>P14 · P11 불안 호소 326건</td><td>위급 연결(2순위)의 필요가 보임</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px">만든 사람: 이서림 · 2026-12-01 · 출처 <code>market/competitors.md</code> (db1faf7) · <code>spec/spec.md</code> · <code>bm/value.md</code></p>
+</main></body></html>
